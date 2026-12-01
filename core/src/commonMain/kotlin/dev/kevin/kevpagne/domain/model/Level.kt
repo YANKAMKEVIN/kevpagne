@@ -1,75 +1,132 @@
 package dev.kevin.kevpagne.domain.model
 
-/** Sens de marche d'un minibus dans la cour (y vers le bas). */
-enum class Dir(
-    val dx: Int,
-    val dy: Int,
+/** Une ligne de la grille : une rangée ([vertical] faux) ou une colonne, numérotée à partir de 0. */
+data class Line(
+    val vertical: Boolean,
+    val index: Int,
 ) {
-    N(0, -1),
-    E(1, 0),
-    S(0, 1),
-    W(-1, 0),
-    ;
-
-    val horizontal: Boolean get() = dx != 0
-}
-
-/** Destinations : chacune a sa couleur ET son pictogramme (jamais la couleur seule). */
-enum class Dest { PLAGE, MARCHE, MONTAGNE, VILLAGE, PORT, VILLE, STADE }
-
-data class Cell(
-    val x: Int,
-    val y: Int,
-)
-
-/**
- * Un minibus garé dans la cour : il occupe [len] cases à partir de ([x], [y]) (coin haut-gauche),
- * et roule tout droit dans le sens [dir] jusqu'à sortir de la cour.
- */
-data class Bus(
-    val id: Int,
-    val x: Int,
-    val y: Int,
-    val len: Int,
-    val dir: Dir,
-    val dest: Dest,
-) {
-    /** Deux places par case : 4 pour un minibus, 6 pour un car. */
-    val seats: Int get() = len * SEATS_PER_CELL
-
-    fun cells(): List<Cell> = List(len) { i -> if (dir.horizontal) Cell(x + i, y) else Cell(x, y + i) }
-
-    /** Case de l'avant (côté du sens de marche). */
-    fun front(): Cell =
-        when (dir) {
-            Dir.E -> Cell(x + len - 1, y)
-            Dir.S -> Cell(x, y + len - 1)
-            Dir.N, Dir.W -> Cell(x, y)
-        }
-
     companion object {
-        const val SEATS_PER_CELL = 2
+        fun row(index: Int) = Line(vertical = false, index = index)
+
+        fun column(index: Int) = Line(vertical = true, index = index)
     }
 }
 
 /**
- * Un niveau : la cour ([width] x [height]) et ses minibus, les étals qui gênent ([blocks]),
- * la file des voyageurs (dans l'ordre) et le nombre de places à quai ([slots]).
- * Si [mystery], seuls les premiers voyageurs de la file montrent leur destination.
+ * La teinture d'un pagne : la tradition textile dont il prend les couleurs une fois terminé. Elle ne
+ * porte aucune règle (le motif se lit en indigo pendant la partie), seulement la récompense.
  */
-data class Level(
+enum class Dye {
+    /** Adire d'Abeokuta : indigo réservé. */
+    ADIRE,
+
+    /** Kente de Bonwire : or, vert, rouge. */
+    KENTE,
+
+    /** Bogolan de Ségou : terre et boue. */
+    BOGOLAN,
+
+    /** Faso dan fani de Koudougou : rayures bleues et rouges. */
+    FASO,
+
+    /** Ndop des Grassfields : blanc sur indigo profond. */
+    NDOP,
+
+    /** Velours kuba du Kasaï : raphia et brun. */
+    KUBA,
+}
+
+/**
+ * Un pagne à tisser : sa grille ([width] x [height]) et le motif caché ([solution], case par case,
+ * ligne après ligne). Les indices (longueurs des suites de cases teintes, dans l'ordre) sont calculés
+ * une fois pour toutes. [name] est le nom du pagne dans la collection.
+ */
+class Level(
     val width: Int,
     val height: Int,
-    val buses: List<Bus>,
-    val queue: List<Dest>,
-    val slots: Int,
-    val blocks: Set<Cell> = emptySet(),
-    val mystery: Boolean = false,
+    val solution: List<Boolean>,
+    val name: String = "",
+    val dye: Dye = Dye.ADIRE,
 ) {
-    val dests: List<Dest> get() = buses.map { it.dest }.distinct().sortedBy { it.ordinal }
+    /** Indices des rangées, de haut en bas. */
+    val rows: List<List<Int>>
+
+    /** Indices des colonnes, de gauche à droite. */
+    val columns: List<List<Int>>
+
+    /** Toutes les lignes : les rangées puis les colonnes. */
+    val lines: List<Line>
+
+    init {
+        require(width in 1..MAX_SIDE && height in 1..MAX_SIDE) { "Grille de $width x $height hors limites" }
+        require(solution.size == width * height) { "Le motif doit couvrir toute la grille" }
+        rows = List(height) { y -> runs(List(width) { x -> solution[y * width + x] }) }
+        columns = List(width) { x -> runs(List(height) { y -> solution[y * width + x] }) }
+        lines = List(height) { Line.row(it) } + List(width) { Line.column(it) }
+    }
+
+    val size: Int get() = width * height
+
+    /** Nombre de cases teintes du motif. */
+    val filled: Int get() = solution.count { it }
+
+    fun index(
+        x: Int,
+        y: Int,
+    ): Int = y * width + x
+
+    fun x(cell: Int): Int = cell % width
+
+    fun y(cell: Int): Int = cell / width
+
+    fun clue(line: Line): List<Int> = if (line.vertical) columns[line.index] else rows[line.index]
+
+    /** Longueur d'une ligne. */
+    fun length(line: Line): Int = if (line.vertical) height else width
+
+    /** Les cases d'une ligne, dans l'ordre (de gauche à droite, ou de haut en bas). */
+    fun cells(line: Line): List<Int> =
+        if (line.vertical) List(height) { index(line.index, it) } else List(width) { index(it, line.index) }
+
+    /** La rangée et la colonne qui passent par la case. */
+    fun linesThrough(cell: Int): List<Line> = listOf(Line.row(y(cell)), Line.column(x(cell)))
+
+    override fun equals(other: Any?): Boolean =
+        other is Level && width == other.width && height == other.height && solution == other.solution
+
+    override fun hashCode(): Int = (width * PRIME + height) * PRIME + solution.hashCode()
+
+    override fun toString(): String = "Level($name, $width x $height)"
 
     companion object {
-        /** Voyageurs dont la destination reste visible en tête d'une file « mystère ». */
-        const val MYSTERY_VISIBLE = 4
+        const val MAX_SIDE = 15
+        private const val PRIME = 31
+
+        /** Longueurs des suites de cases vraies, dans l'ordre ; vide pour une ligne sans case teinte. */
+        fun runs(cells: List<Boolean>): List<Int> {
+            val out = ArrayList<Int>()
+            var run = 0
+            for (filled in cells) {
+                if (filled) {
+                    run++
+                } else if (run > 0) {
+                    out += run
+                    run = 0
+                }
+            }
+            if (run > 0) out += run
+            return out
+        }
+
+        /** Un pagne dessiné en texte : `#` pour une case teinte, tout autre signe pour une case vide. */
+        fun parse(
+            rows: List<String>,
+            name: String = "",
+            dye: Dye = Dye.ADIRE,
+        ): Level {
+            val width = rows.first().length
+            require(rows.all { it.length == width }) { "Rangées de longueurs différentes" }
+            return Level(width, rows.size, rows.flatMap { row -> row.map { it == '#' } }, name, dye)
+        }
     }
 }

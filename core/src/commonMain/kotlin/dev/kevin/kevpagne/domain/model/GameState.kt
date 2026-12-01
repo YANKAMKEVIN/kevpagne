@@ -1,79 +1,74 @@
 package dev.kevin.kevpagne.domain.model
 
-/** Un minibus à quai et le nombre de voyageurs déjà montés. */
-data class Docked(
-    val busId: Int,
-    val boarded: Int,
-)
+/** Ce que le joueur a posé sur une case : rien, de la teinture, ou une croix (« ici, c'est vide »). */
+enum class Mark { EMPTY, FILL, CROSS }
 
-enum class Status { PLAYING, WON, LOST }
-
-/** Pourquoi la partie est perdue. */
-enum class LossReason { QUAY_FULL, STUCK }
+enum class Status { PLAYING, WON }
 
 /**
- * État d'une partie : les minibus encore dans la cour ([yard], un bit par minibus), le quai
- * (une entrée par place, `null` si libre) et le nombre de voyageurs déjà partis ([served]).
+ * État d'une partie : la marque de chaque case ([marks], ligne après ligne). La partie est gagnée
+ * quand chaque ligne montre exactement les suites de son indice (les croix ne comptent pas).
  */
 data class GameState(
     val level: Level,
-    val yard: Long,
-    val quay: List<Docked?>,
-    val served: Int,
+    val marks: List<Mark>,
     val status: Status,
-    val loss: LossReason? = null,
 ) {
-    fun inYard(busId: Int): Boolean = yard and (1L shl busId) != 0L
+    fun mark(cell: Int): Mark = marks[cell]
 
-    val remaining: Int get() = level.queue.size - served
+    fun mark(
+        x: Int,
+        y: Int,
+    ): Mark = marks[level.index(x, y)]
 
-    val freeSlots: Int get() = quay.count { it == null }
+    /** Cases teintes par le joueur. */
+    val fills: Int get() = marks.count { it == Mark.FILL }
+
+    /** Les marques d'une ligne, dans l'ordre. */
+    fun line(line: Line): List<Mark> = level.cells(line).map { marks[it] }
 }
 
-/** Ce qui bloque un minibus. */
-sealed interface Blocker {
-    data class ByBus(
-        val busId: Int,
-    ) : Blocker
+/**
+ * Un trait : les cases [cells] reçoivent toutes la marque [mark] (EMPTY efface). C'est l'unité du
+ * geste, de l'annulation et de la sauvegarde.
+ */
+data class Stroke(
+    val mark: Mark,
+    val cells: List<Int>,
+)
 
-    data class ByStall(
-        val cell: Cell,
-    ) : Blocker
-}
-
-/** Ce qui s'est passé pendant un coup, dans l'ordre (l'écran l'anime tel quel). */
-sealed interface MoveEvent {
-    data class Exited(
-        val busId: Int,
-        val slot: Int,
-    ) : MoveEvent
-
-    data class Boarded(
-        val traveler: Int,
-        val busId: Int,
-        val seat: Int,
-    ) : MoveEvent
-
-    data class Departed(
-        val busId: Int,
-        val slot: Int,
-    ) : MoveEvent
-}
-
-/** Résultat d'un toucher sur un minibus. */
+/** Résultat d'un trait. */
 sealed interface MoveResult {
-    /** Le minibus est sorti : nouvel état et événements. */
+    /** Des cases ont changé ; [completed] : lignes dont l'indice vient d'être tout juste respecté. */
     data class Moved(
         val state: GameState,
-        val events: List<MoveEvent>,
+        val stroke: Stroke,
+        /** Les cases réellement changées et leur marque d'avant, dans l'ordre du trait. */
+        val before: List<Pair<Int, Mark>>,
+        val completed: List<Line>,
     ) : MoveResult
 
-    /** Le minibus ne peut pas sortir : on dit pourquoi. */
-    data class Blocked(
-        val busId: Int,
-        val by: Blocker,
-    ) : MoveResult
-
-    /** Toucher sans objet (partie finie, minibus déjà sorti). */
+    /** Trait sans effet (partie finie, aucune case ne change, case hors de la grille). */
     data object Ignored : MoveResult
 }
+
+/** Pourquoi une ligne ne peut plus respecter son indice, d'après ce qu'elle montre (jamais d'après le motif caché). */
+enum class FaultKind {
+    /** Plus de cases teintes que l'indice n'en compte au total. */
+    TOO_MANY,
+
+    /** Une suite teinte plus longue que la plus grande de l'indice. */
+    TOO_LONG,
+
+    /** Plus de suites que l'indice n'en annonce. */
+    TOO_MANY_RUNS,
+
+    /** Les croix ne laissent plus la place aux suites de l'indice. */
+    NO_ROOM,
+}
+
+/** Une règle enfreinte, montrée avec la ligne en cause. */
+data class Fault(
+    val line: Line,
+    val kind: FaultKind,
+)

@@ -2,14 +2,18 @@ package dev.kevin.kevpagne.domain.campaign
 
 import dev.kevin.kevpagne.domain.generator.GenParams
 import dev.kevin.kevpagne.domain.generator.LevelGenerator
+import dev.kevin.kevpagne.domain.model.Dye
 import dev.kevin.kevpagne.domain.model.Level
 
-/** Le départ du jour : un niveau par jour, le même pour tout le monde (la graine est le jour). */
+/** Le pagne du jour : un par jour, le même pour tout le monde (la graine est le jour). */
 object Daily {
-    private val PARAMS =
-        GenParams(7, 7, buses = 13, dests = 5, slots = 5, window = 4, longRatio = 0.25, stalls = 2, jam = 4, minLayers = 3)
+    private const val SIDE = 9
+    private const val MIN_SCORE = 50
 
-    fun level(day: Long): Level = LevelGenerator.generate(PARAMS, DAY_SEED + day)
+    fun level(day: Long): Level {
+        val dye = Dye.entries[(day % Dye.entries.size).toInt().coerceAtLeast(0)]
+        return LevelGenerator.generate(GenParams(SIDE, SIDE, dye, minScore = MIN_SCORE), DAY_SEED + day)
+    }
 
     /** Série après une victoire le jour [day], sachant la dernière victoire [lastDay] et la série [streak]. */
     fun nextStreak(

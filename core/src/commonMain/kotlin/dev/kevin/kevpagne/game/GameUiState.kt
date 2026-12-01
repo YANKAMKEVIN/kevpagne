@@ -2,12 +2,12 @@ package dev.kevin.kevpagne.game
 
 import dev.kevin.kevpagne.domain.campaign.Feature
 import dev.kevin.kevpagne.domain.campaign.Lesson
-import dev.kevin.kevpagne.domain.model.Blocker
+import dev.kevin.kevpagne.domain.model.Fault
 import dev.kevin.kevpagne.domain.model.GameState
-import dev.kevin.kevpagne.domain.model.LossReason
+import dev.kevin.kevpagne.domain.model.Mark
 import dev.kevin.kevpagne.domain.session.Hint
 
-/** Ce qu'on joue : un niveau de la route, ou le départ du jour. */
+/** Ce qu'on joue : un niveau de la route, ou le pagne du jour. */
 sealed interface GameMode {
     data class Route(
         val number: Int,
@@ -28,48 +28,66 @@ sealed interface Overlay {
         val stars: Int,
         /** Numéro du titre de victoire (ils changent à chaque fois). */
         val title: Int,
+        /** Nom du pagne, qui rejoint la collection. */
+        val name: String,
+        /** Cases teintes du pagne et aide utilisée : la phrase de victoire les nomme. */
+        val cells: Int,
+        val hints: Int,
+        /** Vrai si rien n'a été effacé ni annulé. */
+        val clean: Boolean,
         /** Niveaux restants avant le prochain coffre (route seulement). */
         val toChest: Int,
-        /** Gare dont le coffre vient de s'ouvrir, ou -1. */
+        /** Atelier dont le coffre vient de s'ouvrir, ou -1. */
         val chest: Int,
         /** Nouveauté qui arrive au niveau suivant. */
         val unlocks: Feature?,
-        /** Série de jours après ce départ du jour, ou 0 sur la route. */
+        /** Série de jours après ce pagne du jour, ou 0 sur la route. */
         val streak: Int,
-    ) : Overlay
-
-    data class Lost(
-        val reason: LossReason,
     ) : Overlay
 }
 
-/** Un minibus touché alors qu'il est bloqué : l'écran montre par quoi. */
-data class BlockedTap(
-    val busId: Int,
-    val by: Blocker,
-    /** Change à chaque toucher, pour rejouer l'effet. */
-    val stamp: Int,
+/**
+ * Le geste que montre la main du tutoriel : glisser de la case [from] à la case [to] avec la marque
+ * [mark]. Si [switchTool], il faut d'abord changer d'outil : la main touche le sélecteur.
+ */
+data class Pointer(
+    val from: Int,
+    val to: Int,
+    val mark: Mark,
+    val switchTool: Boolean = false,
 )
 
 data class GameUiState(
     val mode: GameMode,
     val game: GameState,
+    /** Outil en main : teindre ou croiser. */
+    val tool: Mark = Mark.FILL,
     val canUndo: Boolean = false,
-    /** La position ne peut plus être gagnée : le bouton Annuler se signale. */
-    val deadEnd: Boolean = false,
+    /** Règles enfreintes en ce moment, chacune avec sa ligne, expliquées sous le plateau. */
+    val faults: List<Fault> = emptyList(),
     val hint: Hint? = null,
-    val blocked: BlockedTap? = null,
     val lesson: Lesson? = null,
-    /** Minibus montré par la main du tutoriel. */
-    val pointAt: Int? = null,
+    /** Geste montré par la main du tutoriel. */
+    val pointAt: Pointer? = null,
     val overlay: Overlay = Overlay.None,
     /** Prochaine nouveauté de la route, annoncée sous le plateau. */
     val upcoming: Feature? = null,
-)
+    /** Lignes dont l'indice est respecté : le compteur en haut de l'écran. */
+    val done: Int = 0,
+) {
+    val total: Int get() = game.level.lines.size
+}
 
 sealed interface GameEvent {
-    data class BusTapped(
-        val busId: Int,
+    /** Un trait du doigt de la case [from] à la case [to] (la même pour un simple toucher). */
+    data class Stroke(
+        val from: Int,
+        val to: Int,
+    ) : GameEvent
+
+    /** Choisir l'outil (teindre ou croiser). */
+    data class ToolChosen(
+        val tool: Mark,
     ) : GameEvent
 
     data object UndoClicked : GameEvent
@@ -92,14 +110,20 @@ sealed interface GameEvent {
 
 /** Sons et vibrations du plateau (fournis par l'appli, muets en test). */
 interface BoardFeedback {
-    fun exit()
+    /** Des cases se teignent ; [step] est la longueur du trait. */
+    fun fill(step: Int)
 
-    /** Un voyageur s'assoit ; [step] monte à chaque voyageur du même minibus. */
-    fun hop(step: Int)
+    fun cross()
 
-    fun depart()
+    fun erase()
 
-    fun blocked()
+    /** Une ligne respecte son indice ; [step] : lignes justes, pour faire monter la note. */
+    fun line(step: Int)
+
+    /** Une ligne vient d'enfreindre son indice. */
+    fun fault()
+
+    fun tool()
 
     fun undo()
 
@@ -107,23 +131,23 @@ interface BoardFeedback {
 
     fun win()
 
-    fun lose()
-
     object Silent : BoardFeedback {
-        override fun exit() = Unit
+        override fun fill(step: Int) = Unit
 
-        override fun hop(step: Int) = Unit
+        override fun cross() = Unit
 
-        override fun depart() = Unit
+        override fun erase() = Unit
 
-        override fun blocked() = Unit
+        override fun line(step: Int) = Unit
+
+        override fun fault() = Unit
+
+        override fun tool() = Unit
 
         override fun undo() = Unit
 
         override fun hint() = Unit
 
         override fun win() = Unit
-
-        override fun lose() = Unit
     }
 }
