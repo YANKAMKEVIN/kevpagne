@@ -7,27 +7,26 @@ import dev.kevin.kit.ui.SoundPlayer
 
 /** Noms des sons de la banque (synthétisés par `outils/sons.py`). */
 object Sounds {
-    const val ISLAND_STEPS = 6
+    const val LINE_STEPS = 6
     const val MUSIC = "musique"
-    const val REMOVE = "retrait"
-    const val BLOCKED = "bloque"
+    const val FILL = "teinte"
+    const val CROSS = "croix"
+    const val ERASE = "efface"
+    const val FAULT = "faute"
     const val UNDO = "annuler"
     const val HINT = "indice"
     const val UI = "interface"
     const val VICTORY = "victoire"
     const val CHEST = "coffre"
 
-    /** Premier (1) ou second (2) pont posé. */
-    fun bridge(step: Int) = "pont_${step.coerceIn(1, 2)}"
-
-    fun island(step: Int) = "ile_$step"
+    fun line(step: Int) = "ligne_$step"
 
     fun star(i: Int) = "etoile_$i"
 
     val ALL: List<String> =
-        listOf(bridge(1), bridge(2)) +
-            (0 until ISLAND_STEPS).map(::island) +
-            listOf(MUSIC, REMOVE, BLOCKED, UNDO, HINT, UI, VICTORY, CHEST) +
+        listOf(FILL, CROSS, ERASE) +
+            (0 until LINE_STEPS).map(::line) +
+            listOf(MUSIC, FAULT, UNDO, HINT, UI, VICTORY, CHEST) +
             (0..2).map(::star)
 }
 
@@ -40,26 +39,38 @@ class GameFeedback(
     private val sfx: Float get() = settings().sfx.toFloat()
     private val hapticsOn: Boolean get() = settings().haptics
 
-    override fun build(step: Int) {
-        sounds.play(Sounds.bridge(step), sfx)
-        if (hapticsOn) haptics.click()
+    /** Un trait de teinture : le son du battant, et une vibration plus franche pour un long trait. */
+    override fun fill(step: Int) {
+        sounds.play(Sounds.FILL, sfx)
+        when {
+            !hapticsOn -> Unit
+            step >= LONG_STROKE -> haptics.thud(FILL_THUD)
+            else -> haptics.click()
+        }
     }
 
-    override fun remove() {
-        sounds.play(Sounds.REMOVE, sfx)
+    override fun cross() {
+        sounds.play(Sounds.CROSS, sfx)
         if (hapticsOn) haptics.tick()
     }
 
-    /** Chaque île servie joue une note plus haute que la précédente. */
-    override fun complete(step: Int) {
-        sounds.play(Sounds.island((step - 1).coerceIn(0, Sounds.ISLAND_STEPS - 1)), sfx)
-        if (hapticsOn) haptics.thud(COMPLETE_THUD)
+    override fun erase() {
+        sounds.play(Sounds.ERASE, sfx)
+        if (hapticsOn) haptics.tick()
     }
 
-    override fun blocked() {
-        sounds.play(Sounds.BLOCKED, sfx)
-        if (hapticsOn) haptics.thud(BLOCKED_THUD)
+    /** Chaque ligne juste joue une note plus haute que la précédente (la gamme recommence après six). */
+    override fun line(step: Int) {
+        sounds.play(Sounds.line((step - 1).coerceAtLeast(0) % Sounds.LINE_STEPS), sfx)
+        if (hapticsOn) haptics.thud(LINE_THUD)
     }
+
+    override fun fault() {
+        sounds.play(Sounds.FAULT, sfx)
+        if (hapticsOn) haptics.thud(FAULT_THUD)
+    }
+
+    override fun tool() = ui()
 
     override fun undo() {
         sounds.play(Sounds.UNDO, sfx)
@@ -100,7 +111,9 @@ class GameFeedback(
     fun suspend(background: Boolean) = sounds.suspendAll(background)
 
     private companion object {
-        const val COMPLETE_THUD = 0.4f
-        const val BLOCKED_THUD = 0.8f
+        const val LONG_STROKE = 3
+        const val FILL_THUD = 0.3f
+        const val LINE_THUD = 0.4f
+        const val FAULT_THUD = 0.8f
     }
 }

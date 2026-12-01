@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Banque de sons de Ponts du castor, synthétisée hors ligne (déterministe).
+"""Banque de sons de Pagne du tisserin, synthétisée hors ligne (déterministe).
 
     python3 outils/sons.py      # régénère composeApp/src/commonMain/composeResources/files/sons/*.wav
 
 Le jeu lit ces fichiers avec les lecteurs du système (SoundPool, AVAudioEngine) : aucune synthèse en
 direct, donc aucun coût processeur pendant la partie. Tout est en gamme pentatonique de do : les sons
-du plateau tombent juste sur la musique.
+du plateau tombent juste sur la musique. Le timbre est celui du balafon (lames de bois) et du
+métier à tisser (battant, navette).
 """
 import pathlib
 import wave
@@ -26,14 +27,14 @@ def t(seconds: float, rate: int = RATE) -> np.ndarray:
     return np.arange(int(seconds * rate)) / rate
 
 
-def lamelle(midi: float, seconds: float = 0.5, rate: int = RATE) -> np.ndarray:
-    """Lamelle de sanza : attaque nette, fondamentale ronde, un harmonique qui s'éteint vite."""
+def balafon(midi: float, seconds: float = 0.4, rate: int = RATE) -> np.ndarray:
+    """Lame de balafon : bois sec, un partiel à quatre fois la fondamentale, le bourdon de la calebasse."""
     x = t(seconds, rate)
     f = hz(midi)
-    body = np.sin(2 * np.pi * f * x) * np.exp(-x * 7)
-    ring = 0.35 * np.sin(2 * np.pi * f * 3.01 * x) * np.exp(-x * 22)
-    click = 0.25 * np.sin(2 * np.pi * f * 6.3 * x) * np.exp(-x * 90)
-    return (body + ring + click) * np.minimum(1, x * 400)
+    body = np.sin(2 * np.pi * f * x) * np.exp(-x * 11)
+    bar = 0.4 * np.sin(2 * np.pi * f * 3.93 * x) * np.exp(-x * 35)
+    buzz = 0.12 * np.sign(np.sin(2 * np.pi * f * 0.5 * x)) * np.exp(-x * 40)
+    return (body + bar + buzz) * np.minimum(1, x * 600)
 
 
 def bruit(seconds: float, rate: int = RATE) -> np.ndarray:
@@ -78,49 +79,59 @@ def ecrire(name: str, samples: np.ndarray, peak: float = 0.85, rate: int = RATE)
 PENTA = [72, 74, 76, 79, 81, 84]  # do ré mi sol la do
 
 
-def pont() -> None:
-    """Une planche se pose : un « toc » de bois creux, puis une note de sanza (plus haute pour le second pont)."""
-    for step, midi in ((1, 76), (2, 81)):
-        mix = np.zeros(int(0.36 * RATE))
-        x = t(0.09)
-        toc = (np.sin(2 * np.pi * 240 * x) + 0.6 * np.sin(2 * np.pi * 530 * x)) * np.exp(-x * 55)
-        pose(mix, toc + 0.25 * passe_bas(bruit(0.09), 0.35) * np.exp(-x * 80), 0.0, 0.9)
-        pose(mix, lamelle(midi, 0.3), 0.03, 0.45)
-        ecrire(f"pont_{step}", mix, 0.7)
+def teinte() -> None:
+    """Une case se teint : le battant du métier tasse le fil (« tchac » de bois) et une lame de balafon."""
+    mix = np.zeros(int(0.32 * RATE))
+    x = t(0.06)
+    tchac = (np.sin(2 * np.pi * 310 * x) + 0.5 * np.sin(2 * np.pi * 720 * x)) * np.exp(-x * 70)
+    pose(mix, tchac + 0.3 * passe_bas(bruit(0.06), 0.4) * np.exp(-x * 90), 0.0, 0.8)
+    pose(mix, balafon(79, 0.26), 0.015, 0.5)
+    ecrire("teinte", mix, 0.65)
 
 
-def retrait() -> None:
-    """Le castor retire ses planches : un petit « plouf » qui descend dans l'eau."""
-    x = t(0.3)
-    f = 520 * np.exp(-x * 9) + 140
-    phase = 2 * np.pi * np.cumsum(f) / RATE
-    bulle = np.sin(phase) * np.exp(-x * 11)
-    eau = passe_bas(bruit(0.3), 0.08) * np.exp(-x * 14)
-    ecrire("retrait", bulle + 0.6 * eau, 0.55)
+def croix() -> None:
+    """Une croix : deux petits grattements de craie de tailleur."""
+    mix = np.zeros(int(0.2 * RATE))
+    for at in (0.0, 0.07):
+        x = t(0.05)
+        gratte = (bruit(0.05) - passe_bas(bruit(0.05), 0.2)) * np.exp(-x * 60)
+        pose(mix, gratte, at, 0.7)
+    pose(mix, balafon(72, 0.12), 0.0, 0.25)
+    ecrire("croix", mix, 0.45)
 
 
-def iles() -> None:
-    """Une île a son compte : six notes qui montent au fil des îles servies."""
+def efface() -> None:
+    """On défait : la navette glisse à rebours, un souffle d'étoffe qui descend."""
+    x = t(0.26)
+    souffle = passe_bas(bruit(0.26), 0.12) * np.sin(np.pi * x / 0.26)
+    f = 900 * np.exp(-x * 6) + 200
+    glisse = 0.3 * np.sin(2 * np.pi * np.cumsum(f) / RATE) * np.exp(-x * 12)
+    ecrire("efface", souffle + glisse, 0.45)
+
+
+def lignes() -> None:
+    """Une ligne est juste : six notes de balafon qui montent au fil des lignes terminées."""
     for i, midi in enumerate(PENTA):
         mix = np.zeros(int(0.42 * RATE))
-        pose(mix, lamelle(midi, 0.38), 0.0)
-        pose(mix, lamelle(midi + 12, 0.3), 0.02, 0.25)
-        ecrire(f"ile_{i}", mix, 0.7)
+        pose(mix, balafon(midi, 0.36), 0.0)
+        pose(mix, balafon(midi + 12, 0.3), 0.05, 0.35)
+        ecrire(f"ligne_{i}", mix, 0.7)
 
 
-def bloque() -> None:
-    """Pont refusé (il en croiserait un autre) : un « bong » sourd et court, sans agressivité."""
-    x = t(0.22)
-    f = 150 * np.exp(-x * 9) + 70
+def faute() -> None:
+    """Une ligne devient fautive : un coup de tambour d'aisselle qui descend, doux, sans gronder."""
+    x = t(0.3)
+    f = 220 * np.exp(-x * 10) + 90
     phase = 2 * np.pi * np.cumsum(f) / RATE
-    ecrire("bloque", np.sin(phase) * np.exp(-x * 16) + 0.2 * passe_bas(bruit(0.22), 0.3) * np.exp(-x * 60), 0.7)
+    peau = np.sin(phase) * np.exp(-x * 12)
+    ecrire("faute", peau + 0.15 * passe_bas(bruit(0.3), 0.3) * np.exp(-x * 50), 0.6)
 
 
 def annuler() -> None:
     """Retour en arrière : deux notes qui redescendent."""
     mix = np.zeros(int(0.34 * RATE))
-    pose(mix, lamelle(76, 0.2), 0.0)
-    pose(mix, lamelle(72, 0.26), 0.08)
+    pose(mix, balafon(76, 0.2), 0.0)
+    pose(mix, balafon(72, 0.26), 0.08)
     ecrire("annuler", mix, 0.6)
 
 
@@ -128,7 +139,7 @@ def indice() -> None:
     """Indice : trois notes claires qui scintillent."""
     mix = np.zeros(int(0.55 * RATE))
     for i, midi in enumerate((84, 88, 91)):
-        pose(mix, lamelle(midi, 0.4), i * 0.07, 0.8)
+        pose(mix, balafon(midi, 0.4), i * 0.07, 0.8)
     ecrire("indice", mix, 0.55)
 
 
@@ -142,9 +153,9 @@ def victoire() -> None:
     """Victoire : un arpège qui grimpe et se pose sur un accord."""
     mix = np.zeros(int(1.5 * RATE))
     for i, midi in enumerate((72, 76, 79, 84)):
-        pose(mix, lamelle(midi, 0.6), i * 0.1)
+        pose(mix, balafon(midi, 0.6), i * 0.1)
     for midi in (72, 76, 79, 84, 88):
-        pose(mix, lamelle(midi, 1.0), 0.46, 0.6)
+        pose(mix, balafon(midi, 1.0), 0.46, 0.6)
     ecrire("victoire", mix, 0.8)
 
 
@@ -152,9 +163,9 @@ def coffre() -> None:
     """Coffre : une pluie de notes vers l'aigu."""
     mix = np.zeros(int(1.4 * RATE))
     for i, midi in enumerate((72, 76, 79, 84, 88, 91, 96)):
-        pose(mix, lamelle(midi, 0.7), i * 0.06, 0.9 - i * 0.05)
-    pose(mix, lamelle(84, 0.8), 0.5, 0.5)
-    pose(mix, lamelle(96, 0.8), 0.5, 0.4)
+        pose(mix, balafon(midi, 0.7), i * 0.06, 0.9 - i * 0.05)
+    pose(mix, balafon(84, 0.8), 0.5, 0.5)
+    pose(mix, balafon(96, 0.8), 0.5, 0.4)
     ecrire("coffre", mix, 0.8)
 
 
@@ -162,19 +173,19 @@ def etoiles() -> None:
     """Étoiles : trois carillons de plus en plus hauts."""
     for i, midi in enumerate((79, 84, 88)):
         mix = np.zeros(int(0.6 * RATE))
-        pose(mix, lamelle(midi, 0.55), 0.0)
-        pose(mix, lamelle(midi + 12, 0.5), 0.03, 0.4)
+        pose(mix, balafon(midi, 0.55), 0.0)
+        pose(mix, balafon(midi + 12, 0.5), 0.03, 0.4)
         ecrire(f"etoile_{i}", mix, 0.7)
 
 
 def musique() -> None:
-    """Musique d'ambiance : huit mesures au bord de l'eau qui bouclent sans couture, sanza, basse ronde et shaker léger."""
-    tempo = 92
+    """Musique d'ambiance : huit mesures de cour d'atelier qui bouclent sans couture, balafon, basse ronde et shaker léger."""
+    tempo = 100
     beat = 60 / tempo
     bars = 8
     total = bars * 4 * beat
     mix = np.zeros(int(total * MUSIC_RATE))
-    chords = [(41, (60, 65, 69)), (48, (60, 64, 67)), (45, (60, 64, 69)), (43, (62, 67, 71))] * 2
+    chords = [(48, (60, 64, 67)), (45, (60, 64, 69)), (41, (60, 65, 69)), (43, (62, 67, 71))] * 2
     motif = [(0, 0), (0.5, 2), (1.5, 1), (2, 0), (2.5, 2), (3, 1), (3.5, 2)]
     melody = [
         [(0, 81), (1, 77), (2, 79), (2.5, 81), (3.5, 77)],
@@ -193,9 +204,9 @@ def musique() -> None:
             note = np.sin(2 * np.pi * hz(bass) * x) * np.exp(-x * 4) * np.minimum(1, x * 200)
             pose(mix, note, start + at * beat, 0.55, MUSIC_RATE, True)
         for at, k in motif:
-            pose(mix, lamelle(chord[k], 0.5, MUSIC_RATE), start + at * beat, 0.3, MUSIC_RATE, True)
+            pose(mix, balafon(chord[k], 0.5, MUSIC_RATE), start + at * beat, 0.3, MUSIC_RATE, True)
         for at, midi in melody[bar]:
-            pose(mix, lamelle(midi, 0.7, MUSIC_RATE), start + at * beat, 0.42, MUSIC_RATE, True)
+            pose(mix, balafon(midi, 0.7, MUSIC_RATE), start + at * beat, 0.42, MUSIC_RATE, True)
         for eighth in range(8):
             x = t(0.05, MUSIC_RATE)
             sh = (bruit(0.05, MUSIC_RATE) - passe_bas(bruit(0.05, MUSIC_RATE), 0.3)) * np.exp(-x * 70)
@@ -205,6 +216,6 @@ def musique() -> None:
 
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
-    for build in (pont, retrait, iles, bloque, annuler, indice, interface, victoire, coffre, etoiles, musique):
+    for build in (teinte, croix, efface, lignes, faute, annuler, indice, interface, victoire, coffre, etoiles, musique):
         build()
     print(f"{len(list(OUT.glob('*.wav')))} sons écrits dans {OUT}")

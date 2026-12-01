@@ -5,7 +5,7 @@ import dev.kevin.kevpagne.palette.Palette
 
 /**
  * Couleurs de l'écran, lues dans la palette du moteur (où contrastes et daltonismes sont testés).
- * Fond crème, texte brun, eau de la rivière, bois du castor ; l'orange latérite est réservé à l'action.
+ * Fond crème, texte brun, toile écrue et indigo ; le vert feuille est réservé à l'action.
  */
 object PagneColors {
     val Sand = Color(Palette.SAND)
@@ -20,31 +20,34 @@ object PagneColors {
     val ActionDeep = Color(Palette.ACTION_DEEP)
     val Sun = Color(Palette.SUN)
     val SunDeep = Color(Palette.SUN_DEEP)
-    val Danger = Color(Palette.ISLAND_OVER)
-    val Water = Color(Palette.WATER)
-    val WaterDeep = Color(Palette.WATER_DEEP)
-    val WaterLine = Color(Palette.WATER_LINE)
-    val Reed = Color(Palette.REED)
-    val Wood = Color(Palette.WOOD)
-    val WoodDark = Color(Palette.WOOD_DARK)
-    val WoodLight = Color(Palette.WOOD_LIGHT)
-    val Fur = Color(Palette.FUR)
-    val FurLight = Color(Palette.FUR_LIGHT)
-    val IslandOpen = Color(Palette.ISLAND_OPEN)
-    val IslandDone = Color(Palette.ISLAND_DONE)
-    val IslandOver = Color(Palette.ISLAND_OVER)
+    val Danger = Color(Palette.FAULT)
+    val Loom = Color(Palette.LOOM)
+    val LoomDark = Color(Palette.LOOM_DARK)
+    val LoomLight = Color(Palette.LOOM_LIGHT)
+    val Thread = Color(Palette.THREAD)
+    val Feather = Color(Palette.FEATHER)
+    val FeatherDeep = Color(Palette.FEATHER_DEEP)
+    val Mask = Color(Palette.MASK)
+    val Beak = Color(Palette.BEAK)
+    val Straw = Color(Palette.STRAW)
+    val Leaf = Color(Palette.LEAF)
+    val CellEmpty = Color(Palette.CELL_EMPTY)
+    val CellFill = Color(Palette.CELL_FILL)
+    val CellCross = Color(Palette.CELL_CROSS)
+    val LineDone = Color(Palette.LINE_DONE)
+    val Fault = Color(Palette.FAULT)
     val White = Color(Palette.WHITE)
     val Shadow = Color(Palette.SHADOW)
     val Scrim = Color(Palette.SCRIM)
 
-    /** Couleurs des six étangs de la rivière (tampons du carnet, confettis). */
+    /** Couleurs des six ateliers (tampons de la collection, confettis) : le ton principal de chaque teinture. */
     val Stages =
         listOf(
-            Color(0xFF2E7A50),
-            Color(0xFF1E78C2),
-            Color(0xFFB5387A),
-            Color(0xFF8C3209),
-            Color(0xFF5B3CA8),
-            Color(0xFF63361A),
+            Color(0xFF1C2763),
+            Color(0xFF17703A),
+            Color(0xFF7A4822),
+            Color(0xFFCF4528),
+            Color(0xFF34529E),
+            Color(0xFF9B481A),
         )
 }

@@ -15,29 +15,32 @@ import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.IntOffset
-import dev.kevin.kevpagne.domain.model.Link
+import dev.kevin.kevpagne.domain.model.Mark
+import dev.kevin.kevpagne.domain.rules.Rules
 import dev.kevin.kevpagne.game.GameEvent
 import dev.kevin.kevpagne.game.GameUiState
 import dev.kevin.kevpagne.game.Pointer
 import dev.kevin.kevpagne.resources.Res
-import dev.kevin.kevpagne.resources.island_done
-import dev.kevin.kevpagne.resources.island_label
-import dev.kevin.kevpagne.resources.island_open
-import dev.kevin.kevpagne.resources.island_over
-import dev.kevin.kevpagne.resources.link_action
-import dev.kevin.kevpagne.resources.link_label
+import dev.kevin.kevpagne.resources.cell_action_cross
+import dev.kevin.kevpagne.resources.cell_action_fill
+import dev.kevin.kevpagne.resources.cell_crossed
+import dev.kevin.kevpagne.resources.cell_empty
+import dev.kevin.kevpagne.resources.cell_filled
+import dev.kevin.kevpagne.resources.cell_label
+import dev.kevin.kevpagne.resources.clue_column
+import dev.kevin.kevpagne.resources.clue_done
+import dev.kevin.kevpagne.resources.clue_row
 import dev.kevin.kevpagne.scene.BoardGeometry
 import dev.kevin.kevpagne.ui.components.PagneIcons
-import dev.kevin.kevpagne.ui.theme.PagneColors
 import dev.kevin.kevpagne.ui.theme.Dimens
-import org.jetbrains.compose.resources.pluralStringResource
+import dev.kevin.kevpagne.ui.theme.PagneColors
 import org.jetbrains.compose.resources.stringResource
 import kotlin.math.roundToInt
 
 /**
- * Les éléments que lisent les lecteurs d'écran (et les parcours automatisés) : chaque île avec son
- * compte, et chaque passage entre deux îles, dont l'action d'accessibilité fait tourner les ponts
- * (0, 1, 2) sans avoir à glisser. Aucun n'arrête le doigt : le geste reste au plateau.
+ * Les éléments que lisent les lecteurs d'écran (et les parcours automatisés) : chaque indice, et
+ * chaque case avec sa marque, dont l'action d'accessibilité joue l'outil en main sans avoir à toucher
+ * juste. Aucun n'arrête le doigt : le geste reste au plateau.
  */
 @Composable
 fun BoardTargets(
@@ -46,71 +49,58 @@ fun BoardTargets(
     onEvent: (GameEvent) -> Unit,
 ) {
     val level = state.game.level
-    level.links.forEach { LinkTarget(it, state.game.bridges[it.id], g, onEvent) }
-    level.islands.forEach { island ->
-        val missing = state.game.missing(island.id)
-        val label = pluralStringResource(Res.plurals.island_label, island.need, island.id + 1, island.need, state.game.count(island.id))
-        val status =
-            stringResource(
-                when {
-                    missing == 0 -> Res.string.island_done
-                    missing < 0 -> Res.string.island_over
-                    else -> Res.string.island_open
-                },
-            )
-        val c = g.center(island)
-        val r = g.islandRadius
+    val density = LocalDensity.current
+    val side = with(density) { g.cell.toDp() }
+    val action = stringResource(if (state.tool == Mark.CROSS) Res.string.cell_action_cross else Res.string.cell_action_fill)
+    val marks =
+        mapOf(
+            Mark.EMPTY to stringResource(Res.string.cell_empty),
+            Mark.FILL to stringResource(Res.string.cell_filled),
+            Mark.CROSS to stringResource(Res.string.cell_crossed),
+        )
+    val done = stringResource(Res.string.clue_done)
+    for (line in level.lines) {
+        val clue = level.clue(line).ifEmpty { listOf(0) }.joinToString(" ")
+        val label =
+            stringResource(if (line.vertical) Res.string.clue_column else Res.string.clue_row, line.index + 1, clue)
+        val r = lineRect(g, line)
+        val solved = Rules.isDone(state.game, line)
         Box(
             Modifier
-                .offset { IntOffset((c.x - r).roundToInt(), (c.y - r).roundToInt()) }
-                .size(with(LocalDensity.current) { (2 * r).toDp() })
-                .testTag("ile-${island.id}")
+                .offset { IntOffset((r.left).roundToInt(), r.top.roundToInt()) }
+                .size(with(density) { r.width.toDp() }, with(density) { r.height.toDp() })
+                .testTag(if (line.vertical) "colonne-${line.index}" else "rangee-${line.index}")
+                .semantics {
+                    contentDescription = label
+                    if (solved) stateDescription = done
+                },
+        )
+    }
+    for (cell in 0 until level.size) {
+        val corner = g.corner(cell)
+        val label = stringResource(Res.string.cell_label, level.x(cell) + 1, level.y(cell) + 1)
+        val status = marks.getValue(state.game.mark(cell))
+        Box(
+            Modifier
+                .offset { IntOffset(corner.x.roundToInt(), corner.y.roundToInt()) }
+                .size(side)
+                .testTag("case-$cell")
                 .semantics {
                     contentDescription = label
                     stateDescription = status
+                    customActions =
+                        listOf(
+                            CustomAccessibilityAction(action) {
+                                onEvent(GameEvent.Stroke(cell, cell))
+                                true
+                            },
+                        )
                 },
         )
     }
 }
 
-/** Le couloir entre deux îles, hors de leurs zones tactiles, pour les lecteurs d'écran. */
-@Composable
-private fun LinkTarget(
-    link: Link,
-    count: Int,
-    g: BoardGeometry,
-    onEvent: (GameEvent) -> Unit,
-) {
-    val a = g.center(link.a)
-    val b = g.center(link.b)
-    val half = g.cell * CORRIDOR
-    val left = if (link.horizontal) a.x + g.touchRadius else a.x - half
-    val top = if (link.horizontal) a.y - half else a.y + g.touchRadius
-    val width = if (link.horizontal) b.x - a.x - 2 * g.touchRadius else 2 * half
-    val height = if (link.horizontal) 2 * half else b.y - a.y - 2 * g.touchRadius
-    if (width <= 0f || height <= 0f) return
-    val label = pluralStringResource(Res.plurals.link_label, count, link.a + 1, link.b + 1, count)
-    val action = stringResource(Res.string.link_action)
-    val density = LocalDensity.current
-    Box(
-        Modifier
-            .offset { IntOffset(left.roundToInt(), top.roundToInt()) }
-            .size(with(density) { width.toDp() }, with(density) { height.toDp() })
-            .testTag("liaison-${link.id}")
-            .semantics {
-                contentDescription = label
-                customActions =
-                    listOf(
-                        CustomAccessibilityAction(action) {
-                            onEvent(GameEvent.LinkTapped(link.id))
-                            true
-                        },
-                    )
-            },
-    )
-}
-
-/** La main du tutoriel glisse d'une île à l'autre, encore et encore, pour montrer le geste. */
+/** La main du tutoriel glisse le long du trait à faire, encore et encore, pour montrer le geste. */
 @Composable
 fun TutorialHand(
     g: BoardGeometry,
@@ -139,7 +129,6 @@ fun TutorialHand(
     )
 }
 
-private const val CORRIDOR = 0.4f
 private const val HAND_MS = 1600L
 private const val HAND_START = 0.15f
 private const val HAND_TRAVEL = 0.55f

@@ -33,8 +33,8 @@ fun GameScreen(
 
 /**
  * L'écran de jeu. De haut en bas, toujours au même endroit : la barre du niveau et le compteur
- * d'îles, le bandeau de conseil (hauteur fixe : le plateau ne bouge jamais), l'étang, puis les trois
- * outils sous le pouce.
+ * de lignes justes, le bandeau de conseil (hauteur fixe : le plateau ne bouge jamais), le métier à
+ * tisser, puis annuler, l'outil et l'indice sous le pouce.
  */
 @Composable
 fun GameScreenContent(

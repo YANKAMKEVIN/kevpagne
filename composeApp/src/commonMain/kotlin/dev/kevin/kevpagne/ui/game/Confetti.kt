@@ -27,7 +27,7 @@ private class Piece(
     val color: Color,
 )
 
-/** Pluie de confettis et de copeaux aux couleurs de la rivière : deux secondes, puis plus rien n'est dessiné. */
+/** Pluie de confettis et de brins de fil aux couleurs des teintures : deux secondes, puis plus rien n'est dessiné. */
 @Composable
 fun Confetti(modifier: Modifier = Modifier) {
     val pieces =
@@ -76,7 +76,7 @@ fun Confetti(modifier: Modifier = Modifier) {
     }
 }
 
-private val CONFETTI = PagneColors.Stages + listOf(PagneColors.Sun, PagneColors.WoodLight, PagneColors.Water)
+private val CONFETTI = PagneColors.Stages + listOf(PagneColors.Sun, PagneColors.Feather, PagneColors.Leaf)
 
 private const val SEED = 2026
 private const val PIECES = 70

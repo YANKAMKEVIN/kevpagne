@@ -86,7 +86,7 @@ class BoardGeometry(
     companion object {
         /** Place d'un chiffre d'indice, en part de case. */
         const val CLUE_RATIO = 0.62f
-        private const val MARGIN = 0.4f
+        private const val MARGIN = 1.2f
         private const val GAP = 0.12f
         private const val HALF = 0.5f
 

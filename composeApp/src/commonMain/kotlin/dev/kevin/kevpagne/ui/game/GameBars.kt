@@ -46,7 +46,6 @@ import dev.kevin.kevpagne.resources.game_hard
 import dev.kevin.kevpagne.resources.game_level
 import dev.kevin.kevpagne.resources.game_pause
 import dev.kevin.kevpagne.resources.tool_hint
-import dev.kevin.kevpagne.resources.tool_restart
 import dev.kevin.kevpagne.resources.tool_undo
 import dev.kevin.kevpagne.ui.components.PagneIcons
 import dev.kevin.kevpagne.ui.components.LocalAnimated
@@ -59,7 +58,7 @@ import dev.kevin.kevpagne.ui.theme.Dimens
 import dev.kevin.kevpagne.ui.theme.Spacing
 import org.jetbrains.compose.resources.stringResource
 
-/** Barre du haut : pause à gauche, niveau au centre, îles prêtes à droite (le compteur défile et sautille). */
+/** Barre du haut : pause à gauche, niveau au centre, lignes justes à droite (le compteur défile et sautille). */
 @Composable
 fun GameTopBar(
     state: GameUiState,
@@ -128,7 +127,10 @@ fun GameTopBar(
     }
 }
 
-/** Les trois outils, gratuits et sans limite : annuler, indice, recommencer. */
+/**
+ * Sous le pouce : annuler, le sélecteur d'outil (teindre ou croiser) au centre, et l'indice. Annuler et
+ * l'indice sont gratuits et sans limite ; recommencer est dans la pause.
+ */
 @Composable
 fun GameToolBar(
     state: GameUiState,
@@ -136,7 +138,7 @@ fun GameToolBar(
 ) {
     val playing = state.game.status == Status.PLAYING && state.overlay == Overlay.None
     Row(
-        Modifier.fillMaxWidth().height(Dimens.toolBar).padding(horizontal = Spacing.l),
+        Modifier.fillMaxWidth().height(Dimens.toolBar).padding(horizontal = Spacing.m),
         horizontalArrangement = Arrangement.SpaceEvenly,
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -147,10 +149,13 @@ fun GameToolBar(
             enabled = state.canUndo,
             urgent = state.faults.isNotEmpty() && state.canUndo,
         ) { onEvent(GameEvent.UndoClicked) }
+        ToolSwitch(
+            tool = state.tool,
+            enabled = playing,
+            beckon = state.pointAt?.takeIf { it.switchTool }?.mark,
+            onChoose = { onEvent(GameEvent.ToolChosen(it)) },
+        )
         Tool(PagneIcons.Hint, stringResource(Res.string.tool_hint), "indice", enabled = playing) { onEvent(GameEvent.HintClicked) }
-        Tool(PagneIcons.Restart, stringResource(Res.string.tool_restart), "recommencer", enabled = state.canUndo) {
-            onEvent(GameEvent.RestartClicked)
-        }
     }
 }
 

@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_title">Ponts du\ncastor</string>
+    <string name="app_title">Pagne du\ntisserin</string>
     <string name="back">Retour</string>
 
     <!-- Accueil -->
     <string name="home_resume">Reprendre le niveau %1$d</string>
-    <string name="home_daily_locked">Étang du jour dès le niveau %1$d</string>
-    <string name="home_daily_done">Étang du jour réussi</string>
-    <string name="home_daily_pitch">Un étang par jour, le même pour tous</string>
+    <string name="home_daily_locked">Pagne du jour dès le niveau %1$d</string>
+    <string name="home_daily_done">Pagne du jour tissé</string>
+    <string name="home_daily_pitch">Un pagne par jour, le même pour tous</string>
     <plurals name="stars">
         <item quantity="one">%1$d étoile</item>
         <item quantity="other">%1$d étoiles</item>
@@ -21,87 +21,85 @@
         <item quantity="other">%1$d jours de suite</item>
     </plurals>
 
-    <!-- Étangs de la rivière -->
-    <string name="stage_0">Étang des Nénuphars</string>
-    <string name="stage_1">Rivière aux Roseaux</string>
-    <string name="stage_2">Lac des Pirogues</string>
-    <string name="stage_3">Marigot des Hérons</string>
-    <string name="stage_4">Delta des Mangroves</string>
-    <string name="stage_5">Grand Fleuve</string>
+    <!-- Ateliers de tissage -->
+    <string name="stage_0">Atelier d’Abeokuta</string>
+    <string name="stage_1">Métiers de Bonwire</string>
+    <string name="stage_2">Berges de Ségou</string>
+    <string name="stage_3">Cour de Koudougou</string>
+    <string name="stage_4">Collines de Bamenda</string>
+    <string name="stage_5">Palais du Kasaï</string>
 
     <!-- Partie -->
     <string name="game_level">Niveau %1$d</string>
-    <string name="game_daily">Étang du jour</string>
+    <string name="game_daily">Pagne du jour</string>
     <string name="game_hard">Niveau corsé</string>
-    <string name="game_beyond">Au-delà de la rivière</string>
+    <string name="game_beyond">Au-delà des ateliers</string>
     <string name="game_pause">Pause</string>
-    <string name="game_done_short">îles prêtes</string>
-    <string name="game_done">%1$d îles prêtes sur %2$d</string>
-    <plurals name="island_label">
-        <item quantity="one">Île %1$d, veut %2$d pont, en a %3$d</item>
-        <item quantity="other">Île %1$d, veut %2$d ponts, en a %3$d</item>
-    </plurals>
-    <string name="island_done">complète</string>
-    <string name="island_over">trop de ponts</string>
-    <string name="island_open">à compléter</string>
-    <plurals name="link_label">
-        <item quantity="one">Passage entre l’île %1$d et l’île %2$d : %3$d pont</item>
-        <item quantity="other">Passage entre l’île %1$d et l’île %2$d : %3$d ponts</item>
-    </plurals>
-    <string name="link_action">Poser ou retirer un pont</string>
+    <string name="game_done_short">lignes justes</string>
+    <string name="game_done">%1$d lignes justes sur %2$d</string>
+    <string name="cell_label">Case colonne %1$d, rangée %2$d</string>
+    <string name="cell_empty">vide</string>
+    <string name="cell_filled">teinte</string>
+    <string name="cell_crossed">croisée</string>
+    <string name="cell_action_fill">Teindre ou effacer</string>
+    <string name="cell_action_cross">Croiser ou effacer</string>
+    <string name="clue_row">Rangée %1$d, indice %2$s</string>
+    <string name="clue_column">Colonne %1$d, indice %2$s</string>
+    <string name="clue_done">juste</string>
+    <string name="line_row">Rangée %1$d (%2$s)</string>
+    <string name="line_column">Colonne %1$d (%2$s)</string>
     <string name="tool_undo">Annuler</string>
     <string name="tool_hint">Indice</string>
-    <string name="tool_restart">Rejouer</string>
+    <string name="tool_switch">Outil</string>
+    <string name="tool_fill">Teindre</string>
+    <string name="tool_cross">Croiser</string>
 
     <!-- Bandeau de conseil -->
-    <string name="lesson_drag">Glisse le doigt d’une île à l’autre : un pont se pose.</string>
-    <string name="lesson_double">Refais le même geste : le pont devient double.</string>
-    <string name="lesson_count">Le chiffre dit combien de ponts touchent l’île, ni plus ni moins.</string>
-    <string name="lesson_crossing">Deux ponts ne se croisent jamais. Lequel poser ici ?</string>
-    <string name="hint_only_way">Cette île à %1$d n’a plus qu’une voisine possible : ses ponts partent par là.</string>
-    <plurals name="hint_all_needed">
-        <item quantity="one">Cette île à %1$d n’a que %2$d voisine : il lui faut tous les ponts possibles.</item>
-        <item quantity="other">Cette île à %1$d n’a que %2$d voisines : il lui faut tous les ponts possibles.</item>
-    </plurals>
-    <plurals name="hint_at_least">
-        <item quantity="one">Cette île à %1$d n’a que %2$d voisine : même au maximum ailleurs, un pont passe ici.</item>
-        <item quantity="other">Cette île à %1$d n’a que %2$d voisines : même au maximum ailleurs, un pont passe ici.</item>
-    </plurals>
-    <string name="hint_chain">Déduction plus longue : ce pont fait partie de la seule solution. Cherche pourquoi !</string>
-    <string name="hint_over">Cette île à %1$d a trop de ponts : retires-en un ici.</string>
-    <string name="hint_wrong">Ce pont mène à une impasse : retire-le.</string>
-    <string name="hint_none">Rien de sûr à conseiller : regarde les îles qui ont peu de voisines.</string>
-    <string name="fault_over">Cette île veut %1$d ponts, pas un de plus.</string>
-    <string name="fault_cut">Ces îles sont complètes mais coupées du reste : tout doit être relié.</string>
-    <string name="blocked_crossing">Interdit : deux ponts ne se croisent jamais.</string>
+    <string name="lesson_drag">Glisse le doigt le long de la rangée montrée : ses cases se teignent.</string>
+    <string name="lesson_clues">Chaque chiffre est une suite de cases teintes, dans l’ordre, séparées par au moins un blanc.</string>
+    <string name="lesson_cross">Prends la croix : elle marque les cases qui restent vides, pour ne plus y penser.</string>
+    <string name="lesson_overlap">Une longue suite recouvre toujours le milieu de sa ligne, où qu’on la place.</string>
+    <string name="hint_full_fill">%1$s : les suites et leurs blancs remplissent la ligne d’un bord à l’autre. Teins les cases montrées.</string>
+    <string name="hint_overlap_fill">%1$s : où que tu glisses la longue suite, elle recouvre les cases montrées. Teins-les.</string>
+    <string name="hint_edge_fill">%1$s : avec ce qui est déjà posé, il ne reste qu’une façon de placer ces cases. Teins-les.</string>
+    <string name="hint_edge_cross">%1$s : avec ce qui est déjà posé, aucune suite ne peut atteindre ces cases. Croise-les.</string>
+    <string name="hint_done_cross">%1$s : toutes ses cases teintes sont déjà là. Croise le reste.</string>
+    <string name="hint_empty_cross">%1$s : indice 0, aucune case n’y est teinte. Croise-les toutes.</string>
+    <string name="hint_wrong">Rangée %1$d : la case entourée ne va pas avec le motif. Retire sa marque.</string>
+    <string name="hint_none">Le pagne est tissé : plus rien à conseiller.</string>
+    <string name="fault_too_many">%1$s : trop de cases teintes pour cet indice.</string>
+    <string name="fault_too_long">%1$s : une suite est plus longue que l’indice ne le permet.</string>
+    <string name="fault_too_many_runs">%1$s : trop de suites séparées pour cet indice.</string>
+    <string name="fault_no_room">%1$s : avec ces marques, les suites n’y tiennent plus.</string>
     <string name="upcoming">Niveau %1$d : %2$s</string>
-    <string name="feature_big_pond">des étangs plus grands</string>
-    <string name="feature_hungry">les îles gourmandes, jusqu’à 8 ponts</string>
-    <string name="feature_deep_water">les eaux profondes, à déduire en chaîne</string>
+    <string name="feature_big_cloth">des pagnes plus grands, 6 cases de côté et plus</string>
+    <string name="feature_chains">les suites en chaîne, à déduire ligne après ligne</string>
+    <string name="feature_grand_cloth">les grands pagnes, 9 cases et plus</string>
 
     <!-- Pause -->
     <string name="pause_title">Pause</string>
-    <string name="pause_saved">Ton chantier est gardé, pont par pont.</string>
+    <string name="pause_saved">Ton pagne est gardé, fil par fil.</string>
     <string name="pause_resume">Reprendre</string>
     <string name="pause_restart">Recommencer</string>
     <string name="pause_home">Accueil</string>
 
     <!-- Victoire -->
-    <string name="win_title_0">Pont bâti !</string>
-    <string name="win_title_1">Tout est relié !</string>
-    <string name="win_title_2">Beau chantier !</string>
-    <string name="win_title_3">Kossi est fier !</string>
-    <string name="win_title_4">Rivière domptée !</string>
-    <string name="win_title_5">Travail de castor !</string>
-    <string name="win_title_6">Ça tient debout !</string>
-    <string name="win_title_7">Passage ouvert !</string>
-    <string name="win_perfect">%1$d ponts posés sans indice ni retour : du premier coup !</string>
-    <string name="win_no_hint">%1$d ponts posés sans un seul indice.</string>
+    <string name="win_title_0">Pagne tissé !</string>
+    <string name="win_title_1">Quel motif !</string>
+    <string name="win_title_2">Belles couleurs !</string>
+    <string name="win_title_3">Tiko est fier !</string>
+    <string name="win_title_4">Fil à fil !</string>
+    <string name="win_title_5">Main de maître !</string>
+    <string name="win_title_6">Ça, c’est du wax !</string>
+    <string name="win_title_7">Prêt à porter !</string>
+    <string name="win_perfect">%1$d cases teintes sans indice ni retour : du premier coup !</string>
+    <string name="win_no_hint">%1$d cases teintes sans un seul indice.</string>
     <plurals name="win_with_hints">
-        <item quantity="one">%2$d ponts posés, avec %1$d indice.</item>
-        <item quantity="other">%2$d ponts posés, avec %1$d indices.</item>
+        <item quantity="one">%2$d cases teintes, avec %1$d indice.</item>
+        <item quantity="other">%2$d cases teintes, avec %1$d indices.</item>
     </plurals>
-    <string name="win_chest_open">Coffre ouvert ! Le tampon « %1$s » rejoint ton carnet.</string>
+    <string name="win_collection">« %1$s » rejoint ta collection.</string>
+    <string name="win_chest_open">Coffre ouvert ! Le sceau « %1$s » orne ta collection.</string>
     <string name="win_unlock">Au prochain niveau : %1$s.</string>
     <string name="win_continue">Continuer</string>
 
@@ -111,27 +109,26 @@
     <string name="settings_sfx">Bruitages</string>
     <string name="settings_haptics">Vibrations</string>
     <string name="how_title">Comment jouer</string>
-    <string name="how_1">Glisse le doigt d’une île à sa voisine en ligne droite : un pont se pose. Refais-le : il devient double. Une troisième fois : il disparaît.</string>
-    <string name="how_2">Le chiffre de chaque île dit combien de ponts doivent la toucher, ni plus ni moins.</string>
-    <string name="how_3">Deux ponts ne se croisent jamais, et à la fin toutes les îles doivent être reliées.</string>
-    <string name="how_4">Annuler, l’indice et recommencer sont gratuits et sans limite. L’indice explique son raisonnement.</string>
+    <string name="how_1">Touche une case ou glisse le long d’une ligne pour teindre. Avec la croix, tu marques les cases qui restent vides. Refaire le geste efface.</string>
+    <string name="how_2">Les chiffres au bout de chaque ligne sont les suites de cases teintes, dans l’ordre, séparées par au moins un blanc. « 0 » : la ligne est vide.</string>
+    <string name="how_3">Chaque pagne n’a qu’une solution, et elle se trouve sans jamais deviner. Une ligne fautive se montre en rouge, avec un « ! ».</string>
+    <string name="how_4">Annuler, l’indice et recommencer sont gratuits et sans limite. L’indice nomme la ligne et explique son raisonnement.</string>
     <string name="settings_fair">Ici, pas de pub, pas d’achat, pas de vies, pas d’attente, pas de compte. Tout se joue hors connexion.</string>
     <string name="settings_reset">Effacer ma progression</string>
     <string name="settings_reset_confirm">Touche encore pour tout effacer</string>
     <string name="settings_version">Version %1$s</string>
 
-    <!-- Carnet -->
-    <string name="album_title">Carnet du castor</string>
-    <string name="album_progress">%1$d / %2$d niveaux</string>
+    <!-- Collection -->
+    <string name="album_title">Collection de pagnes</string>
+    <string name="album_progress">%1$d / %2$d pagnes</string>
     <string name="album_locked">S’ouvre au niveau %1$d</string>
-    <string name="album_stamp_done">Tampon obtenu</string>
-    <string name="album_stamp_todo">Tampon à gagner</string>
+    <string name="album_pagne_todo">Pagne %1$d, à tisser</string>
     <plurals name="album_best_streak">
         <item quantity="one">meilleure série : %1$d jour</item>
         <item quantity="other">meilleure série : %1$d jours</item>
     </plurals>
     <plurals name="album_beyond">
-        <item quantity="one">Et %1$d niveau gagné au-delà de la rivière.</item>
-        <item quantity="other">Et %1$d niveaux gagnés au-delà de la rivière.</item>
+        <item quantity="one">Et %1$d pagne tissé au-delà des ateliers.</item>
+        <item quantity="other">Et %1$d pagnes tissés au-delà des ateliers.</item>
     </plurals>
 </resources>

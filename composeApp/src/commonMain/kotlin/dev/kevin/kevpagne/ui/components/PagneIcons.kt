@@ -28,11 +28,18 @@ object PagneIcons {
                 "l2.400 1 2-3.500z",
         )
     }
-    val Album: ImageVector by lazy { stroke("carnet", "M6 3h11a2 2 0 012 2v16H8a2 2 0 01-2-2z", "M6 17h13", "M10 7h5", "M10 11h5") }
+    /** La collection : un pagne plié, rayé. */
+    val Album: ImageVector by lazy { stroke("collection", "M4 5h16v14H4z", "M4 9.500h16", "M4 14h16", "M9 5v14", "M15 5v14") }
+
+    /** Outil « croiser » : la croix, comme sur la toile. */
+    val Cross: ImageVector by lazy { stroke("croix", "M6.500 6.500l11 11", "M17.500 6.500l-11 11") }
     val Lock: ImageVector by lazy {
         stroke("cadenas", "M7 11h10a2 2 0 012 2v6a2 2 0 01-2 2H7a2 2 0 01-2-2v-6a2 2 0 012-2z", "M8 11V7a4 4 0 018 0v4")
     }
     val Check: ImageVector by lazy { stroke("fait", "M5 12.500l4.500 4.500L19 7.500") }
+
+    /** Outil « teindre » : une case pleine, comme sur la toile. */
+    val Fill: ImageVector by lazy { fill("teinte", "M5 7a2 2 0 012-2h10a2 2 0 012 2v10a2 2 0 01-2 2H7a2 2 0 01-2-2z") }
 
     val Star: ImageVector by lazy {
         fill("etoile", "M12 2.500l2.900 6.100 6.600.800-4.900 4.600 1.300 6.600L12 17.300l-5.900 3.300 1.300-6.600-4.900-4.600 6.600-.800z")

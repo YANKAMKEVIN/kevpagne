@@ -2,223 +2,269 @@ package dev.kevin.kevpagne.ui.game
 
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.lerp
 import dev.kevin.kevpagne.domain.model.Level
-import dev.kevin.kevpagne.domain.model.Link
+import dev.kevin.kevpagne.domain.model.Line
+import dev.kevin.kevpagne.domain.model.Mark
+import dev.kevin.kevpagne.domain.model.Stroke as PaintStroke
+import dev.kevin.kevpagne.palette.Dyes
 import dev.kevin.kevpagne.scene.BoardGeometry
-import dev.kevin.kevpagne.scene.LinkPose
-import dev.kevin.kevpagne.scene.Pt
+import dev.kevin.kevpagne.scene.CellPose
 import dev.kevin.kevpagne.ui.theme.PagneColors
 import kotlin.math.PI
-import kotlin.math.abs
 import kotlin.math.sin
 
-fun Pt.offset(): Offset = Offset(x, y)
+/** Le rectangle d'une ligne de la grille. */
+fun lineRect(
+    g: BoardGeometry,
+    line: Line,
+): Rect =
+    if (line.vertical) {
+        Rect(Offset(g.gridLeft + line.index * g.cell, g.gridTop), Size(g.cell, g.gridHeight))
+    } else {
+        Rect(Offset(g.gridLeft, g.gridTop + line.index * g.cell), Size(g.gridWidth, g.cell))
+    }
 
-/** L'étang : l'eau, ses rides, les repères de la grille et quelques roseaux sur les berges. Décor fixe. */
-fun DrawScope.drawPond(
+private fun cellRect(
+    g: BoardGeometry,
+    cell: Int,
+    inset: Float = 0f,
+): Rect {
+    val c = g.corner(cell)
+    return Rect(Offset(c.x + inset, c.y + inset), Size(g.cell - 2 * inset, g.cell - 2 * inset))
+}
+
+/**
+ * Le métier à tisser : les bandeaux des indices (une rangée sur deux plus foncée, pour suivre la ligne
+ * de l'œil), le cadre de bois et la toile écrue. Décor fixe.
+ */
+fun DrawScope.drawLoom(
     g: BoardGeometry,
     level: Level,
 ) {
-    val pad = g.cell * 0.18f
-    val corner = CornerRadius(g.cell * 0.6f)
-    drawRoundRect(PagneColors.WaterDeep, Offset(g.left - pad, g.top - pad), Size(g.pondWidth + 2 * pad, g.pondHeight + 2 * pad), corner)
+    val pad = g.cell * 0.12f
+    val rowPanel = g.slot * g.rowSlots + pad
+    val columnPanel = g.slot * g.columnSlots + pad
+    val corner = CornerRadius(g.cell * 0.25f)
+    drawRoundRect(PagneColors.Paper, Offset(g.gridLeft - rowPanel, g.gridTop), Size(rowPanel, g.gridHeight), corner)
+    drawRoundRect(PagneColors.Paper, Offset(g.gridLeft, g.gridTop - columnPanel), Size(g.gridWidth, columnPanel), corner)
+    val stripe = PagneColors.SandDeep.copy(alpha = 0.6f)
+    for (y in 0 until level.height step 2) {
+        drawRect(stripe, Offset(g.gridLeft - rowPanel, g.gridTop + y * g.cell), Size(rowPanel, g.cell))
+    }
+    for (x in 0 until level.width step 2) {
+        drawRect(stripe, Offset(g.gridLeft + x * g.cell, g.gridTop - columnPanel), Size(g.cell, columnPanel))
+    }
+    // Le cadre : deux barres de bois, l'ombre dessous.
+    val frame = g.cell * 0.16f
     drawRoundRect(
-        PagneColors.Water,
-        Offset(g.left - pad * 0.6f, g.top - pad * 0.6f),
-        Size(
-            g.pondWidth + pad * 1.2f,
-            g.pondHeight + pad * 1.2f,
-        ),
+        PagneColors.Shadow,
+        Offset(g.gridLeft - frame, g.gridTop - frame + frame * 0.6f),
+        Size(g.gridWidth + 2 * frame, g.gridHeight + 2 * frame),
         corner,
     )
-    // Rides : de petits arcs posés sur une case sur trois, toujours aux mêmes endroits.
-    for (x in 0 until level.width) {
-        for (y in 0 until level.height) {
-            val c = Offset(g.left + (x + 0.5f) * g.cell, g.top + (y + 0.5f) * g.cell)
-            if ((x * 7 + y * 3) % 5 == 0 && level.islandAt(x, y) == null) {
-                drawArc(
-                    PagneColors.WaterLine,
-                    200f,
-                    140f,
-                    false,
-                    Offset(c.x - g.cell * 0.28f, c.y - g.cell * 0.1f),
-                    Size(g.cell * 0.56f, g.cell * 0.3f),
-                    style = Stroke(g.cell * 0.045f, cap = StrokeCap.Round),
-                )
-            } else {
-                drawCircle(PagneColors.WaterLine.copy(alpha = 0.7f), g.cell * 0.04f, c)
-            }
-        }
-    }
-    drawReeds(Offset(g.left - pad * 0.2f, g.top + g.pondHeight + pad * 0.2f), g.cell, 1f)
-    drawReeds(Offset(g.left + g.pondWidth + pad * 0.2f, g.top - pad * 0.2f), g.cell, -1f)
+    val outer = Size(g.gridWidth + 2 * frame, g.gridHeight + 2 * frame)
+    drawRoundRect(PagneColors.LoomDark, Offset(g.gridLeft - frame, g.gridTop - frame), outer, corner)
+    drawRoundRect(
+        PagneColors.Loom,
+        Offset(g.gridLeft - frame * 0.6f, g.gridTop - frame * 0.6f),
+        Size(g.gridWidth + 1.2f * frame, g.gridHeight + 1.2f * frame),
+        corner,
+    )
+    drawRect(PagneColors.CellEmpty, Offset(g.gridLeft, g.gridTop), Size(g.gridWidth, g.gridHeight))
 }
 
-private fun DrawScope.drawReeds(
-    base: Offset,
-    cell: Float,
-    side: Float,
+/** Les fils de la trame : fins entre les cases, plus marqués toutes les cinq cases pour compter. */
+fun DrawScope.drawGridLines(
+    g: BoardGeometry,
+    level: Level,
 ) {
-    for (i in 0..2) {
-        val x = base.x + side * i * cell * 0.14f
-        val tip = Offset(x + side * cell * 0.08f * i, base.y - side * cell * (0.55f + 0.12f * i))
-        drawLine(PagneColors.Reed, Offset(x, base.y), tip, cell * 0.05f, StrokeCap.Round)
-        drawOval(
-            PagneColors.WoodDark,
-            Offset(tip.x - cell * 0.045f, tip.y - side * cell * 0.02f - cell * 0.08f),
-            Size(
-                cell * 0.09f,
-                cell * 0.18f,
-            ),
+    for (x in 0..level.width) {
+        val major = x % MAJOR == 0 || x == level.width
+        val px = g.gridLeft + x * g.cell
+        drawLine(
+            if (major) PagneColors.LoomLight else PagneColors.Thread,
+            Offset(px, g.gridTop),
+            Offset(px, g.gridTop + g.gridHeight),
+            g.cell * if (major) 0.05f else 0.025f,
+        )
+    }
+    for (y in 0..level.height) {
+        val major = y % MAJOR == 0 || y == level.height
+        val py = g.gridTop + y * g.cell
+        drawLine(
+            if (major) PagneColors.LoomLight else PagneColors.Thread,
+            Offset(g.gridLeft, py),
+            Offset(g.gridLeft + g.gridWidth, py),
+            g.cell * if (major) 0.05f else 0.025f,
         )
     }
 }
 
-/** Où dessiner une planche : ses deux bouts, au ras des îles, décalés de [shift] vers le côté. */
-private fun plankEnds(
+/** Une case teinte : indigo, avec le grain d'un sergé (fines diagonales claires). */
+private fun DrawScope.drawDyed(
     g: BoardGeometry,
-    link: Link,
-    shift: Float,
-): Pair<Offset, Offset> {
-    val a = g.center(link.a).offset()
-    val b = g.center(link.b).offset()
-    val r = g.islandRadius * 0.85f
-    return if (link.horizontal) {
-        Offset(a.x + r, a.y + shift) to Offset(b.x - r, b.y + shift)
-    } else {
-        Offset(a.x + shift, a.y + r) to Offset(b.x + shift, b.y - r)
-    }
-}
-
-/** Une planche du castor : bois sombre, cœur clair, et des lattes en travers. [length] (0..1) la fait pousser. */
-fun DrawScope.drawPlank(
-    g: BoardGeometry,
-    link: Link,
-    shift: Float,
-    length: Float = 1f,
+    rect: Rect,
+    color: Color,
     alpha: Float = 1f,
-    tint: Color? = null,
 ) {
-    if (length <= 0f || alpha <= 0f) return
-    val (start, full) = plankEnds(g, link, shift)
-    val end = Offset(start.x + (full.x - start.x) * length, start.y + (full.y - start.y) * length)
-    val w = g.cell * 0.16f
-    drawLine(tint ?: PagneColors.WoodDark, start, end, w, StrokeCap.Round, alpha = alpha)
-    drawLine(tint?.copy(alpha = 0.6f) ?: PagneColors.WoodLight, start, end, w * 0.55f, StrokeCap.Round, alpha = alpha)
-    val span = if (link.horizontal) end.x - start.x else end.y - start.y
-    val step = g.cell * 0.3f
-    var d = step / 2
-    while (d < span) {
-        val p = if (link.horizontal) Offset(start.x + d, start.y) else Offset(start.x, start.y + d)
-        val half = w * 0.5f
-        val (from, to) =
-            if (link.horizontal) {
-                Offset(p.x, p.y - half) to Offset(p.x, p.y + half)
-            } else {
-                Offset(p.x - half, p.y) to
-                    Offset(p.x + half, p.y)
-            }
-        drawLine(PagneColors.WoodDark, from, to, g.cell * 0.025f, alpha = alpha * 0.8f)
+    drawRoundRect(color, rect.topLeft, rect.size, CornerRadius(g.cell * 0.08f), alpha = alpha)
+    val step = g.cell * 0.22f
+    var d = step
+    while (d < rect.width * 2) {
+        val from = Offset(rect.left + minOf(d, rect.width), rect.top + maxOf(0f, d - rect.width))
+        val to = Offset(rect.left + maxOf(0f, d - rect.height), rect.top + minOf(d, rect.height))
+        drawLine(PagneColors.White, from, to, g.cell * 0.02f, alpha = 0.12f * alpha)
         d += step
     }
 }
 
-/** Écart entre les deux planches d'un pont double. */
-fun gap(g: BoardGeometry): Float = g.cell * 0.12f
-
-/** Les ponts d'une liaison à l'instant présent : ils poussent, glissent de côté ou s'effacent. */
-fun DrawScope.drawBridge(
+/** Une croix : la case est vide pour sûr. [length] (0..1) la fait se tracer. */
+private fun DrawScope.drawCross(
     g: BoardGeometry,
-    link: Link,
-    pose: LinkPose,
+    cell: Int,
+    length: Float,
+    alpha: Float = 1f,
 ) {
-    val p = pose.progress.coerceIn(0f, 1f)
-    val grow = BoardGeometry.overshoot(p).coerceAtMost(1f)
-    val d = gap(g)
-    when {
-        pose.to == pose.from -> repeat(pose.to) { drawPlank(g, link, offsetOf(it, pose.to, d)) }
-        pose.to > pose.from -> {
-            // Un pont de plus : le premier glisse de côté, le nouveau pousse d'une île à l'autre.
-            if (pose.from == 1) drawPlank(g, link, -d * p)
-            drawPlank(g, link, offsetOf(pose.to - 1, pose.to, d), grow)
+    val r = cellRect(g, cell, g.cell * 0.28f)
+    val w = g.cell * 0.07f
+    val l = length.coerceIn(0f, 1f)
+    drawLine(PagneColors.CellCross, r.topLeft, Offset(r.left + r.width * l, r.top + r.height * l), w, StrokeCap.Round, alpha = alpha)
+    drawLine(PagneColors.CellCross, r.topRight, Offset(r.right - r.width * l, r.top + r.height * l), w, StrokeCap.Round, alpha = alpha)
+}
+
+private fun DrawScope.drawMark(
+    g: BoardGeometry,
+    cell: Int,
+    mark: Mark,
+    progress: Float,
+    alpha: Float,
+) {
+    when (mark) {
+        Mark.FILL -> {
+            val grow = BoardGeometry.overshoot(progress.coerceIn(0f, 1f))
+            val inset = g.cell * (INSET + (1f - grow) * 0.3f)
+            drawDyed(g, cellRect(g, cell, inset.coerceAtLeast(0f)), PagneColors.CellFill, alpha)
         }
-        else -> {
-            // Retrait : les planches en trop s'effacent, celle qui reste revient au milieu.
-            if (pose.to == 1) drawPlank(g, link, -d * (1f - p))
-            for (i in pose.to until pose.from) drawPlank(g, link, offsetOf(i, pose.from, d), alpha = 1f - p)
+        Mark.CROSS -> drawCross(g, cell, BoardGeometry.easeOut(progress), alpha)
+        Mark.EMPTY -> Unit
+    }
+}
+
+/**
+ * Une case à l'instant présent : la nouvelle marque apparaît en rebondissant, l'ancienne s'efface.
+ * À la victoire, la case prend la couleur de sa teinture (le fond pour une case vide).
+ */
+fun DrawScope.drawCell(
+    g: BoardGeometry,
+    level: Level,
+    cell: Int,
+    pose: CellPose,
+    won: Boolean,
+) {
+    if (won && pose.dye >= 0f) {
+        val d = pose.dye
+        val target = Color(Dyes.colorOf(level, cell))
+        if (level.solution[cell]) {
+            drawDyed(g, cellRect(g, cell, g.cell * INSET * (1f - d)), lerp(PagneColors.CellFill, target, d))
+        } else {
+            drawRect(target, cellRect(g, cell).topLeft, cellRect(g, cell).size, alpha = d)
+            if (pose.to == Mark.CROSS) drawCross(g, cell, 1f, alpha = 1f - d)
+        }
+        return
+    }
+    val p = pose.progress
+    if (pose.from != pose.to && p < 1f) drawMark(g, cell, pose.from, 1f, 1f - p)
+    drawMark(g, cell, pose.to, p, if (pose.from == pose.to) 1f else p.coerceAtLeast(MIN_ALPHA))
+}
+
+/** La rangée et la colonne sous le doigt, éclairées pour ne pas se perdre dans les petites cases. */
+fun DrawScope.drawCursor(
+    g: BoardGeometry,
+    level: Level,
+    cell: Int,
+) {
+    for (line in level.linesThrough(cell)) {
+        val r = lineRect(g, line)
+        drawRect(PagneColors.Sun, r.topLeft, r.size, alpha = 0.18f)
+    }
+}
+
+/** Aperçu avant de lâcher : ce que le trait changerait, en transparence. */
+fun DrawScope.drawPreview(
+    g: BoardGeometry,
+    stroke: PaintStroke,
+) {
+    for (cell in stroke.cells) {
+        when (stroke.mark) {
+            Mark.FILL -> drawDyed(g, cellRect(g, cell, g.cell * INSET), PagneColors.CellFill, PREVIEW_ALPHA)
+            Mark.CROSS -> drawCross(g, cell, 1f, PREVIEW_ALPHA)
+            Mark.EMPTY -> {
+                val r = cellRect(g, cell, g.cell * INSET)
+                drawRect(PagneColors.CellEmpty, r.topLeft, r.size, alpha = 0.7f)
+                drawRect(PagneColors.Danger, r.topLeft, r.size, style = dashed(g), alpha = 0.8f)
+            }
         }
     }
 }
 
-fun offsetOf(
-    index: Int,
-    count: Int,
-    d: Float,
-): Float =
-    if (count < 2) {
-        0f
-    } else if (index == 0) {
-        -d
-    } else {
-        d
-    }
-
-/** Refus : un trait rouge en pointillé là où le pont aurait croisé, qui s'efface. */
-fun DrawScope.drawRefused(
+/** Halo de l'indice ou du tutoriel : la ligne en jaune, chaque case visée cerclée, la marque suggérée en filigrane. */
+fun DrawScope.drawFocus(
     g: BoardGeometry,
-    link: Link,
-    fade: Float,
+    focus: Focus,
+    strength: Float,
 ) {
-    if (fade <= 0f) return
-    val (a, b) = plankEnds(g, link, 0f)
-    val shake = sin(fade * PI.toFloat() * 6f) * g.cell * 0.05f * fade
-    val s = if (link.horizontal) Offset(0f, shake) else Offset(shake, 0f)
-    drawLine(
-        PagneColors.IslandOver,
-        a + s,
-        b + s,
-        g.cell * 0.09f,
-        StrokeCap.Round,
-        PathEffect.dashPathEffect(floatArrayOf(g.cell * 0.16f, g.cell * 0.14f)),
-        alpha = fade,
-    )
+    val color = if (focus.mark == Mark.EMPTY) PagneColors.Danger else PagneColors.Sun
+    focus.line?.let { lineRect(g, it).let { r -> drawRect(color, r.topLeft, r.size, alpha = 0.22f * strength) } }
+    for (cell in focus.cells) {
+        val r = cellRect(g, cell, g.cell * 0.06f)
+        val ring = Stroke(g.cell * 0.09f)
+        drawRoundRect(color, r.topLeft, r.size, CornerRadius(g.cell * 0.12f), style = ring, alpha = 0.5f + 0.5f * strength)
+        val c = r.center
+        when (focus.mark) {
+            Mark.FILL -> drawCircle(PagneColors.CellFill, g.cell * 0.12f, c, alpha = 0.55f)
+            Mark.CROSS -> drawCross(g, cell, 1f, alpha = 0.45f)
+            Mark.EMPTY -> Unit
+        }
+    }
 }
 
-/** Halo sous une liaison (indice, main du tutoriel, pont fautif). */
-fun DrawScope.drawLinkGlow(
+/** Une ligne qui vient de respecter son indice s'éclaire un instant. */
+fun DrawScope.drawLineFlash(
     g: BoardGeometry,
-    link: Link,
-    color: Color,
+    line: Line,
     strength: Float,
 ) {
     if (strength <= 0f) return
-    val (a, b) = plankEnds(g, link, 0f)
-    drawLine(color, a, b, g.cell * 0.5f, StrokeCap.Round, alpha = 0.55f * strength)
+    val r = lineRect(g, line)
+    drawRect(PagneColors.Sun, r.topLeft, r.size, alpha = 0.45f * strength)
 }
 
-/** Fil tendu de l'île de départ jusqu'au doigt, tant qu'aucune voisine n'est visée. */
-fun DrawScope.drawRope(
+/** Une ligne fautive : cadre rouge en pointillé, qui tremble quand la faute apparaît. */
+fun DrawScope.drawFaultFrame(
     g: BoardGeometry,
-    from: Int,
-    to: Offset,
+    line: Line,
+    shake: Float,
 ) {
-    val a = g.center(from).offset()
-    val dx = to.x - a.x
-    val dy = to.y - a.y
-    val end = if (abs(dx) >= abs(dy)) Offset(to.x, a.y) else Offset(a.x, to.y)
-    drawLine(
-        PagneColors.WoodDark,
-        a,
-        end,
-        g.cell * 0.05f,
-        StrokeCap.Round,
-        PathEffect.dashPathEffect(floatArrayOf(g.cell * 0.1f, g.cell * 0.1f)),
-        alpha = 0.6f,
-    )
+    val amount = if (shake in 0f..1f) sin(shake * PI.toFloat() * SHAKES) * g.cell * 0.1f * (1f - shake) else 0f
+    val r = lineRect(g, line).translate(if (line.vertical) Offset(0f, amount) else Offset(amount, 0f))
+    drawRect(PagneColors.Danger, r.topLeft, r.size, style = dashed(g, g.cell * 0.08f))
 }
+
+private fun dashed(
+    g: BoardGeometry,
+    width: Float = g.cell * 0.05f,
+): Stroke = Stroke(width, cap = StrokeCap.Round, pathEffect = PathEffect.dashPathEffect(floatArrayOf(g.cell * 0.16f, g.cell * 0.12f)))
+
+private const val MAJOR = 5
+private const val INSET = 0.07f
+private const val MIN_ALPHA = 0.6f
+private const val PREVIEW_ALPHA = 0.45f
+private const val SHAKES = 6f

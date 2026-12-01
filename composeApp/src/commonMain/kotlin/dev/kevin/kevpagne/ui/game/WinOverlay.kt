@@ -44,6 +44,7 @@ import dev.kevin.kevpagne.resources.pause_home
 import dev.kevin.kevpagne.resources.stars
 import dev.kevin.kevpagne.resources.streak
 import dev.kevin.kevpagne.resources.win_chest_open
+import dev.kevin.kevpagne.resources.win_collection
 import dev.kevin.kevpagne.resources.win_continue
 import dev.kevin.kevpagne.resources.win_no_hint
 import dev.kevin.kevpagne.resources.win_perfect
@@ -71,9 +72,10 @@ import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
 /**
- * Victoire. Le bouton « niveau suivant » est là tout de suite, sous le pouce : la fête (titre, Kossi
- * dans une pose qui change, étoiles qui tombent une à une, confettis) se joue autour sans jamais faire
- * attendre. La phrase nomme la performance ; la prochaine récompense vient en dernier.
+ * Victoire. Le bouton « niveau suivant » est là tout de suite, sous le pouce : la fête (titre, Tiko
+ * le tisserin dans une pose qui change, étoiles qui tombent une à une, confettis) se joue autour sans
+ * jamais faire attendre, pendant que le motif se teint sous le voile. La phrase nomme la performance,
+ * puis le pagne rejoint la collection ; la prochaine récompense vient en dernier.
  */
 @Composable
 fun WinOverlay(
@@ -196,14 +198,19 @@ private fun Stars(
     }
 }
 
-/** Kossi change de pose d'une victoire à l'autre. */
-private fun victoryPose(title: Int): Mood = if (title % 2 == 0) Mood.CHEER else Mood.PROUD
+/** Tiko change de pose d'une victoire à l'autre : ailes levées, fier avec sa paille, ou ravi. */
+private fun victoryPose(title: Int): Mood =
+    when (title % POSES) {
+        0 -> Mood.CHEER
+        1 -> Mood.PROUD
+        else -> Mood.HAPPY
+    }
 
 private fun starSize(index: Int): Dp = if (index == 1) Dimens.starBig else Dimens.starBig * SIDE_STAR
 
 /**
  * Ce que la victoire rapporte, ligne par ligne ([lines] déjà montrées) : la phrase sur la performance,
- * la série du jour, la nouveauté, puis la prochaine récompense. Les lignes cachées gardent leur place.
+ * le pagne qui rejoint la collection, la série du jour ou la nouveauté, puis la prochaine récompense. Les lignes cachées gardent leur place.
  */
 @Composable
 private fun Rewards(
@@ -213,20 +220,28 @@ private fun Rewards(
     fun Modifier.reveal(index: Int) = graphicsLayer { alpha = if (index < lines) 1f else 0f }
     Text(
         when {
-            overlay.hints > 0 -> pluralStringResource(Res.plurals.win_with_hints, overlay.hints, overlay.hints, overlay.bridges)
-            overlay.clean -> stringResource(Res.string.win_perfect, overlay.bridges)
-            else -> stringResource(Res.string.win_no_hint, overlay.bridges)
+            overlay.hints > 0 -> pluralStringResource(Res.plurals.win_with_hints, overlay.hints, overlay.hints, overlay.cells)
+            overlay.clean -> stringResource(Res.string.win_perfect, overlay.cells)
+            else -> stringResource(Res.string.win_no_hint, overlay.cells)
         },
         style = PagneTheme.type.bodyStrong,
         textAlign = TextAlign.Center,
         modifier = Modifier.fillMaxWidth().reveal(0).testTag("performance"),
     )
+    if (overlay.name.isNotEmpty()) {
+        Text(
+            stringResource(Res.string.win_collection, overlay.name),
+            style = PagneTheme.type.body,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.fillMaxWidth().reveal(1).testTag("collection-gain"),
+        )
+    }
     if (overlay.streak > 0) {
         Text(
             pluralStringResource(Res.plurals.streak, overlay.streak, overlay.streak),
             style = PagneTheme.type.body,
             textAlign = TextAlign.Center,
-            modifier = Modifier.fillMaxWidth().reveal(1),
+            modifier = Modifier.fillMaxWidth().reveal(2),
         )
     }
     overlay.unlocks?.let {
@@ -234,7 +249,7 @@ private fun Rewards(
             stringResource(Res.string.win_unlock, stringResource(it.label)),
             style = PagneTheme.type.body,
             textAlign = TextAlign.Center,
-            modifier = Modifier.fillMaxWidth().reveal(1),
+            modifier = Modifier.fillMaxWidth().reveal(2),
         )
     }
     when {
@@ -243,24 +258,25 @@ private fun Rewards(
                 stringResource(Res.string.win_chest_open, stringResource(stageName(overlay.chest))),
                 style = PagneTheme.type.body,
                 textAlign = TextAlign.Center,
-                modifier = Modifier.fillMaxWidth().reveal(2).testTag("coffre"),
+                modifier = Modifier.fillMaxWidth().reveal(3).testTag("coffre"),
             )
         overlay.toChest > 0 -> {
-            ProgressPill((Campaign.STAGE - overlay.toChest) / Campaign.STAGE.toFloat(), Modifier.fillMaxWidth().reveal(2))
+            ProgressPill((Campaign.STAGE - overlay.toChest) / Campaign.STAGE.toFloat(), Modifier.fillMaxWidth().reveal(3))
             Text(
                 pluralStringResource(Res.plurals.chest_in, overlay.toChest, overlay.toChest),
                 style = PagneTheme.type.label,
                 textAlign = TextAlign.Center,
-                modifier = Modifier.fillMaxWidth().reveal(2),
+                modifier = Modifier.fillMaxWidth().reveal(3),
             )
         }
     }
 }
 
 private const val STAGGER_MS = 300L
-private const val REWARD_LINES = 3
+private const val REWARD_LINES = 4
 private const val BUTTON_AT = 0.72f
 private const val MASCOT_SHARE = 0.2f
 private const val POP_FROM = 0.2f
 private const val EMPTY_STAR = 0.35f
 private const val SIDE_STAR = 0.8f
+private const val POSES = 3

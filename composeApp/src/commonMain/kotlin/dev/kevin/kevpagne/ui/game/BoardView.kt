@@ -15,11 +15,11 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.rememberTextMeasurer
+import dev.kevin.kevpagne.domain.model.Level
 import dev.kevin.kevpagne.game.GameEvent
 import dev.kevin.kevpagne.game.GameUiState
 import dev.kevin.kevpagne.scene.BoardGeometry
@@ -29,17 +29,12 @@ import dev.kevin.kevpagne.ui.theme.PagneTheme
 import kotlin.math.PI
 import kotlin.math.sin
 
-/** Le geste en cours : glisser depuis l'île [from], le doigt est en [point]. */
-data class Drag(
-    val from: Int,
-    val point: Offset,
-)
-
 /**
- * Le plateau : l'étang, ses ponts et ses îles, dessinés d'après la scène à l'instant présent. On glisse
- * d'une île vers sa voisine pour poser un pont ; pendant le geste, le pont à venir s'affiche en
- * transparence. Le plateau ne redessine en continu que pendant une animation ou un geste ; au repos,
- * il ne coûte rien. Îles et passages sont aussi des éléments lisibles par un lecteur d'écran.
+ * Le plateau : le métier à tisser, ses indices et la toile, dessinés d'après la scène à l'instant
+ * présent. On touche une case ou on glisse le long d'une ligne pour teindre (ou croiser) ; pendant le
+ * geste, le trait à venir s'affiche en transparence et la rangée et la colonne sous le doigt
+ * s'éclairent. Le plateau ne redessine en continu que pendant une animation ou un geste ; au repos, il
+ * ne coûte rien. Chaque case est aussi un élément lisible par un lecteur d'écran.
  */
 @Composable
 fun BoardView(
@@ -56,7 +51,7 @@ fun BoardView(
     var drag by remember { mutableStateOf<Drag?>(null) }
     val send by rememberUpdatedState(onEvent)
     val pulsing = animated && focus != null
-    LaunchedEffect(state.game, state.blocked?.stamp, pulsing) {
+    LaunchedEffect(state.game, state.faults, pulsing) {
         do {
             withFrameNanos { }
             frame = now()
@@ -72,8 +67,8 @@ fun BoardView(
             }
         val digits =
             remember(g, digitStyle) {
-                val size = with(density) { (g.islandRadius * DIGIT_SIZE).toSp() }
-                (0..MAX_NEED).map { measurer.measure("$it", digitStyle.copy(fontSize = size)) }
+                val size = with(density) { (g.slot * DIGIT_SIZE).toSp() }
+                ClueDigits((0..Level.MAX_SIDE).map { measurer.measure("$it", digitStyle.copy(fontSize = size)) })
             }
         Canvas(
             Modifier
@@ -82,18 +77,19 @@ fun BoardView(
                 .pointerInput(g) {
                     awaitEachGesture {
                         val down = awaitFirstDown()
-                        val from = g.islandAt(down.position.x, down.position.y) ?: return@awaitEachGesture
+                        val from = g.cellAt(down.position.x, down.position.y) ?: return@awaitEachGesture
                         down.consume()
-                        drag = Drag(from, down.position)
+                        drag = Drag(from, from)
                         try {
                             while (true) {
                                 val change = awaitPointerEvent().changes.firstOrNull { it.id == down.id } ?: break
                                 change.consume()
-                                drag = Drag(from, change.position)
+                                val to = g.nearestCell(change.position.x, change.position.y)
                                 if (!change.pressed) {
-                                    g.dragTarget(from, change.position.x, change.position.y)?.let { send(GameEvent.Bridge(from, it)) }
+                                    send(GameEvent.Stroke(from, to))
                                     break
                                 }
+                                drag = Drag(from, to)
                             }
                         } finally {
                             drag = null
@@ -102,14 +98,12 @@ fun BoardView(
                 },
         ) {
             val beat = if (animated) (sin(frame % GLOW_MS / GLOW_MS.toFloat() * 2 * PI.toFloat()) + 1f) / 2f else 1f
-            drawPond(g, level)
             drawBoard(g, state, scene, frame, BoardMarks(focus, beat, drag), digits)
         }
         BoardTargets(state, g, onEvent)
-        state.pointAt?.let { TutorialHand(g, it, frame, animated) }
+        state.pointAt?.takeIf { !it.switchTool && state.hint == null }?.let { TutorialHand(g, it, frame, animated) }
     }
 }
 
 private const val GLOW_MS = 1100L
-private const val DIGIT_SIZE = 1.05f
-private const val MAX_NEED = 8
+private const val DIGIT_SIZE = 0.78f

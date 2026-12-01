@@ -20,7 +20,7 @@ fun main() {
     application {
         Window(
             onCloseRequest = ::exitApplication,
-            title = "Ponts du castor",
+            title = "Pagne du tisserin",
             state = rememberWindowState(width = 400.dp, height = 860.dp),
         ) { App() }
     }

@@ -3,13 +3,13 @@ package dev.kevin.kevpagne.ui.text
 import dev.kevin.kevpagne.domain.campaign.Feature
 import dev.kevin.kevpagne.domain.campaign.Lesson
 import dev.kevin.kevpagne.resources.Res
-import dev.kevin.kevpagne.resources.feature_big_pond
-import dev.kevin.kevpagne.resources.feature_deep_water
-import dev.kevin.kevpagne.resources.feature_hungry
-import dev.kevin.kevpagne.resources.lesson_count
-import dev.kevin.kevpagne.resources.lesson_crossing
-import dev.kevin.kevpagne.resources.lesson_double
+import dev.kevin.kevpagne.resources.feature_big_cloth
+import dev.kevin.kevpagne.resources.feature_chains
+import dev.kevin.kevpagne.resources.feature_grand_cloth
+import dev.kevin.kevpagne.resources.lesson_clues
+import dev.kevin.kevpagne.resources.lesson_cross
 import dev.kevin.kevpagne.resources.lesson_drag
+import dev.kevin.kevpagne.resources.lesson_overlap
 import dev.kevin.kevpagne.resources.stage_0
 import dev.kevin.kevpagne.resources.stage_1
 import dev.kevin.kevpagne.resources.stage_2
@@ -26,7 +26,7 @@ import dev.kevin.kevpagne.resources.win_title_6
 import dev.kevin.kevpagne.resources.win_title_7
 import org.jetbrains.compose.resources.StringResource
 
-/** Nom d'un étang de la rivière. */
+/** Nom d'un atelier de tissage (un monde de dix pagnes). */
 fun stageName(stage: Int): StringResource =
     when (stage) {
         0 -> Res.string.stage_0
@@ -37,13 +37,13 @@ fun stageName(stage: Int): StringResource =
         else -> Res.string.stage_5
     }
 
-/** Nom d'une nouveauté de la rivière. */
+/** Nom d'une nouveauté du métier. */
 val Feature.label: StringResource
     get() =
         when (this) {
-            Feature.BIG_POND -> Res.string.feature_big_pond
-            Feature.HUNGRY_ISLANDS -> Res.string.feature_hungry
-            Feature.DEEP_WATER -> Res.string.feature_deep_water
+            Feature.BIG_CLOTH -> Res.string.feature_big_cloth
+            Feature.CHAINS -> Res.string.feature_chains
+            Feature.GRAND_CLOTH -> Res.string.feature_grand_cloth
         }
 
 /** La règle qu'apprend un niveau du tutoriel, une à la fois. */
@@ -51,9 +51,9 @@ val Lesson.text: StringResource
     get() =
         when (this) {
             Lesson.DRAG -> Res.string.lesson_drag
-            Lesson.DOUBLE -> Res.string.lesson_double
-            Lesson.COUNT -> Res.string.lesson_count
-            Lesson.CROSSING -> Res.string.lesson_crossing
+            Lesson.CLUES -> Res.string.lesson_clues
+            Lesson.CROSS -> Res.string.lesson_cross
+            Lesson.OVERLAP -> Res.string.lesson_overlap
         }
 
 /** Titres de victoire : ils tournent d'un niveau à l'autre. */
