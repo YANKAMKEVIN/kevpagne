@@ -126,15 +126,15 @@ private fun DrawScope.drawWings(
 ) {
     when (mood) {
         Mood.HAPPY, Mood.PROUD -> {
-            drawWing(f, f.at(32f, 66f), WING_REST, mirror = true)
-            drawWing(f, f.at(68f, 66f), -WING_REST, mirror = false)
+            drawWing(f, f.at(31f, 57f), WING_REST, mirror = true)
+            drawWing(f, f.at(69f, 57f), -WING_REST, mirror = false)
         }
         Mood.CHEER -> {
             drawWing(f, f.at(32f, 58f), WING_UP, mirror = true)
             drawWing(f, f.at(68f, 58f), -WING_UP, mirror = false)
         }
         Mood.THINK -> {
-            drawWing(f, f.at(32f, 66f), WING_REST, mirror = true)
+            drawWing(f, f.at(31f, 57f), WING_REST, mirror = true)
             drawWing(f, f.at(64f, 62f), WING_CHIN, mirror = false)
         }
     }
@@ -215,6 +215,6 @@ private const val UNITS = 100f
 private const val TAIL_TILT = 10f
 private const val TAIL_SPREAD = 14f
 private const val HEAD_TILT = -12f
-private const val WING_REST = -60f
+private const val WING_REST = -72f
 private const val WING_UP = 40f
 private const val WING_CHIN = -130f

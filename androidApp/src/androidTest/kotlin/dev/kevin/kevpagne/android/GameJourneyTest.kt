@@ -3,6 +3,7 @@ package dev.kevin.kevpagne.android
 import android.content.Intent
 import android.graphics.Bitmap
 import android.os.SystemClock
+import androidx.compose.ui.test.click
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.junit4.ComposeTestRule
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
@@ -14,7 +15,6 @@ import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import dev.kevin.kevpagne.domain.campaign.Campaign
-import dev.kevin.kevpagne.domain.solver.Solver
 import org.junit.After
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -24,8 +24,8 @@ import org.junit.runner.RunWith
 import java.io.File
 
 /**
- * Parcours complet sur un vrai Android, au doigt : accueil, premier niveau gagné en un glisser, île
- * surchargée annulée, pont refusé, retour système (pause), reprise après fermeture, indice, carnet et réglages.
+ * Parcours complet sur un vrai Android, au doigt : accueil, premier niveau gagné en un glisser, ligne
+ * fautive annulée, croix posée, retour système (pause), reprise après fermeture, indice, collection et réglages.
  * Mesure le temps jusqu'au premier geste et prend une capture à chaque étape (récupérées par la CI).
  */
 @RunWith(AndroidJUnit4::class)
@@ -71,29 +71,42 @@ class GameJourneyTest {
         File(dir, "$name.png").outputStream().use { shot.compress(Bitmap.CompressFormat.PNG, PNG_QUALITY, it) }
     }
 
+    /** Les traits de la solution : une suite de cases teintes par trait, rangée après rangée. */
     private fun moves(number: Int): List<Pair<Int, Int>> {
         val level = Campaign.level(number)
-        return Solver.solve(level).first!!.flatMapIndexed { id, n -> List(n) { level.links[id].a to level.links[id].b } }
+        return (0 until level.height).flatMap { y ->
+            val row = (0 until level.width).map { level.index(it, y) }
+            buildList {
+                var start = -1
+                row.forEachIndexed { i, cell ->
+                    if (level.solution[cell] && start < 0) start = i
+                    if (level.solution[cell] && (i == row.lastIndex || !level.solution[row[i + 1]])) {
+                        add(row[start] to cell)
+                        start = -1
+                    }
+                }
+            }
+        }
     }
 
-    /** Glisse le doigt de l'île [from] à l'île [to] sur le plateau. */
-    private fun bridge(
+    /** Glisse le doigt de la case [from] à la case [to] sur le plateau (ou la touche si c'est la même). */
+    private fun stroke(
         from: Int,
         to: Int,
     ) {
-        rule.waitTag("ile-$from")
+        rule.waitTag("case-$from")
         val board = rule.onNodeWithTag("plateau").fetchSemanticsNode().boundsInRoot
         val start =
             rule
-                .onNodeWithTag("ile-$from")
+                .onNodeWithTag("case-$from")
                 .fetchSemanticsNode()
                 .boundsInRoot.center - board.topLeft
         val end =
             rule
-                .onNodeWithTag("ile-$to")
+                .onNodeWithTag("case-$to")
                 .fetchSemanticsNode()
                 .boundsInRoot.center - board.topLeft
-        rule.onNodeWithTag("plateau").performTouchInput { swipe(start, end, SWIPE_MS) }
+        rule.onNodeWithTag("plateau").performTouchInput { if (from == to) click(start) else swipe(start, end, SWIPE_MS) }
         rule.waitForIdle()
     }
 
@@ -101,7 +114,7 @@ class GameJourneyTest {
         number: Int,
         list: List<Pair<Int, Int>> = moves(number),
     ) {
-        list.forEach { (a, b) -> bridge(a, b) }
+        list.forEach { (a, b) -> stroke(a, b) }
         rule.waitTag("victoire")
     }
 
@@ -116,39 +129,39 @@ class GameJourneyTest {
         rule.waitTag("ecran-accueil")
         capture("01-accueil")
         rule.tap("jouer")
-        rule.waitTag("ile-0")
+        rule.waitTag("case-0")
         val firstGesture = SystemClock.elapsedRealtime() - launchedAt
         assertTrue("Premier geste possible après $firstGesture ms", firstGesture < FIRST_GESTURE_MS)
         capture("02-niveau-1")
-        bridge(0, 1)
-        rule.waitTag("victoire")
+        win(1)
         capture("03-victoire")
         next()
+
+        // Niveau 2 : toute la première rangée teinte, c'est trop pour son indice ; elle s'explique, on annule.
+        val width = Campaign.level(2).width
+        stroke(0, width - 1)
+        capture("04-ligne-fautive")
+        rule.tap("annuler")
         win(2)
         next()
 
-        // Niveau 3 : une île surchargée s'explique, on annule.
-        bridge(1, 2)
-        bridge(1, 2)
-        capture("04-trop-de-ponts")
-        rule.tap("annuler")
-        rule.tap("recommencer")
+        // Niveau 3 : la croix marque une case vide, puis on reprend la teinture.
+        rule.tap("outil-croix")
+        val level3 = Campaign.level(LAST_LESSON - 1)
+        val blank = (0 until level3.size).first { !level3.solution[it] }
+        stroke(blank, blank)
+        capture("05-croix")
+        rule.tap("outil-teinte")
         win(LAST_LESSON - 1)
         next()
-
-        // Niveau 4 : un pont qui en croiserait un autre est refusé.
-        bridge(2, 3)
-        bridge(0, 1)
-        capture("05-croisement")
-        rule.tap("recommencer")
         win(LAST_LESSON)
         next()
         win(LAST_LESSON + 1)
         next()
 
-        // Niveau 6 : un pont, retour système (pause), puis l'appli se ferme et reprend la partie.
+        // Niveau 6 : un trait, retour système (pause), puis l'appli se ferme et reprend la partie.
         val six = moves(LAST_LESSON + 2)
-        bridge(six.first().first, six.first().second)
+        stroke(six.first().first, six.first().second)
         scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
         rule.waitTag("pause-fenetre")
         capture("06-pause")
@@ -166,10 +179,10 @@ class GameJourneyTest {
         rule.tap("victoire-accueil")
         rule.waitTag("ecran-accueil")
 
-        // Carnet et réglages.
-        rule.tap("carnet")
-        rule.waitTag("ecran-carnet")
-        capture("10-carnet")
+        // Collection et réglages.
+        rule.tap("collection")
+        rule.waitTag("ecran-collection")
+        capture("10-collection")
         rule.tap("retour")
         rule.waitTag("ecran-accueil")
         rule.tap("reglages")

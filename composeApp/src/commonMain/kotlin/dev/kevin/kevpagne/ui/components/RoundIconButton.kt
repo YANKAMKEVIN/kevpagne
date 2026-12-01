@@ -25,7 +25,7 @@ import androidx.compose.ui.unit.Dp
 import dev.kevin.kevpagne.ui.theme.PagneColors
 import dev.kevin.kevpagne.ui.theme.Dimens
 
-/** Bouton rond à icône (pause, réglages, carnet), cible de 48 dp au moins. */
+/** Bouton rond à icône (pause, réglages, collection), cible de 48 dp au moins. */
 @Composable
 fun RoundIconButton(
     icon: ImageVector,

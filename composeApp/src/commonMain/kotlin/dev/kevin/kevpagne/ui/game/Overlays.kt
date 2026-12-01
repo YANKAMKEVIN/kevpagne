@@ -85,7 +85,7 @@ fun PauseSheet(onEvent: (GameEvent) -> Unit) {
             AppButton(
                 stringResource(Res.string.pause_restart),
                 { onEvent(GameEvent.RestartClicked) },
-                Modifier.fillMaxWidth(),
+                Modifier.fillMaxWidth().testTag("pause-recommencer"),
                 small = true,
             )
             AppButton(

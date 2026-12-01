@@ -55,12 +55,14 @@ class AppControllerTest {
 
     @Test
     fun `chaque evenement du plateau a son bruit et sa vibration`() {
-        feedback.build(1)
-        feedback.build(2)
-        feedback.remove()
-        feedback.complete(3)
-        feedback.complete(99)
-        feedback.blocked()
+        feedback.fill(1)
+        feedback.fill(5)
+        feedback.cross()
+        feedback.erase()
+        feedback.line(3)
+        feedback.line(99)
+        feedback.fault()
+        feedback.tool()
         feedback.undo()
         feedback.hint()
         feedback.win()
@@ -68,12 +70,14 @@ class AppControllerTest {
         feedback.chest()
         assertEquals(
             listOf(
-                Sounds.bridge(1),
-                Sounds.bridge(2),
-                Sounds.REMOVE,
-                Sounds.island(2),
-                Sounds.island(Sounds.ISLAND_STEPS - 1),
-                Sounds.BLOCKED,
+                Sounds.FILL,
+                Sounds.FILL,
+                Sounds.CROSS,
+                Sounds.ERASE,
+                Sounds.line(2),
+                Sounds.line(98 % Sounds.LINE_STEPS),
+                Sounds.FAULT,
+                Sounds.UI,
                 Sounds.UNDO,
                 Sounds.HINT,
                 Sounds.VICTORY,
@@ -88,7 +92,7 @@ class AppControllerTest {
     @Test
     fun `sans vibrations seuls les sons restent`() {
         repo.update { it.copy(settings = it.settings.copy(haptics = false)) }
-        feedback.build(1)
+        feedback.fill(1)
         feedback.win()
         feedback.ui()
         assertEquals(3, sounds.played.size)
