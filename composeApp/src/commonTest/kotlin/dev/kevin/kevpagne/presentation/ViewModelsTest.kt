@@ -165,7 +165,13 @@ class ViewModelsTest {
             assertEquals(0, s.stages[2].won)
             assertEquals((1..Campaign.STAGE).toList(), s.stages[0].pagnes.map { it.number })
             assertTrue(s.stages[0].pagnes.all { it.woven })
-            assertEquals(listOf(true, true, true, false), s.stages[1].pagnes.take(4).map { it.woven })
+            assertEquals(
+                listOf(true, true, true, false),
+                s.stages[1]
+                    .pagnes
+                    .take(4)
+                    .map { it.woven },
+            )
             assertEquals(Campaign.level(11), s.stages[1].pagnes[0].level)
             assertEquals(39, s.stars)
             assertEquals(6, s.bestStreak)

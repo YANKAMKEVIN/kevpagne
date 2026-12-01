@@ -22,8 +22,8 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.Dp
-import dev.kevin.kevpagne.ui.theme.PagneColors
 import dev.kevin.kevpagne.ui.theme.Dimens
+import dev.kevin.kevpagne.ui.theme.PagneColors
 
 /** Bouton rond à icône (pause, réglages, collection), cible de 48 dp au moins. */
 @Composable

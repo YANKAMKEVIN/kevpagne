@@ -13,13 +13,13 @@ import androidx.compose.ui.graphics.lerp
 import dev.kevin.kevpagne.domain.model.Level
 import dev.kevin.kevpagne.domain.model.Line
 import dev.kevin.kevpagne.domain.model.Mark
-import dev.kevin.kevpagne.domain.model.Stroke as PaintStroke
 import dev.kevin.kevpagne.palette.Dyes
 import dev.kevin.kevpagne.scene.BoardGeometry
 import dev.kevin.kevpagne.scene.CellPose
 import dev.kevin.kevpagne.ui.theme.PagneColors
 import kotlin.math.PI
 import kotlin.math.sin
+import dev.kevin.kevpagne.domain.model.Stroke as PaintStroke
 
 /** Le rectangle d'une ligne de la grille. */
 fun lineRect(

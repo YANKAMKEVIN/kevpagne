@@ -52,20 +52,20 @@ import dev.kevin.kevpagne.resources.win_unlock
 import dev.kevin.kevpagne.resources.win_with_hints
 import dev.kevin.kevpagne.ui.components.AppButton
 import dev.kevin.kevpagne.ui.components.ButtonStyle
-import dev.kevin.kevpagne.ui.components.PagneIcons
 import dev.kevin.kevpagne.ui.components.LocalAnimated
 import dev.kevin.kevpagne.ui.components.MAX_STARS
 import dev.kevin.kevpagne.ui.components.Mascot
 import dev.kevin.kevpagne.ui.components.Mood
 import dev.kevin.kevpagne.ui.components.OutlinedText
+import dev.kevin.kevpagne.ui.components.PagneIcons
 import dev.kevin.kevpagne.ui.components.Panel
 import dev.kevin.kevpagne.ui.components.ProgressPill
 import dev.kevin.kevpagne.ui.text.label
 import dev.kevin.kevpagne.ui.text.stageName
 import dev.kevin.kevpagne.ui.text.victoryTitle
+import dev.kevin.kevpagne.ui.theme.Dimens
 import dev.kevin.kevpagne.ui.theme.PagneColors
 import dev.kevin.kevpagne.ui.theme.PagneTheme
-import dev.kevin.kevpagne.ui.theme.Dimens
 import dev.kevin.kevpagne.ui.theme.Spacing
 import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.pluralStringResource
@@ -210,7 +210,8 @@ private fun starSize(index: Int): Dp = if (index == 1) Dimens.starBig else Dimen
 
 /**
  * Ce que la victoire rapporte, ligne par ligne ([lines] déjà montrées) : la phrase sur la performance,
- * le pagne qui rejoint la collection, la série du jour ou la nouveauté, puis la prochaine récompense. Les lignes cachées gardent leur place.
+ * le pagne qui rejoint la collection, la série du jour ou la nouveauté, puis la prochaine récompense.
+ * Les lignes cachées gardent leur place.
  */
 @Composable
 private fun Rewards(

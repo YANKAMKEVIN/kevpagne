@@ -8,10 +8,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.click
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.onNodeWithTag
-import androidx.compose.ui.test.click
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.runComposeUiTest
@@ -178,7 +178,13 @@ class AppJourneyTest {
         tap("outil-croix")
         val blank = (0 until level3.size).first { !level3.solution[it] }
         stroke(blank, blank)
-        assertEquals(Mark.CROSS, progress.run?.moves?.last()?.mark)
+        assertEquals(
+            Mark.CROSS,
+            progress.run
+                ?.moves
+                ?.last()
+                ?.mark,
+        )
         tap("outil-teinte")
         win(level3)
         next()
@@ -318,7 +324,12 @@ class AppJourneyTest {
             waitTag("ecran-accueil")
             val clickable = onAllNodes(hasClickAction()).fetchSemanticsNodes().size
             val destinations =
-                listOf("jouer" to "ecran-partie", "jour" to "ecran-partie", "collection" to "ecran-collection", "reglages" to "ecran-reglages")
+                listOf(
+                    "jouer" to "ecran-partie",
+                    "jour" to "ecran-partie",
+                    "collection" to "ecran-collection",
+                    "reglages" to "ecran-reglages",
+                )
             assertEquals(destinations.size, clickable)
             destinations.forEach { (button, screen) ->
                 tap(button)

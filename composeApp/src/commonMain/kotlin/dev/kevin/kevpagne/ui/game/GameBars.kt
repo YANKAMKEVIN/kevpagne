@@ -47,14 +47,14 @@ import dev.kevin.kevpagne.resources.game_level
 import dev.kevin.kevpagne.resources.game_pause
 import dev.kevin.kevpagne.resources.tool_hint
 import dev.kevin.kevpagne.resources.tool_undo
-import dev.kevin.kevpagne.ui.components.PagneIcons
 import dev.kevin.kevpagne.ui.components.LocalAnimated
+import dev.kevin.kevpagne.ui.components.PagneIcons
 import dev.kevin.kevpagne.ui.components.RoundIconButton
 import dev.kevin.kevpagne.ui.components.pulse
 import dev.kevin.kevpagne.ui.text.stageName
+import dev.kevin.kevpagne.ui.theme.Dimens
 import dev.kevin.kevpagne.ui.theme.PagneColors
 import dev.kevin.kevpagne.ui.theme.PagneTheme
-import dev.kevin.kevpagne.ui.theme.Dimens
 import dev.kevin.kevpagne.ui.theme.Spacing
 import org.jetbrains.compose.resources.stringResource
 

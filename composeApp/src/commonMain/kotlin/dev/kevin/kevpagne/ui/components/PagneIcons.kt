@@ -28,6 +28,7 @@ object PagneIcons {
                 "l2.400 1 2-3.500z",
         )
     }
+
     /** La collection : un pagne plié, rayé. */
     val Album: ImageVector by lazy { stroke("collection", "M4 5h16v14H4z", "M4 9.500h16", "M4 14h16", "M9 5v14", "M15 5v14") }
 

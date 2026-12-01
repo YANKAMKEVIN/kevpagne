@@ -28,7 +28,7 @@ class AppControllerTest {
             }
             assertTrue(controller.isLoaded)
             assertEquals(Sounds.ALL.size - 1, sounds.loaded.size)
-            assertEquals("files/sons/retrait.wav", sounds.loaded[Sounds.REMOVE]?.decodeToString())
+            assertEquals("files/sons/efface.wav", sounds.loaded[Sounds.ERASE]?.decodeToString())
         }
 
     @Test

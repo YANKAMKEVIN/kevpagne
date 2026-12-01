@@ -30,9 +30,9 @@ import dev.kevin.kevpagne.ui.components.ButtonStyle
 import dev.kevin.kevpagne.ui.components.Mascot
 import dev.kevin.kevpagne.ui.components.Mood
 import dev.kevin.kevpagne.ui.components.Panel
+import dev.kevin.kevpagne.ui.theme.Dimens
 import dev.kevin.kevpagne.ui.theme.PagneColors
 import dev.kevin.kevpagne.ui.theme.PagneTheme
-import dev.kevin.kevpagne.ui.theme.Dimens
 import dev.kevin.kevpagne.ui.theme.Spacing
 import org.jetbrains.compose.resources.stringResource
 
