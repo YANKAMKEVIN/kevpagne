@@ -7,25 +7,26 @@ import dev.kevin.kit.ui.SoundPlayer
 
 /** Noms des sons de la banque (synthétisés par `outils/sons.py`). */
 object Sounds {
-    const val HOP_STEPS = 6
+    const val LINE_STEPS = 6
     const val MUSIC = "musique"
-    const val EXIT = "sortie"
-    const val DEPART = "depart"
-    const val BLOCKED = "bloque"
+    const val FILL = "teinte"
+    const val CROSS = "croix"
+    const val ERASE = "efface"
+    const val FAULT = "faute"
     const val UNDO = "annuler"
     const val HINT = "indice"
     const val UI = "interface"
     const val VICTORY = "victoire"
-    const val DEFEAT = "echec"
     const val CHEST = "coffre"
 
-    fun hop(step: Int) = "monte_$step"
+    fun line(step: Int) = "ligne_$step"
 
     fun star(i: Int) = "etoile_$i"
 
     val ALL: List<String> =
-        (0 until HOP_STEPS).map(::hop) +
-            listOf(MUSIC, EXIT, DEPART, BLOCKED, UNDO, HINT, UI, VICTORY, DEFEAT, CHEST) +
+        listOf(FILL, CROSS, ERASE) +
+            (0 until LINE_STEPS).map(::line) +
+            listOf(MUSIC, FAULT, UNDO, HINT, UI, VICTORY, CHEST) +
             (0..2).map(::star)
 }
 
@@ -38,26 +39,38 @@ class GameFeedback(
     private val sfx: Float get() = settings().sfx.toFloat()
     private val hapticsOn: Boolean get() = settings().haptics
 
-    override fun exit() {
-        sounds.play(Sounds.EXIT, sfx)
-        if (hapticsOn) haptics.click()
+    /** Un trait de teinture : le son du battant, et une vibration plus franche pour un long trait. */
+    override fun fill(step: Int) {
+        sounds.play(Sounds.FILL, sfx)
+        when {
+            !hapticsOn -> Unit
+            step >= LONG_STROKE -> haptics.thud(FILL_THUD)
+            else -> haptics.click()
+        }
     }
 
-    /** Chaque voyageur qui s'assoit joue une note plus haute que le précédent. */
-    override fun hop(step: Int) {
-        sounds.play(Sounds.hop(step.coerceIn(0, Sounds.HOP_STEPS - 1)), sfx)
+    override fun cross() {
+        sounds.play(Sounds.CROSS, sfx)
         if (hapticsOn) haptics.tick()
     }
 
-    override fun depart() {
-        sounds.play(Sounds.DEPART, sfx)
-        if (hapticsOn) haptics.thud(DEPART_THUD)
+    override fun erase() {
+        sounds.play(Sounds.ERASE, sfx)
+        if (hapticsOn) haptics.tick()
     }
 
-    override fun blocked() {
-        sounds.play(Sounds.BLOCKED, sfx)
-        if (hapticsOn) haptics.thud(BLOCKED_THUD)
+    /** Chaque ligne juste joue une note plus haute que la précédente (la gamme recommence après six). */
+    override fun line(step: Int) {
+        sounds.play(Sounds.line((step - 1).coerceAtLeast(0) % Sounds.LINE_STEPS), sfx)
+        if (hapticsOn) haptics.thud(LINE_THUD)
     }
+
+    override fun fault() {
+        sounds.play(Sounds.FAULT, sfx)
+        if (hapticsOn) haptics.thud(FAULT_THUD)
+    }
+
+    override fun tool() = ui()
 
     override fun undo() {
         sounds.play(Sounds.UNDO, sfx)
@@ -72,11 +85,6 @@ class GameFeedback(
     override fun win() {
         sounds.play(Sounds.VICTORY, sfx)
         if (hapticsOn) haptics.success()
-    }
-
-    override fun lose() {
-        sounds.play(Sounds.DEFEAT, sfx)
-        if (hapticsOn) haptics.failure()
     }
 
     fun ui() {
@@ -103,7 +111,9 @@ class GameFeedback(
     fun suspend(background: Boolean) = sounds.suspendAll(background)
 
     private companion object {
-        const val DEPART_THUD = 0.5f
-        const val BLOCKED_THUD = 0.8f
+        const val LONG_STROKE = 3
+        const val FILL_THUD = 0.3f
+        const val LINE_THUD = 0.4f
+        const val FAULT_THUD = 0.8f
     }
 }

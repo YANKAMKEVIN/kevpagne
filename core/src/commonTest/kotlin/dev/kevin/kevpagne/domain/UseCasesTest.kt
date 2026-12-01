@@ -1,7 +1,9 @@
 package dev.kevin.kevpagne.domain
 
 import dev.kevin.kevpagne.FakeProgressRepository
+import dev.kevin.kevpagne.domain.model.Mark
 import dev.kevin.kevpagne.domain.model.Progress
+import dev.kevin.kevpagne.domain.model.Stroke
 import dev.kevin.kevpagne.domain.session.SavedRun
 import dev.kevin.kevpagne.domain.usecase.ObserveProgressUseCase
 import dev.kevin.kevpagne.domain.usecase.RecordDailyWinUseCase
@@ -24,18 +26,18 @@ class UseCasesTest {
     @Test
     fun `la partie en cours est gardee puis effacee`() {
         val save = SaveRunUseCase(repo)
-        assertTrue(save(SavedRun(listOf(1, 2))))
-        assertEquals(SavedRun(listOf(1, 2)), progress.run)
+        assertTrue(save(SavedRun(listOf(Stroke(Mark.FILL, listOf(1)), Stroke(Mark.FILL, listOf(2))))))
+        assertEquals(SavedRun(listOf(Stroke(Mark.FILL, listOf(1)), Stroke(Mark.FILL, listOf(2)))), progress.run)
         save(SavedRun(emptyList(), undos = 3))
         assertNull(progress.run)
-        save(SavedRun(listOf(1)))
+        save(SavedRun(listOf(Stroke(Mark.FILL, listOf(1)))))
         save(null)
         assertNull(progress.run)
     }
 
     @Test
     fun `gagner ouvre le niveau suivant et efface la partie en cours`() {
-        SaveRunUseCase(repo)(SavedRun(listOf(0)))
+        SaveRunUseCase(repo)(SavedRun(listOf(Stroke(Mark.FILL, listOf(0)))))
         RecordWinUseCase(repo)(1, 3)
         assertEquals(2, progress.level)
         assertEquals(listOf(3), progress.stars)
@@ -49,9 +51,9 @@ class UseCasesTest {
 
     @Test
     fun `le depart du jour garde sa partie et fait avancer la serie`() {
-        SaveDailyRunUseCase(repo)(100, SavedRun(listOf(4)))
+        SaveDailyRunUseCase(repo)(100, SavedRun(listOf(Stroke(Mark.FILL, listOf(4)))))
         assertEquals(100, progress.daily.runDay)
-        assertEquals(SavedRun(listOf(4)), progress.daily.run)
+        assertEquals(SavedRun(listOf(Stroke(Mark.FILL, listOf(4)))), progress.daily.run)
         val win = RecordDailyWinUseCase(repo)
         win(100)
         assertNull(progress.daily.run)
@@ -82,7 +84,7 @@ class UseCasesTest {
     @Test
     fun `une ecriture refusee est signalee`() {
         val full = FakeProgressRepository(Progress(), fail = true)
-        assertFalse(SaveRunUseCase(full)(SavedRun(listOf(1))))
+        assertFalse(SaveRunUseCase(full)(SavedRun(listOf(Stroke(Mark.FILL, listOf(1))))))
     }
 
     @Test

@@ -1,81 +1,79 @@
 package dev.kevin.kevpagne.domain
 
-import dev.kevin.kevpagne.BLOCKED_PAIR
-import dev.kevin.kevpagne.THREE_FREE
+import dev.kevin.kevpagne.AMBIGUOUS
 import dev.kevin.kevpagne.domain.generator.Difficulty
+import dev.kevin.kevpagne.domain.generator.Family
 import dev.kevin.kevpagne.domain.generator.GenParams
 import dev.kevin.kevpagne.domain.generator.LevelGenerator
-import dev.kevin.kevpagne.domain.model.Dir
+import dev.kevin.kevpagne.domain.generator.Motifs
+import dev.kevin.kevpagne.domain.model.Dye
 import dev.kevin.kevpagne.domain.model.Level
-import dev.kevin.kevpagne.domain.rules.Rules
 import dev.kevin.kevpagne.domain.solver.Solver
-import dev.kevin.kevpagne.domain.solver.Verdict
+import dev.kevin.kit.random.Mulberry32
 import kotlin.test.Test
+import kotlin.test.assertContentEquals
 import kotlin.test.assertEquals
-import kotlin.test.assertFailsWith
-import kotlin.test.assertFalse
-import kotlin.test.assertNotEquals
-import kotlin.test.assertNull
+import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
 
 class GeneratorTest {
-    private val params = GenParams(6, 6, buses = 9, dests = 4, slots = 4, window = 3, longRatio = 0.3, stalls = 2, minLayers = 2)
-
     @Test
-    fun `meme graine meme niveau`() {
+    fun `meme graine meme pagne`() {
+        val params = GenParams(8, 8, Dye.FASO)
         assertEquals(LevelGenerator.generate(params, 42), LevelGenerator.generate(params, 42))
-        assertNotEquals(LevelGenerator.generate(params, 42), LevelGenerator.generate(params, 43))
+        assertEquals(Dye.FASO, LevelGenerator.generate(params, 42).dye)
     }
 
     @Test
-    fun `les niveaux generes sont coherents et gagnables`() {
-        for (seed in 1L..60L) {
-            val level = LevelGenerator.generate(params, seed)
-            assertNull(Rules.validate(level), "graine $seed")
-            assertEquals(params.buses, level.buses.size)
-            assertEquals(params.stalls, level.blocks.size)
-            assertEquals(params.dests, level.dests.size)
-            assertTrue(LevelGenerator.layers(level) >= 1)
-            assertEquals(Verdict.WINNABLE, Solver.solve(Rules.initial(level)).verdict, "graine $seed")
+    fun `chaque pagne genere se resout sans deviner et reste agreable`() {
+        for (side in 5..10) {
+            for (seed in 0L until 6L) {
+                val level = LevelGenerator.generate(GenParams(side, side), seed * 97 + side)
+                assertTrue(Solver.isFair(level), "$side x $side graine $seed")
+                val cells = level.solution.toBooleanArray()
+                assertTrue(LevelGenerator.isPleasant(side, side, cells), "$side x $side graine $seed")
+                assertTrue(level.name.isNotBlank())
+            }
         }
     }
 
     @Test
-    fun `le mystere et le nombre de places suivent les parametres`() {
-        val level = LevelGenerator.generate(params.copy(mystery = true, slots = 5, window = 5), 3)
-        assertTrue(level.mystery)
-        assertEquals(5, level.slots)
+    fun `chaque famille de motif est symetrique`() {
+        for (family in Family.entries) {
+            val cells = Motifs.draw(family, 7, 6, Mulberry32(family.ordinal.toLong()))
+            for (y in 0 until 6) {
+                for (x in 0 until 7) assertEquals(cells[y * 7 + x], cells[y * 7 + (6 - x)], "$family ($x, $y)")
+            }
+        }
     }
 
     @Test
-    fun `les parametres impossibles sont refuses`() {
-        assertFailsWith<IllegalArgumentException> { LevelGenerator.generate(params.copy(window = 9), 1) }
-        assertFailsWith<IllegalArgumentException> { LevelGenerator.generate(params.copy(dests = 0), 1) }
-        assertFailsWith<IllegalStateException> { LevelGenerator.generate(params.copy(width = 3, height = 3, buses = 12), 1) }
+    fun `la retouche rend une grille ambigue juste`() {
+        val fixed = assertNotNull(LevelGenerator.repair(2, 2, booleanArrayOf(true, false, false, true), Mulberry32(3)))
+        assertTrue(Solver.isFair(Level(2, 2, fixed.toList())))
+        assertTrue(!Solver.isFair(AMBIGUOUS))
+        // Une grille déjà juste reste telle quelle.
+        val bar = booleanArrayOf(false, false, false, true, true, true, false, false, false)
+        assertContentEquals(bar, LevelGenerator.repair(3, 3, bar, Mulberry32(1)))
     }
 
     @Test
-    fun `les couches comptent les vagues de sortie`() {
-        assertEquals(2, LevelGenerator.layers(BLOCKED_PAIR))
-        assertEquals(1, LevelGenerator.layers(THREE_FREE))
-        assertEquals(0, LevelGenerator.layers(Level(3, 3, emptyList(), emptyList(), 2)))
-        val faceToFace =
-            BLOCKED_PAIR.copy(buses = listOf(BLOCKED_PAIR.buses[0], BLOCKED_PAIR.buses[1].copy(x = 2, y = 2, dir = Dir.W)))
-        assertEquals(0, LevelGenerator.layers(faceToFace))
+    fun `une difficulte impossible retombe sur un pagne juste`() {
+        val level = LevelGenerator.generate(GenParams(5, 5, minScore = 10_000), 7)
+        assertTrue(Solver.isFair(level))
+        assertTrue(Difficulty.score(level) < 10_000)
     }
 
     @Test
-    fun `rejouer une suite de coups dit si elle gagne`() {
-        assertTrue(LevelGenerator.replays(THREE_FREE, listOf(2, 1, 0)))
-        assertFalse(LevelGenerator.replays(THREE_FREE, listOf(0, 1, 2)))
-        assertFalse(LevelGenerator.replays(BLOCKED_PAIR, listOf(0)))
+    fun `trop vide ou trop plein n'est pas agreable`() {
+        assertTrue(!LevelGenerator.isPleasant(3, 3, BooleanArray(9)))
+        assertTrue(!LevelGenerator.isPleasant(3, 3, BooleanArray(9) { true }))
     }
 
     @Test
-    fun `le taux de reussite au hasard distingue facile et difficile`() {
-        assertEquals(1.0, Difficulty.randomWinRate(BLOCKED_PAIR, 50, 1))
-        val rate = Difficulty.randomWinRate(THREE_FREE, 600, 1)
-        // Quatre des six ordres gagnent ; les deux autres remplissent le quai avant le Marché.
-        assertTrue(rate in 0.58..0.75, "taux $rate")
+    fun `la difficulte grandit avec la grille`() {
+        val small = Difficulty.score(LevelGenerator.generate(GenParams(5, 5), 1))
+        val big = Difficulty.score(LevelGenerator.generate(GenParams(10, 10), 1))
+        assertTrue(big > small, "$small puis $big")
     }
 }

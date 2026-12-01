@@ -3,8 +3,10 @@
 
     python3 outils/icone.py     # régénère les icônes Android et iOS (déterministe)
 
-L'icône est le visage de Zémi, le minibus mascotte (le même dessin que dans le jeu, voir
-ui/components/Mascot.kt) : pas de texte, lisible à 48 px. `--saison` ajoute la variante de fin d'année.
+L'icône est le visage de Tiko, le tisserin (le même dessin que dans le jeu, voir
+ui/components/Mascot.kt : tête d'or, masque noir, œil rouge, bec conique), en très gros plan sur un
+pagne indigo à losanges : pas de texte, lisible à 48 px. La variante de saison (fin d'année) le coiffe
+d'un foulard de kente vert, or et rouge, piqué d'une étoile.
 """
 import json
 import pathlib
@@ -19,66 +21,99 @@ RES = ROOT / "androidApp/src/main/res"
 IOS = ROOT / "iosApp/iosApp/Assets.xcassets"
 VITRINE = ROOT / "vitrine"
 
-INK = "#4A2B1A"
-GLASS = "#23344A"
-BODY = "#FFC62E"
-BODY_DARK = "#C98A06"
-ACTION = "#0E9384"
-ACTION_LIGHT = "#3CC9B8"
-SAND = "#F7EAD2"
+FEATHER = "#F2C11D"
+FEATHER_DEEP = "#C98F0A"
+MASK = "#2A1D14"
+BEAK = "#5A4636"
+THREAD = "#E3D2B0"
+EYE = "#B8322A"
+LOOM = "#8E5A33"
+LOOM_DARK = "#5C3418"
+LEAF = "#4F8A3C"
+SUN_DEEP = "#D9870B"
+INDIGO = "#1C2763"
+INDIGO_MID = "#34529E"
+INDIGO_LIGHT = "#6F95CF"
+CREAM = "#F7EEDC"
 
 
-def zemi(saison: bool = False) -> str:
-    """Zémi dans un repère de 100 x 100 (mêmes cotes que Mascot.kt, humeur joyeuse)."""
-    bundles = (
-        '<rect x="24" y="9" width="20" height="15" rx="5" fill="#45ADF7"/>'
-        '<rect x="42" y="4" width="22" height="20" rx="6" fill="#F06BB0"/>'
-        '<rect x="62" y="11" width="15" height="13" rx="5" fill="#1E9450"/>'
-        f'<path d="M26 16H42M53 5V23" stroke="{INK}" stroke-width="1.6" stroke-linecap="round"/>'
-    )
-    if saison:
-        bundles = (
-            '<rect x="24" y="9" width="20" height="15" rx="3" fill="#AE1D24"/>'
-            '<rect x="42" y="4" width="22" height="20" rx="3" fill="#1E9450"/>'
-            '<rect x="62" y="11" width="15" height="13" rx="3" fill="#F06BB0"/>'
-            '<path d="M34 9V24M24 16H44M53 4V24M42 13H64M69.500 11V24M62 17H77" stroke="#FFF3C4" stroke-width="2.200"/>'
-            '<path d="M49 4c-3-5-9-1-4 1.500M57 4c3-5 9-1 4 1.500" stroke="#FFF3C4" stroke-width="2" fill="none" stroke-linecap="round"/>'
-        )
-    eyes = "".join(
-        f'<circle cx="{x}" cy="67" r="9.500" fill="{BODY_DARK}"/><circle cx="{x}" cy="67" r="8" fill="#fff"/>'
-        f'<circle cx="{x}" cy="67" r="4.200" fill="{INK}"/><circle cx="{x - 1.6}" cy="65.200" r="1.500" fill="#fff"/>'
-        for x in (30, 70)
-    )
-    garland = ""
-    if saison:
-        garland = "".join(
-            f'<circle cx="{22 + i * 8}" cy="{55.8 + (1.6 if i % 2 else 0)}" r="1.700" fill="{c}"/>'
-            for i, c in enumerate(("#F06BB0", "#FFF3C4", "#45ADF7", "#FFF3C4", "#F07A1C", "#FFF3C4", "#3CC9B8", "#FFF3C4"))
-        )
+def foulard(saison: bool) -> str:
+    """En saison : un foulard de kente noué sur le crâne (bandes vertes, or, rouges) et une étoile."""
+    if not saison:
+        return ""
     return (
-        '<ellipse cx="50" cy="92.500" rx="36" ry="4.500" fill="#301808" opacity=".2"/>'
-        f'<rect x="20" y="78" width="14" height="13" rx="4" fill="{GLASS}"/><rect x="66" y="78" width="14" height="13" rx="4" fill="{GLASS}"/>'
-        + bundles
-        + f'<rect x="18" y="22" width="64" height="5" rx="2.500" fill="{INK}"/>'
-        f'<rect x="12" y="25" width="76" height="62" rx="16" fill="{BODY_DARK}"/>'
-        f'<rect x="14.500" y="27.500" width="71" height="55" rx="14" fill="{BODY}"/>'
-        '<rect x="19" y="30.500" width="30" height="3" rx="1.500" fill="#fff" opacity=".35"/>'
-        f'<rect x="20" y="34" width="60" height="21" rx="8" fill="{GLASS}"/>'
-        '<path d="M29 51L40 38" stroke="#fff" stroke-width="3.500" stroke-linecap="round" opacity=".3"/>'
-        '<path d="M37 51L46 40" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".2"/>'
-        + garland
-        + eyes
-        + f'<path d="M43 68Q50 76 57 68" stroke="{INK}" stroke-width="2.800" fill="none" stroke-linecap="round"/>'
-        f'<rect x="15" y="80" width="70" height="6.500" rx="3.200" fill="{INK}"/>'
+        '<defs><clipPath id="f"><path d="M28 26Q50 2 72 26Q50 17 28 26Z"/></clipPath></defs>'
+        '<path d="M28 26Q50 2 72 26Q50 17 28 26Z" fill="#F3C43A"/>'
+        '<g clip-path="url(#f)">'
+        '<rect x="20" y="8" width="60" height="3.5" fill="#17703A"/><rect x="20" y="14" width="60" height="3.5" fill="#C2341F"/>'
+        '<rect x="20" y="20" width="60" height="3" fill="#17703A"/>'
+        '</g>'
+        '<path d="M70 22q9-2 12 5q-7 0-12-2z" fill="#C2341F"/>'
+        '<path d="M50 4l1.8 3.7 4 .5-3 2.8.8 4-3.6-2-3.6 2 .8-4-3-2.8 4-.5z" fill="#FFF3C4"/>'
     )
 
 
-def fond(shape: str) -> str:
-    """Fond turquoise en dégradé, avec un halo clair derrière Zémi."""
+def tete(saison: bool = False) -> str:
+    """La tête de Tiko, repère de 100 x 100 (mêmes cotes que Mascot.kt, humeur joyeuse)."""
+    eyes = "".join(
+        f'<circle cx="{x}" cy="34" r="5.4" fill="{THREAD}"/><circle cx="{x}" cy="34" r="4.2" fill="{EYE}"/>'
+        f'<circle cx="{x}" cy="34" r="2.2" fill="{MASK}"/><circle cx="{x - 1.3}" cy="32.6" r="1.1" fill="#fff"/>'
+        for x in (41, 59)
+    )
+    return (
+        f'<circle cx="50" cy="32" r="22" fill="{FEATHER_DEEP}"/><circle cx="50" cy="32" r="20.8" fill="{FEATHER}"/>'
+        f'<path d="M31 30Q50 22 69 30Q66 52 50 56Q34 52 31 30Z" fill="{MASK}"/>'
+        + eyes
+        + f'<path d="M44 40L56 40L50 51Z" fill="{BEAK}"/>'
+        '<path d="M47 41L49.5 47" stroke="#fff" stroke-opacity=".35" stroke-width="1" stroke-linecap="round"/>'
+        f'<circle cx="30" cy="40" r="3.5" fill="{SUN_DEEP}" opacity=".45"/><circle cx="70" cy="40" r="3.5" fill="{SUN_DEEP}" opacity=".45"/>'
+        + foulard(saison)
+    )
+
+
+def aile(x: float, y: float, angle: float, miroir: bool) -> str:
+    left = x - 30 if miroir else x
+    stripes = "".join(
+        f'<path d="M{left + i * 6 if miroir else left + 30 - i * 6} {y - 5}v10" stroke="{MASK}" stroke-width="1.4"/>'
+        for i in (1, 2, 3)
+    )
+    return (
+        f'<g transform="rotate({angle} {x} {y})">'
+        f'<ellipse cx="{left + 15}" cy="{y}" rx="16" ry="9" fill="{LOOM_DARK}"/>'
+        f'<ellipse cx="{left + 15}" cy="{y}" rx="15" ry="8" fill="{FEATHER_DEEP}"/>{stripes}</g>'
+    )
+
+
+def tiko(saison: bool = False) -> str:
+    """Tiko en entier, sur sa branche : queue en éventail, corps d'or, ailes rayées, puis la tête."""
+    tail = "".join(
+        f'<g transform="rotate({10 + i * 14} 62 80)"><ellipse cx="73" cy="80" rx="13" ry="4" fill="{LOOM_DARK}"/></g>' for i in range(3)
+    )
+    return (
+        '<ellipse cx="50" cy="95" rx="30" ry="3" fill="#301808" opacity=".2"/>'
+        f'<path d="M8 89L92 87" stroke="{LOOM_DARK}" stroke-width="4.5" stroke-linecap="round"/>'
+        f'<path d="M10 88.5L90 86.5" stroke="{LOOM}" stroke-width="1.6" stroke-linecap="round"/>'
+        f'<path d="M84 87Q96 78 98 70Q86 74 84 87Z" fill="{LEAF}"/>'
+        + tail
+        + f'<circle cx="50" cy="67" r="23" fill="{FEATHER_DEEP}"/><circle cx="50" cy="67" r="21.5" fill="{FEATHER}"/>'
+        '<ellipse cx="50" cy="72" rx="13" ry="12" fill="#fff" opacity=".25"/>'
+        f'<path d="M43 84v5M40 89h6M57 84v5M54 89h6" stroke="{BEAK}" stroke-width="2.2" stroke-linecap="round"/>'
+        + aile(31, 57, -72, True)
+        + aile(69, 57, 72, False)
+        + tete(saison)
+    )
+
+
+def pagne(shape: str) -> str:
+    """Fond de pagne indigo (adire) : des losanges plus clairs, comme une toile teinte à la réserve."""
     return (
         '<defs><radialGradient id="g" cx="50%" cy="42%" r="70%">'
-        f'<stop offset="0" stop-color="{ACTION_LIGHT}"/><stop offset="1" stop-color="{ACTION}"/></radialGradient></defs>'
+        f'<stop offset="0" stop-color="{INDIGO_MID}"/><stop offset="1" stop-color="{INDIGO}"/></radialGradient>'
+        '<pattern id="l" width="20" height="20" patternUnits="userSpaceOnUse">'
+        f'<path d="M10 2L18 10L10 18L2 10Z" fill="none" stroke="{INDIGO_LIGHT}" stroke-opacity=".45" stroke-width="1.6"/>'
+        f'<circle cx="10" cy="10" r="1.8" fill="{INDIGO_LIGHT}" fill-opacity=".55"/></pattern></defs>'
         + shape
+        + shape.replace('url(#g)', 'url(#l)')
     )
 
 
@@ -87,32 +122,37 @@ def svg(inner: str) -> str:
 
 
 def pose(scale: float, saison: bool = False, dy: float = 0.0) -> str:
-    """Zémi centré, à l'échelle [scale] du canevas."""
+    """Tiko en entier, centré, à l'échelle [scale] du canevas."""
     off = 50 * (1 - scale)
-    return f'<g transform="translate({off} {off + dy}) scale({scale})">{zemi(saison)}</g>'
+    return f'<g transform="translate({off} {off + dy}) scale({scale})">{tiko(saison)}</g>'
+
+
+def visage(scale: float, saison: bool = False) -> str:
+    """Gros plan sur la tête de Tiko (centre de la tête au centre du canevas)."""
+    return f'<g transform="translate({50 - 50 * scale} {54 - 36 * scale}) scale({scale})">{tete(saison)}</g>'
 
 
 def icone(saison: bool = False) -> str:
-    return svg(fond('<rect width="100" height="100" rx="22" fill="url(#g)"/>') + pose(0.86, saison, 1.5))
+    return svg(pagne('<rect width="100" height="100" rx="22" fill="url(#g)"/>') + visage(1.5, saison))
 
 
 def premier_plan() -> str:
-    """Icône adaptative : Zémi dans la zone sûre (66 % du canevas), fond fourni par le système."""
-    return svg(pose(0.56, dy=0.8))
+    """Icône adaptative : la tête de Tiko dans la zone sûre (66 % du canevas), fond fourni à part."""
+    return svg(visage(1.0))
 
 
 def arriere_plan() -> str:
-    return svg(fond('<rect width="100" height="100" fill="url(#g)"/>'))
+    return svg(pagne('<rect width="100" height="100" fill="url(#g)"/>'))
 
 
 def demarrage() -> str:
-    """Écran de démarrage du système : Zémi seul, dans le disque central du canevas."""
+    """Écran de démarrage du système : Tiko seul, dans le disque central du canevas."""
     return svg(pose(0.5, dy=0.8))
 
 
-def plein(inner_scale: float = 0.78) -> str:
+def plein() -> str:
     """Icône iOS : carré plein (le système arrondit les coins)."""
-    return svg(fond('<rect width="100" height="100" fill="url(#g)"/>') + pose(inner_scale, dy=1.5))
+    return svg(pagne('<rect width="100" height="100" fill="url(#g)"/>') + visage(1.4))
 
 
 def rendre(jobs: list[tuple[str, int, pathlib.Path]]) -> None:
@@ -129,7 +169,7 @@ def rendre(jobs: list[tuple[str, int, pathlib.Path]]) -> None:
             if out.suffix == ".webp":
                 image.save(out, "WEBP", quality=92, method=6)
             elif out.name.startswith("AppIcon"):
-                flat = Image.new("RGB", image.size, ACTION)
+                flat = Image.new("RGB", image.size, INDIGO)
                 flat.paste(image, mask=image.split()[3])
                 flat.save(out, "PNG", optimize=True)
             else:

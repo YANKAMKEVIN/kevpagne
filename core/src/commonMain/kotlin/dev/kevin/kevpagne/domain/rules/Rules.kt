@@ -1,168 +1,143 @@
 package dev.kevin.kevpagne.domain.rules
 
-import dev.kevin.kevpagne.domain.model.Blocker
-import dev.kevin.kevpagne.domain.model.Bus
-import dev.kevin.kevpagne.domain.model.Cell
-import dev.kevin.kevpagne.domain.model.Dest
-import dev.kevin.kevpagne.domain.model.Docked
+import dev.kevin.kevpagne.domain.model.Fault
+import dev.kevin.kevpagne.domain.model.FaultKind
 import dev.kevin.kevpagne.domain.model.GameState
 import dev.kevin.kevpagne.domain.model.Level
-import dev.kevin.kevpagne.domain.model.LossReason
-import dev.kevin.kevpagne.domain.model.MoveEvent
+import dev.kevin.kevpagne.domain.model.Line
+import dev.kevin.kevpagne.domain.model.Mark
 import dev.kevin.kevpagne.domain.model.MoveResult
 import dev.kevin.kevpagne.domain.model.Status
+import dev.kevin.kevpagne.domain.model.Stroke
+import dev.kevin.kevpagne.domain.solver.Cell
+import dev.kevin.kevpagne.domain.solver.LineSolver
+import kotlin.math.abs
 
 /**
- * Règles de la gare.
- *  - Un minibus sort s'il a la voie libre devant lui jusqu'au bord de la cour ; il se range à quai.
- *  - Le voyageur en tête de file monte dans un minibus à quai de sa destination (le plus rempli d'abord).
- *  - Un minibus plein s'en va et libère sa place.
- *  - Gagné quand la file est vide ; perdu quand le quai est plein et que personne ne peut monter.
+ * Règles du pagne.
+ *  - Chaque ligne et chaque colonne porte un indice : les longueurs de ses suites de cases teintes, dans l'ordre.
+ *  - Deux suites d'une même ligne sont séparées par au moins une case vide.
+ *  - Gagné quand toutes les lignes montrent exactement leur indice. Les croix aident à réfléchir,
+ *    elles ne sont jamais exigées.
  */
 object Rules {
-    const val MAX_BUSES = 60
+    fun initial(level: Level): GameState = GameState(level, List(level.size) { Mark.EMPTY }, Status.PLAYING)
 
-    fun initial(level: Level): GameState {
-        require(level.buses.size <= MAX_BUSES) { "Trop de minibus" }
-        val yard = if (level.buses.isEmpty()) 0L else (1L shl level.buses.size) - 1
-        val start = GameState(level, yard, List(level.slots) { null }, 0, Status.PLAYING)
-        return if (level.queue.isEmpty()) start.copy(status = Status.WON) else start
-    }
-
-    /** Ce qui bloque le minibus [busId], ou `null` s'il a la voie libre. */
-    fun blocker(
+    /** Applique un trait : chaque case du trait reçoit sa marque. */
+    fun paint(
         state: GameState,
-        busId: Int,
-    ): Blocker? {
-        val level = state.level
-        val bus = level.buses[busId]
-        val front = bus.front()
-        var x = front.x + bus.dir.dx
-        var y = front.y + bus.dir.dy
-        while (x in 0 until level.width && y in 0 until level.height) {
-            val cell = Cell(x, y)
-            if (cell in level.blocks) return Blocker.ByStall(cell)
-            val other = busAt(state, cell)
-            if (other != null) return Blocker.ByBus(other)
-            x += bus.dir.dx
-            y += bus.dir.dy
-        }
-        return null
-    }
-
-    fun canExit(
-        state: GameState,
-        busId: Int,
-    ): Boolean = state.inYard(busId) && blocker(state, busId) == null
-
-    /** Minibus de la cour qui peuvent sortir maintenant. */
-    fun exitable(state: GameState): List<Int> =
-        state.level.buses.indices
-            .filter { canExit(state, it) }
-
-    fun busAt(
-        state: GameState,
-        cell: Cell,
-    ): Int? =
-        state.level.buses
-            .firstOrNull { state.inYard(it.id) && covers(it, cell) }
-            ?.id
-
-    private fun covers(
-        bus: Bus,
-        cell: Cell,
-    ): Boolean =
-        if (bus.dir.horizontal) {
-            cell.y == bus.y && cell.x >= bus.x && cell.x < bus.x + bus.len
-        } else {
-            cell.x == bus.x && cell.y >= bus.y && cell.y < bus.y + bus.len
-        }
-
-    /** Le joueur touche le minibus [busId]. */
-    fun tap(
-        state: GameState,
-        busId: Int,
+        stroke: Stroke,
     ): MoveResult {
-        if (state.status != Status.PLAYING || busId !in state.level.buses.indices || !state.inYard(busId)) return MoveResult.Ignored
-        blocker(state, busId)?.let { return MoveResult.Blocked(busId, it) }
-        val slot = state.quay.indexOfFirst { it == null }
-        if (slot < 0) return MoveResult.Ignored
-        val events = ArrayList<MoveEvent>()
-        val quay = state.quay.toMutableList()
-        quay[slot] = Docked(busId, 0)
-        events += MoveEvent.Exited(busId, slot)
-        val yard = state.yard and (1L shl busId).inv()
-        val served = board(state.level, quay, state.served, events)
-        val next = GameState(state.level, yard, quay, served, Status.PLAYING)
-        return MoveResult.Moved(conclude(next), events)
+        if (state.status != Status.PLAYING) return MoveResult.Ignored
+        val marks = state.marks.toMutableList()
+        val before = ArrayList<Pair<Int, Mark>>()
+        for (cell in stroke.cells) {
+            if (cell !in marks.indices || marks[cell] == stroke.mark) continue
+            before += cell to marks[cell]
+            marks[cell] = stroke.mark
+        }
+        if (before.isEmpty()) return MoveResult.Ignored
+        val touched = before.flatMap { state.level.linesThrough(it.first) }.distinct()
+        val next = evaluate(state.copy(marks = marks))
+        val completed = touched.filter { isDone(next, it) && !isDone(state, it) }.sortedWith(LINE_ORDER)
+        return MoveResult.Moved(next, stroke, before, completed)
     }
 
-    /** Fait monter les voyageurs tant que la tête de file trouve son minibus ; renvoie le nouveau compte. */
-    private fun board(
+    /**
+     * Le trait d'un geste qui part de la case [from] avec l'outil [tool] et passe par [path] (dans l'ordre).
+     * La première case décide : si elle porte déjà la marque de l'outil, le geste efface cette marque ;
+     * sinon il la pose, sur les cases encore libres seulement (on ne recouvre pas l'autre marque en glissant).
+     */
+    fun plan(
+        state: GameState,
+        path: List<Int>,
+        tool: Mark,
+    ): Stroke? {
+        val first = path.firstOrNull() ?: return null
+        if (tool == Mark.EMPTY || first !in state.marks.indices) return null
+        val erase = state.marks[first] == tool
+        val mark = if (erase) Mark.EMPTY else tool
+        val cells =
+            path.filterIndexed { i, cell ->
+                cell in state.marks.indices &&
+                    if (erase) state.marks[cell] == tool else i == 0 || state.marks[cell] == Mark.EMPTY
+            }
+        return Stroke(mark, cells.distinct())
+    }
+
+    /**
+     * Les cases parcourues en glissant de [from] vers [to] : le geste reste sur la rangée ou la colonne
+     * de départ, celle qui suit le mieux le doigt.
+     */
+    fun path(
         level: Level,
-        quay: MutableList<Docked?>,
         from: Int,
-        events: MutableList<MoveEvent>,
-    ): Int {
-        var served = from
-        while (served < level.queue.size) {
-            val slot = boardingSlot(level, quay, level.queue[served])
-            if (slot < 0) break
-            val docked = quay[slot] ?: break
-            val bus = level.buses[docked.busId]
-            events += MoveEvent.Boarded(served, bus.id, docked.boarded)
-            served++
-            if (docked.boarded + 1 == bus.seats) {
-                quay[slot] = null
-                events += MoveEvent.Departed(bus.id, slot)
-            } else {
-                quay[slot] = docked.copy(boarded = docked.boarded + 1)
-            }
-        }
-        return served
-    }
-
-    /** Place du minibus à quai où monte un voyageur pour [dest] : le plus rempli, puis la place la plus à gauche. */
-    fun boardingSlot(
-        level: Level,
-        quay: List<Docked?>,
-        dest: Dest,
-    ): Int {
-        var best = -1
-        var bestBoarded = -1
-        quay.forEachIndexed { i, d ->
-            if (d != null && level.buses[d.busId].dest == dest && d.boarded > bestBoarded) {
-                best = i
-                bestBoarded = d.boarded
-            }
-        }
-        return best
-    }
-
-    private fun conclude(state: GameState): GameState =
-        when {
-            state.served == state.level.queue.size -> state.copy(status = Status.WON)
-            state.freeSlots == 0 -> state.copy(status = Status.LOST, loss = LossReason.QUAY_FULL)
-            exitable(state).isEmpty() -> state.copy(status = Status.LOST, loss = LossReason.STUCK)
-            else -> state
-        }
-
-    /** Un niveau est cohérent si chaque destination a autant de voyageurs que de places. */
-    fun validate(level: Level): String? {
-        val seats = level.buses.groupBy { it.dest }.mapValues { (_, b) -> b.sumOf { it.seats } }
-        val travelers = level.queue.groupingBy { it }.eachCount()
-        val occupied = HashSet<Cell>()
-        for (bus in level.buses) {
-            for (c in bus.cells()) {
-                if (c.x !in 0 until level.width || c.y !in 0 until level.height) return "Minibus ${bus.id} hors de la cour"
-                if (c in level.blocks || !occupied.add(c)) return "Case ${c.x},${c.y} occupée deux fois"
-            }
-        }
-        return when {
-            level.buses.withIndex().any { (i, b) -> b.id != i } -> "Identifiants de minibus désordonnés"
-            seats != travelers -> "Places et voyageurs ne correspondent pas"
-            level.slots < 1 -> "Aucune place à quai"
-            else -> null
+        to: Int,
+    ): List<Int> {
+        val x0 = level.x(from)
+        val y0 = level.y(from)
+        val dx = level.x(to) - x0
+        val dy = level.y(to) - y0
+        return if (abs(dx) >= abs(dy)) {
+            val step = if (dx >= 0) 1 else -1
+            (0..abs(dx)).map { level.index(x0 + it * step, y0) }
+        } else {
+            val step = if (dy >= 0) 1 else -1
+            (0..abs(dy)).map { level.index(x0, y0 + it * step) }
         }
     }
+
+    /** La ligne montre exactement les suites de son indice. */
+    fun isDone(
+        state: GameState,
+        line: Line,
+    ): Boolean = Level.runs(state.line(line).map { it == Mark.FILL }) == state.level.clue(line)
+
+    fun isSolved(state: GameState): Boolean = state.level.lines.all { isDone(state, it) }
+
+    /** Lignes dont l'indice est respecté : le compteur du haut de l'écran. */
+    fun doneLines(state: GameState): Int = state.level.lines.count { isDone(state, it) }
+
+    /** Ce que le joueur a posé sur une ligne, en langage du solveur. */
+    fun known(
+        state: GameState,
+        line: Line,
+    ): IntArray =
+        state
+            .line(line)
+            .map {
+                when (it) {
+                    Mark.FILL -> Cell.FILLED
+                    Mark.CROSS -> Cell.BLANK
+                    Mark.EMPTY -> Cell.UNKNOWN
+                }
+            }.toIntArray()
+
+    /** La règle enfreinte par une ligne, d'après ce qu'elle montre, ou `null` si elle peut encore être juste. */
+    fun fault(
+        state: GameState,
+        line: Line,
+    ): Fault? {
+        val clue = state.level.clue(line)
+        val known = known(state, line)
+        if (LineSolver.isConsistent(clue, known)) return null
+        val marks = state.line(line)
+        val runs = Level.runs(marks.map { it == Mark.FILL })
+        val kind =
+            when {
+                marks.count { it == Mark.FILL } > clue.sum() -> FaultKind.TOO_MANY
+                runs.isNotEmpty() && runs.max() > (clue.maxOrNull() ?: 0) -> FaultKind.TOO_LONG
+                runs.size > clue.size -> FaultKind.TOO_MANY_RUNS
+                else -> FaultKind.NO_ROOM
+            }
+        return Fault(line, kind)
+    }
+
+    /** Toutes les règles enfreintes, rangées d'abord puis colonnes. */
+    fun faults(state: GameState): List<Fault> = state.level.lines.mapNotNull { fault(state, it) }
+
+    private fun evaluate(state: GameState): GameState = state.copy(status = if (isSolved(state)) Status.WON else Status.PLAYING)
+
+    /** Les rangées avant les colonnes, puis dans l'ordre. */
+    val LINE_ORDER: Comparator<Line> = compareBy<Line>({ it.vertical }, { it.index })
 }

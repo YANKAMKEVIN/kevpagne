@@ -44,35 +44,38 @@ import dev.kevin.kevpagne.resources.pause_home
 import dev.kevin.kevpagne.resources.stars
 import dev.kevin.kevpagne.resources.streak
 import dev.kevin.kevpagne.resources.win_chest_open
+import dev.kevin.kevpagne.resources.win_collection
 import dev.kevin.kevpagne.resources.win_continue
-import dev.kevin.kevpagne.resources.win_praise_1
-import dev.kevin.kevpagne.resources.win_praise_2
-import dev.kevin.kevpagne.resources.win_praise_3
+import dev.kevin.kevpagne.resources.win_no_hint
+import dev.kevin.kevpagne.resources.win_perfect
 import dev.kevin.kevpagne.resources.win_unlock
+import dev.kevin.kevpagne.resources.win_with_hints
 import dev.kevin.kevpagne.ui.components.AppButton
 import dev.kevin.kevpagne.ui.components.ButtonStyle
-import dev.kevin.kevpagne.ui.components.GareIcons
 import dev.kevin.kevpagne.ui.components.LocalAnimated
 import dev.kevin.kevpagne.ui.components.MAX_STARS
 import dev.kevin.kevpagne.ui.components.Mascot
 import dev.kevin.kevpagne.ui.components.Mood
 import dev.kevin.kevpagne.ui.components.OutlinedText
+import dev.kevin.kevpagne.ui.components.PagneIcons
 import dev.kevin.kevpagne.ui.components.Panel
 import dev.kevin.kevpagne.ui.components.ProgressPill
 import dev.kevin.kevpagne.ui.text.label
 import dev.kevin.kevpagne.ui.text.stageName
 import dev.kevin.kevpagne.ui.text.victoryTitle
 import dev.kevin.kevpagne.ui.theme.Dimens
-import dev.kevin.kevpagne.ui.theme.GareColors
-import dev.kevin.kevpagne.ui.theme.GareTheme
+import dev.kevin.kevpagne.ui.theme.PagneColors
+import dev.kevin.kevpagne.ui.theme.PagneTheme
 import dev.kevin.kevpagne.ui.theme.Spacing
 import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
 /**
- * Victoire. Le bouton « niveau suivant » est là tout de suite, sous le pouce : la fête (titre, Zémi,
- * étoiles qui tombent une à une, confettis) se joue autour sans jamais faire attendre.
+ * Victoire. Le bouton « niveau suivant » est là tout de suite, sous le pouce : la fête (titre, Tiko
+ * le tisserin dans une pose qui change, étoiles qui tombent une à une, confettis) se joue autour sans
+ * jamais faire attendre, pendant que le motif se teint sous le voile. La phrase nomme la performance,
+ * puis le pagne rejoint la collection ; la prochaine récompense vient en dernier.
  */
 @Composable
 fun WinOverlay(
@@ -84,6 +87,7 @@ fun WinOverlay(
 ) {
     val animated = LocalAnimated.current
     var shown by remember { mutableIntStateOf(if (animated) 0 else overlay.stars) }
+    var lines by remember { mutableIntStateOf(if (animated) 0 else REWARD_LINES) }
     LaunchedEffect(Unit) {
         if (animated) {
             repeat(overlay.stars) { i ->
@@ -91,7 +95,11 @@ fun WinOverlay(
                 shown = i + 1
                 onStar(i)
             }
-            delay(STAGGER_MS)
+            // Puis les lignes de récompense, une toutes les 300 ms : la prochaine récompense en dernier.
+            repeat(REWARD_LINES) {
+                delay(STAGGER_MS)
+                lines = it + 1
+            }
         }
         if (overlay.chest >= 0) onChest()
     }
@@ -111,40 +119,50 @@ fun WinOverlay(
             ) {
                 OutlinedText(
                     stringResource(victoryTitle(overlay.title)),
-                    GareTheme.type.display,
-                    GareColors.Ink,
+                    PagneTheme.type.display,
+                    PagneColors.Ink,
                     Modifier.semantics { heading() },
-                    fill = Brush.verticalGradient(listOf(GareColors.White, GareColors.Sun)),
+                    fill = Brush.verticalGradient(listOf(PagneColors.White, PagneColors.Sun)),
                     outlineWidth = Dimens.titleOutline,
                 )
-                Mascot(Mood.CHEER, Modifier.size(min(Dimens.mascot, screen * MASCOT_SHARE)))
+                Mascot(victoryPose(overlay.title), Modifier.size(min(Dimens.mascot, screen * MASCOT_SHARE)))
                 Stars(overlay.stars, shown)
-                Panel(Modifier.widthIn(max = Dimens.menuMaxWidth).fillMaxWidth()) { Rewards(overlay) }
+                Panel(Modifier.widthIn(max = Dimens.menuMaxWidth).fillMaxWidth()) { Rewards(overlay, lines) }
             }
-            Column(
-                Modifier.align(Alignment.TopCenter).offset(y = buttonTop),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(Spacing.s),
-            ) {
-                AppButton(
-                    when (mode) {
-                        is GameMode.Route -> stringResource(Res.string.game_level, mode.number + 1)
-                        is GameMode.Daily -> stringResource(Res.string.win_continue)
-                    },
-                    { onEvent(GameEvent.NextClicked) },
-                    Modifier.widthIn(min = Dimens.buttonMinWidth).testTag("suivant"),
-                    ButtonStyle.PRIMARY,
-                )
-                if (mode is GameMode.Route) {
-                    AppButton(
-                        stringResource(Res.string.pause_home),
-                        { onEvent(GameEvent.HomeClicked) },
-                        Modifier.testTag("victoire-accueil"),
-                        ButtonStyle.GHOST,
-                        small = true,
-                    )
-                }
-            }
+            NextButtons(mode, onEvent, Modifier.align(Alignment.TopCenter).offset(y = buttonTop))
+        }
+    }
+}
+
+/** Niveau suivant sous le pouce, et l'accueil en discret. */
+@Composable
+private fun NextButtons(
+    mode: GameMode,
+    onEvent: (GameEvent) -> Unit,
+    modifier: Modifier,
+) {
+    Column(
+        modifier,
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(Spacing.s),
+    ) {
+        AppButton(
+            when (mode) {
+                is GameMode.Route -> stringResource(Res.string.game_level, mode.number + 1)
+                is GameMode.Daily -> stringResource(Res.string.win_continue)
+            },
+            { onEvent(GameEvent.NextClicked) },
+            Modifier.widthIn(min = Dimens.buttonMinWidth).testTag("suivant"),
+            ButtonStyle.PRIMARY,
+        )
+        if (mode is GameMode.Route) {
+            AppButton(
+                stringResource(Res.string.pause_home),
+                { onEvent(GameEvent.HomeClicked) },
+                Modifier.testTag("victoire-accueil"),
+                ButtonStyle.GHOST,
+                small = true,
+            )
         }
     }
 }
@@ -167,9 +185,9 @@ private fun Stars(
                 }
             }
             Icon(
-                GareIcons.Star,
+                PagneIcons.Star,
                 contentDescription = null,
-                tint = if (lit) GareColors.Sun else GareColors.White.copy(alpha = EMPTY_STAR),
+                tint = if (lit) PagneColors.Sun else PagneColors.White.copy(alpha = EMPTY_STAR),
                 modifier =
                     Modifier.size(starSize(i)).graphicsLayer {
                         scaleX = scale.value
@@ -180,62 +198,86 @@ private fun Stars(
     }
 }
 
+/** Tiko change de pose d'une victoire à l'autre : ailes levées, fier avec sa paille, ou ravi. */
+private fun victoryPose(title: Int): Mood =
+    when (title % POSES) {
+        0 -> Mood.CHEER
+        1 -> Mood.PROUD
+        else -> Mood.HAPPY
+    }
+
 private fun starSize(index: Int): Dp = if (index == 1) Dimens.starBig else Dimens.starBig * SIDE_STAR
 
-/** Ce que la victoire rapporte : la phrase sur la performance, puis la prochaine récompense, toujours visible. */
+/**
+ * Ce que la victoire rapporte, ligne par ligne ([lines] déjà montrées) : la phrase sur la performance,
+ * le pagne qui rejoint la collection, la série du jour ou la nouveauté, puis la prochaine récompense.
+ * Les lignes cachées gardent leur place.
+ */
 @Composable
-private fun Rewards(overlay: Overlay.Won) {
+private fun Rewards(
+    overlay: Overlay.Won,
+    lines: Int,
+) {
+    fun Modifier.reveal(index: Int) = graphicsLayer { alpha = if (index < lines) 1f else 0f }
     Text(
-        stringResource(
-            when (overlay.stars) {
-                MAX_STARS -> Res.string.win_praise_3
-                2 -> Res.string.win_praise_2
-                else -> Res.string.win_praise_1
-            },
-        ),
-        style = GareTheme.type.bodyStrong,
+        when {
+            overlay.hints > 0 -> pluralStringResource(Res.plurals.win_with_hints, overlay.hints, overlay.hints, overlay.cells)
+            overlay.clean -> stringResource(Res.string.win_perfect, overlay.cells)
+            else -> stringResource(Res.string.win_no_hint, overlay.cells)
+        },
+        style = PagneTheme.type.bodyStrong,
         textAlign = TextAlign.Center,
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier.fillMaxWidth().reveal(0).testTag("performance"),
     )
-    when {
-        overlay.chest >= 0 ->
-            Text(
-                stringResource(Res.string.win_chest_open, stringResource(stageName(overlay.chest))),
-                style = GareTheme.type.body,
-                textAlign = TextAlign.Center,
-                modifier = Modifier.fillMaxWidth().testTag("coffre"),
-            )
-        overlay.toChest > 0 -> {
-            ProgressPill((Campaign.STAGE - overlay.toChest) / Campaign.STAGE.toFloat(), Modifier.fillMaxWidth())
-            Text(
-                pluralStringResource(Res.plurals.chest_in, overlay.toChest, overlay.toChest),
-                style = GareTheme.type.label,
-                textAlign = TextAlign.Center,
-                modifier = Modifier.fillMaxWidth(),
-            )
-        }
-    }
-    overlay.unlocks?.let {
+    if (overlay.name.isNotEmpty()) {
         Text(
-            stringResource(Res.string.win_unlock, stringResource(it.label)),
-            style = GareTheme.type.body,
+            stringResource(Res.string.win_collection, overlay.name),
+            style = PagneTheme.type.body,
             textAlign = TextAlign.Center,
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier.fillMaxWidth().reveal(1).testTag("collection-gain"),
         )
     }
     if (overlay.streak > 0) {
         Text(
             pluralStringResource(Res.plurals.streak, overlay.streak, overlay.streak),
-            style = GareTheme.type.body,
+            style = PagneTheme.type.body,
             textAlign = TextAlign.Center,
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier.fillMaxWidth().reveal(2),
         )
+    }
+    overlay.unlocks?.let {
+        Text(
+            stringResource(Res.string.win_unlock, stringResource(it.label)),
+            style = PagneTheme.type.body,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.fillMaxWidth().reveal(2),
+        )
+    }
+    when {
+        overlay.chest >= 0 ->
+            Text(
+                stringResource(Res.string.win_chest_open, stringResource(stageName(overlay.chest))),
+                style = PagneTheme.type.body,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.fillMaxWidth().reveal(3).testTag("coffre"),
+            )
+        overlay.toChest > 0 -> {
+            ProgressPill((Campaign.STAGE - overlay.toChest) / Campaign.STAGE.toFloat(), Modifier.fillMaxWidth().reveal(3))
+            Text(
+                pluralStringResource(Res.plurals.chest_in, overlay.toChest, overlay.toChest),
+                style = PagneTheme.type.label,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.fillMaxWidth().reveal(3),
+            )
+        }
     }
 }
 
 private const val STAGGER_MS = 300L
+private const val REWARD_LINES = 4
 private const val BUTTON_AT = 0.72f
 private const val MASCOT_SHARE = 0.2f
 private const val POP_FROM = 0.2f
 private const val EMPTY_STAR = 0.35f
 private const val SIDE_STAR = 0.8f
+private const val POSES = 3

@@ -2,7 +2,9 @@ package dev.kevin.kevpagne.presentation
 
 import dev.kevin.kevpagne.domain.campaign.Campaign
 import dev.kevin.kevpagne.domain.model.DailyProgress
+import dev.kevin.kevpagne.domain.model.Mark
 import dev.kevin.kevpagne.domain.model.Progress
+import dev.kevin.kevpagne.domain.model.Stroke
 import dev.kevin.kevpagne.domain.repository.Calendar
 import dev.kevin.kevpagne.domain.session.SavedRun
 import dev.kevin.kevpagne.domain.usecase.ObserveProgressUseCase
@@ -65,7 +67,7 @@ class ViewModelsTest {
     }
 
     @Test
-    fun `l'accueil d'un nouveau joueur propose le niveau 1 et ferme le depart du jour`() =
+    fun `l'accueil d'un nouveau joueur propose le niveau 1 et ferme le pagne du jour`() =
         withMain {
             val vm = home(FakeProgressRepository())
             val s = vm.state.value
@@ -89,7 +91,7 @@ class ViewModelsTest {
                     Progress(
                         level = 14,
                         stars = List(13) { 2 },
-                        run = SavedRun(listOf(1)),
+                        run = SavedRun(listOf(Stroke(Mark.FILL, listOf(0)))),
                         daily = DailyProgress(lastWin = day - 1, streak = 4, bestStreak = 6),
                     ),
                 )
@@ -114,7 +116,7 @@ class ViewModelsTest {
         }
 
     @Test
-    fun `une serie interrompue retombe a zero et le depart du jour gagne se ferme`() =
+    fun `une serie interrompue retombe a zero et le pagne du jour tisse se ferme`() =
         withMain {
             val broken = home(FakeProgressRepository(Progress(level = 9, daily = DailyProgress(lastWin = day - 3, streak = 5))))
             assertEquals(0, broken.state.value.streak)
@@ -148,7 +150,7 @@ class ViewModelsTest {
         }
 
     @Test
-    fun `le carnet tamponne les gares finies et montre la gare en cours`() =
+    fun `la collection montre les pagnes tisses et l atelier en cours`() =
         withMain {
             val repo = FakeProgressRepository(Progress(level = 14, stars = List(13) { 3 }, daily = DailyProgress(bestStreak = 6)))
             navigator.open(Route.Album)
@@ -161,6 +163,16 @@ class ViewModelsTest {
             assertTrue(s.stages[1].current)
             assertFalse(s.stages[1].stamped)
             assertEquals(0, s.stages[2].won)
+            assertEquals((1..Campaign.STAGE).toList(), s.stages[0].pagnes.map { it.number })
+            assertTrue(s.stages[0].pagnes.all { it.woven })
+            assertEquals(
+                listOf(true, true, true, false),
+                s.stages[1]
+                    .pagnes
+                    .take(4)
+                    .map { it.woven },
+            )
+            assertEquals(Campaign.level(11), s.stages[1].pagnes[0].level)
             assertEquals(39, s.stars)
             assertEquals(6, s.bestStreak)
             assertEquals(0, s.beyond)
@@ -169,7 +181,7 @@ class ViewModelsTest {
         }
 
     @Test
-    fun `apres la route le carnet compte les niveaux en plus`() =
+    fun `apres la route la collection compte les pagnes en plus`() =
         withMain {
             val repo = FakeProgressRepository(Progress(level = 64, stars = List(63) { 1 }))
             val s = AlbumViewModel(ObserveProgressUseCase(repo), navigator).state.value
@@ -185,7 +197,7 @@ class ViewModelsTest {
             navigator.open(Route.Game(GameMode.Route(1)))
             val vm = game(repo, GameMode.Route(1), sounds)
             assertTrue(vm.now() >= 0)
-            vm.onEvent(GameEvent.BusTapped(0))
+            vm.onEvent(GameEvent.Stroke(10, 14))
             val won = assertIs<Overlay.Won>(vm.state.value.overlay)
             assertEquals(3, won.stars)
             assertEquals(2, repo.progress.value.level)
@@ -206,13 +218,13 @@ class ViewModelsTest {
             assertEquals(Overlay.Pause, vm.state.value.overlay)
             vm.onBack()
             assertEquals(Overlay.None, vm.state.value.overlay)
-            vm.onEvent(GameEvent.BusTapped(0))
+            vm.onEvent(GameEvent.Stroke(10, 14))
             vm.onBack()
             assertEquals(Route.Home, navigator.current)
         }
 
     @Test
-    fun `accueil depuis la pause et suite du depart du jour ramenent a l'accueil`() =
+    fun `accueil depuis la pause et suite du pagne du jour ramenent a l'accueil`() =
         withMain {
             val repo = FakeProgressRepository(Progress(level = 9))
             navigator.open(Route.Game(GameMode.Daily(day)))

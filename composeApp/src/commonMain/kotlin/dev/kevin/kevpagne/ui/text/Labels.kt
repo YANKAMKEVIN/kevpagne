@@ -1,21 +1,15 @@
 package dev.kevin.kevpagne.ui.text
 
-import androidx.compose.runtime.Composable
 import dev.kevin.kevpagne.domain.campaign.Feature
-import dev.kevin.kevpagne.domain.model.Bus
-import dev.kevin.kevpagne.domain.model.Dest
+import dev.kevin.kevpagne.domain.campaign.Lesson
 import dev.kevin.kevpagne.resources.Res
-import dev.kevin.kevpagne.resources.bus_label
-import dev.kevin.kevpagne.resources.dest_marche
-import dev.kevin.kevpagne.resources.dest_montagne
-import dev.kevin.kevpagne.resources.dest_plage
-import dev.kevin.kevpagne.resources.dest_port
-import dev.kevin.kevpagne.resources.dest_stade
-import dev.kevin.kevpagne.resources.dest_village
-import dev.kevin.kevpagne.resources.dest_ville
-import dev.kevin.kevpagne.resources.feature_long_bus
-import dev.kevin.kevpagne.resources.feature_mystery
-import dev.kevin.kevpagne.resources.feature_stalls
+import dev.kevin.kevpagne.resources.feature_big_cloth
+import dev.kevin.kevpagne.resources.feature_chains
+import dev.kevin.kevpagne.resources.feature_grand_cloth
+import dev.kevin.kevpagne.resources.lesson_clues
+import dev.kevin.kevpagne.resources.lesson_cross
+import dev.kevin.kevpagne.resources.lesson_drag
+import dev.kevin.kevpagne.resources.lesson_overlap
 import dev.kevin.kevpagne.resources.stage_0
 import dev.kevin.kevpagne.resources.stage_1
 import dev.kevin.kevpagne.resources.stage_2
@@ -31,27 +25,8 @@ import dev.kevin.kevpagne.resources.win_title_5
 import dev.kevin.kevpagne.resources.win_title_6
 import dev.kevin.kevpagne.resources.win_title_7
 import org.jetbrains.compose.resources.StringResource
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
 
-/** Nom d'une destination (la couleur n'est jamais seule : pictogramme à l'écran, nom à l'oral). */
-val Dest.label: StringResource
-    get() =
-        when (this) {
-            Dest.PLAGE -> Res.string.dest_plage
-            Dest.MARCHE -> Res.string.dest_marche
-            Dest.MONTAGNE -> Res.string.dest_montagne
-            Dest.VILLAGE -> Res.string.dest_village
-            Dest.PORT -> Res.string.dest_port
-            Dest.VILLE -> Res.string.dest_ville
-            Dest.STADE -> Res.string.dest_stade
-        }
-
-/** « Minibus Plage, 4 places » pour les lecteurs d'écran. */
-@Composable
-fun busLabel(bus: Bus): String = pluralStringResource(Res.plurals.bus_label, bus.seats, stringResource(bus.dest.label), bus.seats)
-
-/** Nom d'une gare de la route. */
+/** Nom d'un atelier de tissage (un monde de dix pagnes). */
 fun stageName(stage: Int): StringResource =
     when (stage) {
         0 -> Res.string.stage_0
@@ -62,13 +37,23 @@ fun stageName(stage: Int): StringResource =
         else -> Res.string.stage_5
     }
 
-/** Nom d'une nouveauté de la route. */
+/** Nom d'une nouveauté du métier. */
 val Feature.label: StringResource
     get() =
         when (this) {
-            Feature.LONG_BUS -> Res.string.feature_long_bus
-            Feature.STALLS -> Res.string.feature_stalls
-            Feature.MYSTERY -> Res.string.feature_mystery
+            Feature.BIG_CLOTH -> Res.string.feature_big_cloth
+            Feature.CHAINS -> Res.string.feature_chains
+            Feature.GRAND_CLOTH -> Res.string.feature_grand_cloth
+        }
+
+/** La règle qu'apprend un niveau du tutoriel, une à la fois. */
+val Lesson.text: StringResource
+    get() =
+        when (this) {
+            Lesson.DRAG -> Res.string.lesson_drag
+            Lesson.CLUES -> Res.string.lesson_clues
+            Lesson.CROSS -> Res.string.lesson_cross
+            Lesson.OVERLAP -> Res.string.lesson_overlap
         }
 
 /** Titres de victoire : ils tournent d'un niveau à l'autre. */
