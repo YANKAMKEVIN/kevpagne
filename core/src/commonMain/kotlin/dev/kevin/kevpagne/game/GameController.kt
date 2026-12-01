@@ -217,7 +217,12 @@ class GameController(
                 }
                 is GameMode.Daily -> {
                     deps.recordDailyWin(mode.day)
-                    base.copy(streak = deps.observeProgress().value.daily.streak)
+                    base.copy(
+                        streak =
+                            deps
+                                .observeProgress()
+                                .value.daily.streak,
+                    )
                 }
             }
         scene.celebrate(scene.settleAt.coerceAtLeast(deps.clock()))

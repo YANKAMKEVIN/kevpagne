@@ -38,22 +38,27 @@ object Solver {
             rounds++
             val next = LinkedHashSet<Line>()
             for (line in dirty) {
-                val cells = level.cells(line)
-                val known = IntArray(cells.size) { grid[cells[it]] }
-                val found = LineSolver.solve(level.clue(line), known) ?: return SolveResult(grid, true, steps, rounds)
-                var changed = false
-                for ((i, cell) in cells.withIndex()) {
-                    if (found[i] != known[i]) {
-                        grid[cell] = found[i]
-                        changed = true
-                        next += if (line.vertical) Line.row(level.y(cell)) else Line.column(level.x(cell))
-                    }
-                }
-                if (changed) steps++
+                val changed = deduce(level, line, grid) ?: return SolveResult(grid, true, steps, rounds)
+                if (changed.isNotEmpty()) steps++
+                for (cell in changed) next += if (line.vertical) Line.row(level.y(cell)) else Line.column(level.x(cell))
             }
             dirty = next
         }
         return SolveResult(grid, false, steps, rounds)
+    }
+
+    /** Déduit une ligne dans [grid] ; renvoie les cases apprises, ou `null` si la ligne se contredit. */
+    private fun deduce(
+        level: Level,
+        line: Line,
+        grid: IntArray,
+    ): List<Int>? {
+        val cells = level.cells(line)
+        val known = IntArray(cells.size) { grid[cells[it]] }
+        val found = LineSolver.solve(level.clue(line), known) ?: return null
+        val changed = cells.filterIndexed { i, _ -> found[i] != known[i] }
+        for ((i, cell) in cells.withIndex()) grid[cell] = found[i]
+        return changed
     }
 
     /** Vrai si la déduction seule retrouve exactement le motif du niveau. */

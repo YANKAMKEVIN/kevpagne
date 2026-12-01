@@ -1,12 +1,14 @@
 package dev.kevin.kevpagne.palette
 
+import dev.kevin.kevpagne.domain.model.Dye
+import dev.kevin.kevpagne.domain.model.Level
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
 /**
  * La palette est vérifiée, pas supposée : contraste des textes (WCAG), couleurs qui portent une règle
- * distinctes pour les trois daltonismes, couleur d'action unique.
+ * distinctes pour les trois daltonismes, couleur d'action unique, teintures lisibles.
  */
 class PaletteTest {
     @Test
@@ -40,7 +42,7 @@ class PaletteTest {
 
     @Test
     fun `rien ne ressemble a la couleur d'action`() {
-        val others = Palette.RULE_COLORS.values + listOf(Palette.WOOD, Palette.SUN, Palette.REED, Palette.SAND)
+        val others = Palette.RULE_COLORS.values + listOf(Palette.LOOM, Palette.SUN, Palette.FEATHER, Palette.SAND, Palette.LEAF)
         for (vision in listOf(Vision.NORMAL, Vision.DEUTAN)) {
             others.forEach { c ->
                 assertTrue(ColorMath.deltaE(c, Palette.ACTION, vision) >= MIN_DISTANCE, "$vision : ${c.toString(16)}")
@@ -49,14 +51,38 @@ class PaletteTest {
     }
 
     @Test
-    fun `les ponts se detachent de l'eau`() {
-        assertTrue(ColorMath.contrast(Palette.WOOD, Palette.WATER) >= BRIDGE_CONTRAST)
-        assertTrue(ColorMath.contrast(Palette.WOOD_DARK, Palette.WATER) >= TEXT_CONTRAST)
+    fun `la croix se lit sur la toile et le cadre se detache du fond`() {
+        assertTrue(ColorMath.contrast(Palette.CELL_CROSS, Palette.CELL_EMPTY) >= Palette.CROSS_MIN_CONTRAST)
+        assertTrue(ColorMath.contrast(Palette.LOOM_DARK, Palette.SAND) >= TEXT_CONTRAST)
+        // Un indice respecté pâlit mais reste lisible.
+        assertTrue(ColorMath.contrast(Palette.LINE_DONE, Palette.PAPER) < ColorMath.contrast(Palette.INK, Palette.PAPER))
+    }
+
+    @Test
+    fun `chaque teinture distingue son motif de son fond`() {
+        val level = Level.parse(List(9) { "#########" }, dye = Dye.KENTE)
+        for (dye in Dye.entries) {
+            val colors = Dyes.colors(dye)
+            assertEquals(3, colors.tones.size)
+            for (tone in colors.tones.distinct()) {
+                assertTrue(ColorMath.deltaE(tone, colors.ground) >= MIN_DISTANCE, "$dye : ${tone.toString(16)}")
+            }
+        }
+        // Les tons tournent en bandes autour du centre ; une case vide prend le fond.
+        assertEquals(0, Dyes.tone(level, level.index(4, 4)))
+        assertEquals(
+            setOf(0, 1, 2),
+            level.solution.indices
+                .map { Dyes.tone(level, it) }
+                .toSet(),
+        )
+        assertEquals(Dyes.colors(Dye.KENTE).tones[0], Dyes.colorOf(level, level.index(4, 4)))
+        val hollow = Level.parse(listOf("#.#"), dye = Dye.NDOP)
+        assertEquals(Dyes.colors(Dye.NDOP).ground, Dyes.colorOf(hollow, 1))
     }
 
     private companion object {
         const val TEXT_CONTRAST = 4.5
-        const val BRIDGE_CONTRAST = 3.0
         const val MIN_DISTANCE = 12.0
     }
 }

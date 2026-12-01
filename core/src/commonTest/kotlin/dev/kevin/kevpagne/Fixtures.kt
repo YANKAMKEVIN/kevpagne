@@ -1,10 +1,11 @@
 package dev.kevin.kevpagne
 
 import dev.kevin.kevpagne.domain.model.GameState
-import dev.kevin.kevpagne.domain.model.Island
 import dev.kevin.kevpagne.domain.model.Level
+import dev.kevin.kevpagne.domain.model.Mark
 import dev.kevin.kevpagne.domain.model.MoveResult
 import dev.kevin.kevpagne.domain.model.Progress
+import dev.kevin.kevpagne.domain.model.Stroke
 import dev.kevin.kevpagne.domain.repository.ProgressRepository
 import dev.kevin.kevpagne.domain.rules.Rules
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -28,35 +29,29 @@ class FakeProgressRepository(
     }
 }
 
-/** Un étang décrit par des triplets (x, y, ponts voulus), numérotés dans l'ordre. */
-fun pond(
-    width: Int,
-    height: Int,
-    vararg islands: Triple<Int, Int, Int>,
-): Level = Level(width, height, islands.mapIndexed { id, (x, y, need) -> Island(id, x, y, need) })
-
-/** Deux îles qui veulent un pont : la liaison 0. */
-val PAIR = pond(5, 5, Triple(1, 2, 1), Triple(3, 2, 1))
+/** Un pagne d'une seule rangée teinte au milieu : se gagne en un trait. */
+val BAR = Level.parse(listOf(".....", ".....", "#####", ".....", "....."), "Barre")
 
 /**
- * Une croix : la liaison 0 (horizontale, îles 0-1) croise la liaison 1 (verticale, îles 2-3).
- *   . 2 .
- *   0 . 1
- *   . 3 .
+ * Deux solutions : la diagonale ou l'anti-diagonale (indices 1 partout). La déduction seule n'avance pas.
+ *   #.     .#
+ *   .#  ou #.
  */
-val CROSS = pond(3, 3, Triple(0, 1, 1), Triple(2, 1, 1), Triple(1, 0, 1), Triple(1, 2, 1))
+val AMBIGUOUS = Level.parse(listOf("#.", ".#"))
 
 /**
- * Un carré de quatre îles qui veulent 3 ponts : deux solutions (ponts 2,1,2,1 ou 1,2,1,2).
- *   0 . 1
- *   . . .
- *   2 . 3
+ * Un petit pagne qui demande d'aller et venir entre rangées et colonnes.
+ *   .#.
+ *   ###
+ *   .#.
  */
-val SQUARE = pond(3, 3, Triple(0, 0, 3), Triple(2, 0, 3), Triple(0, 2, 3), Triple(2, 2, 3))
+val PLUS = Level.parse(listOf(".#.", "###", ".#."), "Plus")
 
-/**
- * Une ligne de trois îles : 0 (1 pont) - 1 (3 ponts) - 2 (2 ponts). Solution : 1 puis 2.
- */
-val LINE = pond(7, 1, Triple(0, 0, 1), Triple(3, 0, 3), Triple(6, 0, 2))
+/** Pose les cases [cells] avec la marque [mark], en un seul trait. */
+fun GameState.paint(
+    mark: Mark,
+    vararg cells: Int,
+): GameState = (Rules.paint(this, Stroke(mark, cells.toList())) as MoveResult.Moved).state
 
-fun GameState.play(vararg links: Int): GameState = links.fold(this) { s, id -> (Rules.cycle(s, id) as MoveResult.Moved).state }
+/** Le trait qui teint tout le motif d'un coup (pour gagner vite dans les tests). */
+fun Level.solutionStroke(): Stroke = Stroke(Mark.FILL, solution.indices.filter { solution[it] })

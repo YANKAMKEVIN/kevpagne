@@ -31,22 +31,10 @@ object LineSolver {
         val canBlank = BooleanArray(n)
         val reach = Array(n + 1) { BooleanArray(k + 1) }
         reach[0][0] = true
+        val marks = Marks(canFill, canBlank, reach)
         for (i in 0 until n) {
             for (j in 0..k) {
-                if (!reach[i][j]) continue
-                if (known[i] != Cell.FILLED && tail[i + 1][j]) {
-                    canBlank[i] = true
-                    reach[i + 1][j] = true
-                }
-                if (j < k && fits(clue[j], i, known)) {
-                    val end = i + clue[j]
-                    val next = minOf(end + 1, n)
-                    if (tail[next][j + 1]) {
-                        for (c in i until end) canFill[c] = true
-                        if (end < n) canBlank[end] = true
-                        reach[next][j + 1] = true
-                    }
-                }
+                if (reach[i][j]) step(clue, known, tail, i, j, marks)
             }
         }
         return IntArray(n) { i ->
@@ -56,6 +44,36 @@ object LineSolver {
                 else -> known[i]
             }
         }
+    }
+
+    /** Ce que les placements valides permettent, case par case, et les états atteints. */
+    private class Marks(
+        val canFill: BooleanArray,
+        val canBlank: BooleanArray,
+        val reach: Array<BooleanArray>,
+    )
+
+    /** Depuis la case [i] avec [j] suites placées : laisser la case vide, ou y commencer la suite [j]. */
+    private fun step(
+        clue: List<Int>,
+        known: IntArray,
+        tail: Array<BooleanArray>,
+        i: Int,
+        j: Int,
+        marks: Marks,
+    ) {
+        val n = known.size
+        if (known[i] != Cell.FILLED && tail[i + 1][j]) {
+            marks.canBlank[i] = true
+            marks.reach[i + 1][j] = true
+        }
+        if (j >= clue.size || !fits(clue[j], i, known)) return
+        val end = i + clue[j]
+        val next = minOf(end + 1, n)
+        if (!tail[next][j + 1]) return
+        for (c in i until end) marks.canFill[c] = true
+        if (end < n) marks.canBlank[end] = true
+        marks.reach[next][j + 1] = true
     }
 
     /** Vrai si la ligne peut encore respecter l'indice. */
