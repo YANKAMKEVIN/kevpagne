@@ -1,14 +1,17 @@
 package dev.kevin.kevpagne.domain.campaign.pagnes
 
 import dev.kevin.kevpagne.domain.model.Dye
+import dev.kevin.kevpagne.domain.model.Family
 import dev.kevin.kevpagne.domain.model.Level
+import dev.kevin.kevpagne.domain.model.Place
 
 /** Atelier 6 (teinture kuba) : figé par `outils/FigerPagnes`, ne pas modifier à la main. */
 internal val ATELIER_5: List<Level> =
     listOf(
         Handmade.FIGURES[4],
         pagne(
-            "Étoile du matin",
+            Family.STAR,
+            Place.MORNING,
             Dye.KUBA,
             "#.#.##.#.#",
             "#.##..##.#",
@@ -22,7 +25,8 @@ internal val ATELIER_5: List<Level> =
             "#.#.##.#.#",
         ),
         pagne(
-            "Rayures du marché",
+            Family.STRIPES,
+            Place.MARKET,
             Dye.KUBA,
             "..##..##..",
             "..##..##..",
@@ -36,7 +40,8 @@ internal val ATELIER_5: List<Level> =
             "..##..##..",
         ),
         pagne(
-            "Étoile des tisserands",
+            Family.STAR,
+            Place.WEAVERS,
             Dye.KUBA,
             "#.#.##.#.#",
             ".#..##..#.",
@@ -50,7 +55,8 @@ internal val ATELIER_5: List<Level> =
             "###.##.###",
         ),
         pagne(
-            "Damier de l'harmattan",
+            Family.CHECKER,
+            Place.HARMATTAN,
             Dye.KUBA,
             ".########.",
             "#...##...#",
@@ -64,7 +70,8 @@ internal val ATELIER_5: List<Level> =
             "..######..",
         ),
         pagne(
-            "Étoile du marché",
+            Family.STAR,
+            Place.MARKET,
             Dye.KUBA,
             ".###..###.",
             "#.##..##.#",
@@ -78,7 +85,8 @@ internal val ATELIER_5: List<Level> =
             ".###..###.",
         ),
         pagne(
-            "Chevrons du soir",
+            Family.CHEVRON,
+            Place.EVENING,
             Dye.KUBA,
             ".##.##.##.",
             "#.##..##.#",
@@ -92,7 +100,8 @@ internal val ATELIER_5: List<Level> =
             ".#..##..#.",
         ),
         pagne(
-            "Vagues du baobab",
+            Family.WAVES,
+            Place.BAOBAB,
             Dye.KUBA,
             "..........",
             ".#.####.#.",
@@ -106,7 +115,8 @@ internal val ATELIER_5: List<Level> =
             "..........",
         ),
         pagne(
-            "Semis du griot",
+            Family.SEEDS,
+            Place.GRIOT,
             Dye.KUBA,
             "##########",
             "##.#..#.##",
@@ -120,7 +130,8 @@ internal val ATELIER_5: List<Level> =
             ".#.#..#.#.",
         ),
         pagne(
-            "Vagues de la lagune",
+            Family.WAVES,
+            Place.LAGOON,
             Dye.KUBA,
             "###....###",
             "##..##..##",

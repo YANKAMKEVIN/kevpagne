@@ -2,17 +2,19 @@ package dev.kevin.kevpagne.domain
 
 import dev.kevin.kevpagne.AMBIGUOUS
 import dev.kevin.kevpagne.domain.generator.Difficulty
-import dev.kevin.kevpagne.domain.generator.Family
 import dev.kevin.kevpagne.domain.generator.GenParams
 import dev.kevin.kevpagne.domain.generator.LevelGenerator
 import dev.kevin.kevpagne.domain.generator.Motifs
 import dev.kevin.kevpagne.domain.model.Dye
+import dev.kevin.kevpagne.domain.model.Family
 import dev.kevin.kevpagne.domain.model.Level
+import dev.kevin.kevpagne.domain.model.PagneName
 import dev.kevin.kevpagne.domain.solver.Solver
 import dev.kevin.kit.random.Mulberry32
 import kotlin.test.Test
 import kotlin.test.assertContentEquals
 import kotlin.test.assertEquals
+import kotlin.test.assertIs
 import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
 
@@ -32,7 +34,7 @@ class GeneratorTest {
                 assertTrue(Solver.isFair(level), "$side x $side graine $seed")
                 val cells = level.solution.toBooleanArray()
                 assertTrue(LevelGenerator.isPleasant(side, side, cells), "$side x $side graine $seed")
-                assertTrue(level.name.isNotBlank())
+                assertIs<PagneName.Woven>(level.name)
             }
         }
     }

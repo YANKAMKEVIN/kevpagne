@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">رجوع</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">متابعة المستوى %1$d</string>
+    <string name="home_daily_locked">قماش اليوم ابتداءً من المستوى %1$d</string>
+    <string name="home_daily_done">نُسج قماش اليوم</string>
+    <string name="home_daily_pitch">قماش واحد كل يوم، هو نفسه للجميع</string>
+    <plurals name="stars">
+        <item quantity="zero">%1$d نجمة</item>
+        <item quantity="one">نجمة واحدة</item>
+        <item quantity="two">نجمتان</item>
+        <item quantity="few">%1$d نجوم</item>
+        <item quantity="many">%1$d نجمة</item>
+        <item quantity="other">%1$d نجمة</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="zero">صندوق بعد %1$d مستوى</item>
+        <item quantity="one">صندوق بعد مستوى واحد</item>
+        <item quantity="two">صندوق بعد مستويين</item>
+        <item quantity="few">صندوق بعد %1$d مستويات</item>
+        <item quantity="many">صندوق بعد %1$d مستوى</item>
+        <item quantity="other">صندوق بعد %1$d مستوى</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="zero">%1$d يوم متتالٍ</item>
+        <item quantity="one">يوم واحد متتالٍ</item>
+        <item quantity="two">يومان متتاليان</item>
+        <item quantity="few">%1$d أيام متتالية</item>
+        <item quantity="many">%1$d يومًا متتاليًا</item>
+        <item quantity="other">%1$d يوم متتالٍ</item>
+    </plurals>
+
+    <!-- Ateliers de tissage -->
+    <string name="stage_0">ورشة أبيوكوتا</string>
+    <string name="stage_1">أنوال بونوير</string>
+    <string name="stage_2">ضفاف سيغو</string>
+    <string name="stage_3">فناء كودوغو</string>
+    <string name="stage_4">تلال باميندا</string>
+    <string name="stage_5">قصر كاساي</string>
+
+    <!-- Partie -->
+    <string name="game_level">المستوى %1$d</string>
+    <string name="game_daily">قماش اليوم</string>
+    <string name="game_hard">مستوى صعب</string>
+    <string name="game_beyond">ما وراء الورش</string>
+    <string name="game_pause">إيقاف مؤقت</string>
+    <string name="game_done_short">خطوط صحيحة</string>
+    <string name="game_done">%1$d من %2$d خطوط صحيحة</string>
+    <string name="cell_label">خانة في العمود %1$d، الصف %2$d</string>
+    <string name="cell_empty">فارغة</string>
+    <string name="cell_filled">مصبوغة</string>
+    <string name="cell_crossed">مشطوبة</string>
+    <string name="cell_action_fill">صبغ أو مسح</string>
+    <string name="cell_action_cross">شطب أو مسح</string>
+    <string name="clue_row">الصف %1$d، الدليل %2$s</string>
+    <string name="clue_column">العمود %1$d، الدليل %2$s</string>
+    <string name="clue_done">صحيح</string>
+    <string name="line_row">الصف %1$d (%2$s)</string>
+    <string name="line_column">العمود %1$d (%2$s)</string>
+    <string name="tool_undo">تراجع</string>
+    <string name="tool_hint">تلميح</string>
+    <string name="tool_switch">الأداة</string>
+    <string name="tool_fill">صبغ</string>
+    <string name="tool_cross">شطب</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_drag">مرّر إصبعك على طول الصف المُشار إليه: تنصبغ خاناته.</string>
+    <string name="lesson_clues">كل رقم هو كتلة من الخانات المصبوغة، بالترتيب، بين كل كتلتين خانة فارغة على الأقل.</string>
+    <string name="lesson_cross">خذ علامة الشطب: إنها تحدّد الخانات التي تبقى فارغة، فلا تعود تفكّر فيها.</string>
+    <string name="lesson_overlap">الكتلة الطويلة تغطي دائمًا منتصف خطّها، أينما وضعتها.</string>
+    <string name="hint_full_fill">%1$s: الكتل والفراغات بينها تملأ الخط من طرف إلى طرف. اصبغ الخانات المُشار إليها.</string>
+    <string name="hint_overlap_fill">%1$s: أينما حرّكت الكتلة الطويلة، فإنها تغطي الخانات المُشار إليها. اصبغها.</string>
+    <string name="hint_edge_fill">%1$s: مع ما وُضع حتى الآن، لا توجد إلا طريقة واحدة لوضع هذه الخانات. اصبغها.</string>
+    <string name="hint_edge_cross">%1$s: مع ما وُضع حتى الآن، لا تستطيع أي كتلة الوصول إلى هذه الخانات. اشطبها.</string>
+    <string name="hint_done_cross">%1$s: كل خاناته المصبوغة موجودة بالفعل. اشطب الباقي.</string>
+    <string name="hint_empty_cross">%1$s: الدليل 0، لا خانة مصبوغة هنا. اشطبها كلها.</string>
+    <string name="hint_wrong">الصف %1$d: الخانة المُحاطة بدائرة لا تناسب النقشة. أزل علامتها.</string>
+    <string name="hint_none">القماش منسوج: لم يبقَ ما ننصح به.</string>
+    <string name="fault_too_many">%1$s: خانات مصبوغة أكثر مما يسمح به الدليل.</string>
+    <string name="fault_too_long">%1$s: إحدى الكتل أطول مما يسمح به الدليل.</string>
+    <string name="fault_too_many_runs">%1$s: كتل منفصلة أكثر مما يسمح به الدليل.</string>
+    <string name="fault_no_room">%1$s: مع هذه العلامات، لم تعد الكتل تتّسع.</string>
+    <string name="upcoming">المستوى %1$d: %2$s</string>
+    <string name="feature_big_cloth">أقمشة أكبر، ضلعها 6 خانات أو أكثر</string>
+    <string name="feature_chains">كتل متسلسلة تُستنتج خطًا بعد خط</string>
+    <string name="feature_grand_cloth">الأقمشة الكبيرة، 9 خانات أو أكثر</string>
+
+    <!-- Pause -->
+    <string name="pause_title">إيقاف مؤقت</string>
+    <string name="pause_saved">قماشك محفوظ، خيطًا خيطًا.</string>
+    <string name="pause_resume">متابعة</string>
+    <string name="pause_restart">البدء من جديد</string>
+    <string name="pause_home">الرئيسية</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">نُسج القماش!</string>
+    <string name="win_title_1">يا لها من نقشة!</string>
+    <string name="win_title_2">ألوان رائعة!</string>
+    <string name="win_title_3">تيكو فخور بك!</string>
+    <string name="win_title_4">خيطًا خيطًا!</string>
+    <string name="win_title_5">يد معلّم!</string>
+    <string name="win_title_6">هذا هو الواكس الأصيل!</string>
+    <string name="win_title_7">جاهز للّبس!</string>
+    <string name="win_perfect">%1$d خانة مصبوغة بلا تلميح ولا تراجع: من أول مرة!</string>
+    <string name="win_no_hint">%1$d خانة مصبوغة دون أي تلميح.</string>
+    <plurals name="win_with_hints">
+        <item quantity="zero">%2$d خانة مصبوغة، بلا تلميحات.</item>
+        <item quantity="one">%2$d خانة مصبوغة، بتلميح واحد.</item>
+        <item quantity="two">%2$d خانة مصبوغة، بتلميحين.</item>
+        <item quantity="few">%2$d خانة مصبوغة، بـ%1$d تلميحات.</item>
+        <item quantity="many">%2$d خانة مصبوغة، بـ%1$d تلميحًا.</item>
+        <item quantity="other">%2$d خانة مصبوغة، بـ%1$d تلميح.</item>
+    </plurals>
+    <string name="win_collection">ينضمّ «%1$s» إلى مجموعتك.</string>
+    <string name="win_chest_open">فُتح الصندوق! ختم «%1$s» يزيّن مجموعتك.</string>
+    <string name="win_unlock">في المستوى التالي: %1$s.</string>
+    <string name="win_continue">متابعة</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">الإعدادات</string>
+    <string name="settings_music">الموسيقى</string>
+    <string name="settings_sfx">المؤثرات الصوتية</string>
+    <string name="settings_haptics">الاهتزاز</string>
+    <string name="how_title">طريقة اللعب</string>
+    <string name="how_1">المس خانة أو مرّر إصبعك على طول خط لتصبغ. بعلامة الشطب تحدّد الخانات التي تبقى فارغة. تكرار الحركة نفسها يمسح.</string>
+    <string name="how_2">الأرقام عند طرف كل خط هي كتل الخانات المصبوغة، بالترتيب، تفصل بينها خانة فارغة على الأقل. «0»: الخط فارغ.</string>
+    <string name="how_3">لكل قماش حلّ واحد فقط، ويمكن إيجاده دون أي تخمين. الخط الخاطئ يصبح أحمر مع علامة «!».</string>
+    <string name="how_4">التراجع والتلميح والبدء من جديد مجانية وبلا حدود. التلميح يسمّي الخط ويشرح طريقة تفكيره.</string>
+    <string name="settings_fair">هنا لا إعلانات ولا مشتريات ولا أرواح ولا انتظار ولا حساب. كل شيء يعمل دون اتصال.</string>
+    <string name="settings_reset">مسح تقدّمي</string>
+    <string name="settings_reset_confirm">المس مرة أخرى لمسح كل شيء</string>
+    <string name="settings_version">الإصدار %1$s</string>
+
+    <!-- Collection -->
+    <string name="album_title">مجموعة الأقمشة</string>
+    <string name="album_progress">%1$d / %2$d أقمشة</string>
+    <string name="album_locked">تُفتح في المستوى %1$d</string>
+    <string name="album_pagne_todo">القماش %1$d، لم يُنسج بعد</string>
+    <plurals name="album_best_streak">
+        <item quantity="zero">أفضل سلسلة: %1$d يوم</item>
+        <item quantity="one">أفضل سلسلة: يوم واحد</item>
+        <item quantity="two">أفضل سلسلة: يومان</item>
+        <item quantity="few">أفضل سلسلة: %1$d أيام</item>
+        <item quantity="many">أفضل سلسلة: %1$d يومًا</item>
+        <item quantity="other">أفضل سلسلة: %1$d يوم</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="zero">و%1$d قماش منسوج خارج الورش.</item>
+        <item quantity="one">وقماش واحد منسوج خارج الورش.</item>
+        <item quantity="two">وقماشان منسوجان خارج الورش.</item>
+        <item quantity="few">و%1$d أقمشة منسوجة خارج الورش.</item>
+        <item quantity="many">و%1$d قماشًا منسوجًا خارج الورش.</item>
+        <item quantity="other">و%1$d قماش منسوج خارج الورش.</item>
+    </plurals>
+    <!-- Noms des pagnes : figures dessinées, puis motif + lieu (le lieu porte son article) -->
+    <string name="figure_first_thread">الخيط الأول</string>
+    <string name="figure_crossing">مفترق الطرق</string>
+    <string name="figure_cowries">الودَع</string>
+    <string name="figure_bride_heart">قلب العروس</string>
+    <string name="figure_lagoon_fish">سمكة البحيرة</string>
+    <string name="figure_weaver_bird">طائر النسّاج</string>
+    <string name="figure_hanging_nest">العشّ المعلّق</string>
+    <string name="figure_sea_turtle">السلحفاة البحرية</string>
+    <string name="figure_kasai_mask">قناع كاساي</string>
+    <string name="motif_diamond">معيّنات %1$s</string>
+    <string name="motif_chevron">تعاريج %1$s</string>
+    <string name="motif_squares">مربّعات %1$s</string>
+    <string name="motif_checker">بلاط %1$s</string>
+    <string name="motif_stripes">خطوط %1$s</string>
+    <string name="motif_seeds">بذور %1$s</string>
+    <string name="motif_star">نجمة %1$s</string>
+    <string name="motif_waves">أمواج %1$s</string>
+    <string name="place_market">السوق</string>
+    <string name="place_lagoon">البحيرة</string>
+    <string name="place_griot">الراوي</string>
+    <string name="place_rice_fields">حقول الأرز</string>
+    <string name="place_harmattan">الهرمتان</string>
+    <string name="place_river">النهر</string>
+    <string name="place_courtyard">الفناء</string>
+    <string name="place_elders">الشيوخ</string>
+    <string name="place_evening">المساء</string>
+    <string name="place_rain">المطر</string>
+    <string name="place_weavers">النسّاجين</string>
+    <string name="place_baobab">الباوباب</string>
+    <string name="place_festival">العيد</string>
+    <string name="place_port">الميناء</string>
+    <string name="place_hills">التلال</string>
+    <string name="place_morning">الصباح</string>
+    <string name="pagne_plain">قماش سادة</string>
+    <string name="settings_language">اللغة</string>
+    <string name="language_device">لغة الهاتف</string>
+</resources>

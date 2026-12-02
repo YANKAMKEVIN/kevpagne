@@ -7,6 +7,8 @@ import dev.kevin.kevpagne.domain.generator.GenParams
 import dev.kevin.kevpagne.domain.generator.LevelGenerator
 import dev.kevin.kevpagne.domain.model.Dye
 import dev.kevin.kevpagne.domain.model.Level
+import dev.kevin.kevpagne.domain.model.PagneName
+import dev.kevin.kevpagne.domain.model.Place
 import java.io.File
 import kotlin.test.Test
 
@@ -50,7 +52,7 @@ class FigerPagnes {
         }
         val sorted = pool.sortedBy { Difficulty.score(it) }
         val used = HashSet<Int>()
-        val names = HashSet<String>()
+        val names = HashSet<PagneName>()
         return (1..Campaign.STAGE).map { position ->
             handmade(world, position)?.let { return@map null }
             val target = (quantile(position) * (sorted.size - 1)).toInt()
@@ -83,14 +85,13 @@ class FigerPagnes {
     /** Deux pagnes d'un même atelier ne portent jamais le même nom. */
     private fun rename(
         level: Level,
-        names: MutableSet<String>,
+        names: MutableSet<PagneName>,
     ): Level {
-        val place = LevelGenerator.PLACES.firstOrNull { level.name.endsWith(it) } ?: return level
-        val label = level.name.removeSuffix(" $place")
+        val woven = level.name as? PagneName.Woven ?: return level
         val name =
-            (listOf(place) + LevelGenerator.PLACES)
-                .map { "$label $it" }
-                .firstOrNull { it !in names } ?: level.name
+            (listOf(woven.place) + Place.entries)
+                .map { PagneName.Woven(woven.family, it) }
+                .firstOrNull { it !in names } ?: woven
         names += name
         return Level(level.width, level.height, level.solution, name, level.dye)
     }
@@ -104,7 +105,9 @@ class FigerPagnes {
         out.appendLine("package dev.kevin.kevpagne.domain.campaign.pagnes")
         out.appendLine()
         out.appendLine("import dev.kevin.kevpagne.domain.model.Dye")
+        out.appendLine("import dev.kevin.kevpagne.domain.model.Family")
         out.appendLine("import dev.kevin.kevpagne.domain.model.Level")
+        out.appendLine("import dev.kevin.kevpagne.domain.model.Place")
         out.appendLine()
         val tint = dye.name.lowercase()
         out.appendLine("/** Atelier ${world + 1} (teinture $tint) : figé par `outils/FigerPagnes`, ne pas modifier à la main. */")
@@ -116,7 +119,9 @@ class FigerPagnes {
                 continue
             }
             out.appendLine("        pagne(")
-            out.appendLine("            \"${level.name}\",")
+            val name = level.name as PagneName.Woven
+            out.appendLine("            Family.${name.family.name},")
+            out.appendLine("            Place.${name.place.name},")
             out.appendLine("            Dye.${dye.name},")
             for (y in 0 until level.height) {
                 val row = (0 until level.width).joinToString("") { x -> if (level.solution[level.index(x, y)]) "#" else "." }

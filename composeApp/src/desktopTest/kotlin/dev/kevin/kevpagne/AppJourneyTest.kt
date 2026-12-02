@@ -34,6 +34,8 @@ import dev.kevin.kevpagne.domain.repository.ProgressRepository
 import dev.kevin.kevpagne.domain.usecase.TodayUseCase
 import dev.kevin.kevpagne.presentation.AppConfig
 import dev.kevin.kevpagne.presentation.home.HomeViewModel
+import dev.kevin.kit.i18n.AppLanguage
+import dev.kevin.kit.i18n.LanguagePreference
 import dev.kevin.kit.save.MemoryStore
 import dev.kevin.kit.ui.NoHaptics
 import dev.kevin.kit.ui.NoSounds
@@ -65,7 +67,7 @@ class AppJourneyTest {
         startKoin {
             modules(
                 appModules(
-                    PlatformServices(MemoryStore(), NoHaptics, NoSounds, edgeSwipeBack = false),
+                    PlatformServices(frenchStore(), NoHaptics, NoSounds, edgeSwipeBack = false),
                     AppConfig(fast = true, version = "test"),
                 ),
             )
@@ -399,3 +401,6 @@ private fun Phone(content: @Composable () -> Unit) {
         Box(Modifier.size(PHONE_WIDTH.dp, PHONE_HEIGHT.dp)) { content() }
     }
 }
+
+/** La CI tourne en anglais : les tests d'interface fixent le français, langue d'origine du jeu. */
+private fun frenchStore(): MemoryStore = MemoryStore().also { LanguagePreference(it).select(AppLanguage.FRENCH) }

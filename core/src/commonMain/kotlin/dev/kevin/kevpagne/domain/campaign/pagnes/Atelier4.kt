@@ -1,14 +1,17 @@
 package dev.kevin.kevpagne.domain.campaign.pagnes
 
 import dev.kevin.kevpagne.domain.model.Dye
+import dev.kevin.kevpagne.domain.model.Family
 import dev.kevin.kevpagne.domain.model.Level
+import dev.kevin.kevpagne.domain.model.Place
 
 /** Atelier 5 (teinture ndop) : figé par `outils/FigerPagnes`, ne pas modifier à la main. */
 internal val ATELIER_4: List<Level> =
     listOf(
         Handmade.FIGURES[3],
         pagne(
-            "Carrés emboîtés des anciens",
+            Family.SQUARES,
+            Place.ELDERS,
             Dye.NDOP,
             "#########",
             "#.......#",
@@ -21,7 +24,8 @@ internal val ATELIER_4: List<Level> =
             "#########",
         ),
         pagne(
-            "Semis des tisserands",
+            Family.SEEDS,
+            Place.WEAVERS,
             Dye.NDOP,
             "..#.#.#..",
             "...###...",
@@ -34,7 +38,8 @@ internal val ATELIER_4: List<Level> =
             "..#.#.#..",
         ),
         pagne(
-            "Semis de la fête",
+            Family.SEEDS,
+            Place.FESTIVAL,
             Dye.NDOP,
             ".........",
             ".#######.",
@@ -47,7 +52,8 @@ internal val ATELIER_4: List<Level> =
             ".........",
         ),
         pagne(
-            "Chevrons du soir",
+            Family.CHEVRON,
+            Place.EVENING,
             Dye.NDOP,
             "..##.##..",
             "#..###..#",
@@ -60,7 +66,8 @@ internal val ATELIER_4: List<Level> =
             "..##.##..",
         ),
         pagne(
-            "Rayures des collines",
+            Family.STRIPES,
+            Place.HILLS,
             Dye.NDOP,
             "..#...#..",
             "#########",
@@ -73,7 +80,8 @@ internal val ATELIER_4: List<Level> =
             "..#...#..",
         ),
         pagne(
-            "Semis du soir",
+            Family.SEEDS,
+            Place.EVENING,
             Dye.NDOP,
             "..##.##..",
             ".#.###.#.",
@@ -86,7 +94,8 @@ internal val ATELIER_4: List<Level> =
             "###.#.###",
         ),
         pagne(
-            "Damier du soir",
+            Family.CHECKER,
+            Place.EVENING,
             Dye.NDOP,
             "...###...",
             "...###...",
@@ -99,7 +108,8 @@ internal val ATELIER_4: List<Level> =
             "####.####",
         ),
         pagne(
-            "Semis des rizières",
+            Family.SEEDS,
+            Place.RICE_FIELDS,
             Dye.NDOP,
             "##.###.##",
             "..#.#.#..",
@@ -112,7 +122,8 @@ internal val ATELIER_4: List<Level> =
             "##.###.##",
         ),
         pagne(
-            "Vagues de la fête",
+            Family.WAVES,
+            Place.FESTIVAL,
             Dye.NDOP,
             "...###...",
             "#.##.##.#",

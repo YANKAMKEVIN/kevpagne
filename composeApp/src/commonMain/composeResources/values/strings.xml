@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_title">Pagne du\ntisserin</string>
+    <string name="app_title" translatable="false">Pagne du\ntisserin</string>
     <string name="back">Retour</string>
 
     <!-- Accueil -->
@@ -131,4 +131,41 @@
         <item quantity="one">Et %1$d pagne tissé au-delà des ateliers.</item>
         <item quantity="other">Et %1$d pagnes tissés au-delà des ateliers.</item>
     </plurals>
+    <!-- Noms des pagnes : figures dessinées, puis motif + lieu (le lieu porte son article) -->
+    <string name="figure_first_thread">Le premier fil</string>
+    <string name="figure_crossing">La croisée</string>
+    <string name="figure_cowries">Les cauris</string>
+    <string name="figure_bride_heart">Le cœur de la mariée</string>
+    <string name="figure_lagoon_fish">Le poisson de la lagune</string>
+    <string name="figure_weaver_bird">Le tisserin</string>
+    <string name="figure_hanging_nest">Le nid suspendu</string>
+    <string name="figure_sea_turtle">La tortue de mer</string>
+    <string name="figure_kasai_mask">Le masque du Kasaï</string>
+    <string name="motif_diamond">Losanges %1$s</string>
+    <string name="motif_chevron">Chevrons %1$s</string>
+    <string name="motif_squares">Carrés emboîtés %1$s</string>
+    <string name="motif_checker">Damier %1$s</string>
+    <string name="motif_stripes">Rayures %1$s</string>
+    <string name="motif_seeds">Semis %1$s</string>
+    <string name="motif_star">Étoile %1$s</string>
+    <string name="motif_waves">Vagues %1$s</string>
+    <string name="place_market">du marché</string>
+    <string name="place_lagoon">de la lagune</string>
+    <string name="place_griot">du griot</string>
+    <string name="place_rice_fields">des rizières</string>
+    <string name="place_harmattan">de l’harmattan</string>
+    <string name="place_river">du fleuve</string>
+    <string name="place_courtyard">de la cour</string>
+    <string name="place_elders">des anciens</string>
+    <string name="place_evening">du soir</string>
+    <string name="place_rain">de la pluie</string>
+    <string name="place_weavers">des tisserands</string>
+    <string name="place_baobab">du baobab</string>
+    <string name="place_festival">de la fête</string>
+    <string name="place_port">du port</string>
+    <string name="place_hills">des collines</string>
+    <string name="place_morning">du matin</string>
+    <string name="pagne_plain">Pagne uni</string>
+    <string name="settings_language">Langue</string>
+    <string name="language_device">Langue du téléphone</string>
 </resources>

@@ -1,32 +1,44 @@
 package dev.kevin.kevpagne.domain.campaign.pagnes
 
 import dev.kevin.kevpagne.domain.model.Dye
+import dev.kevin.kevpagne.domain.model.Family
+import dev.kevin.kevpagne.domain.model.Figure
 import dev.kevin.kevpagne.domain.model.Level
+import dev.kevin.kevpagne.domain.model.PagneName
+import dev.kevin.kevpagne.domain.model.Place
 
-/** Un pagne dessiné en texte (`#` : case teinte). */
+/** Un pagne géométrique dessiné en texte (`#` : case teinte), nommé par son motif et son lieu. */
 fun pagne(
-    name: String,
+    family: Family,
+    place: Place,
     dye: Dye,
     vararg rows: String,
-): Level = Level.parse(rows.toList(), name, dye)
+): Level = Level.parse(rows.toList(), PagneName.Woven(family, place), dye)
+
+/** Un pagne figuratif dessiné en texte (`#` : case teinte). */
+fun pagne(
+    figure: Figure,
+    dye: Dye,
+    vararg rows: String,
+): Level = Level.parse(rows.toList(), PagneName.Drawn(figure), dye)
 
 /** Les pagnes dessinés à la main : les quatre leçons, puis le pagne figuratif qui ouvre chaque atelier. */
 object Handmade {
     /** Une règle à la fois : un fil d'un geste, les chiffres, la croix, le recouvrement. */
     val TUTORIAL: List<Level> =
         listOf(
-            pagne("Le premier fil", Dye.ADIRE, ".....", ".....", "#####", ".....", "....."),
-            pagne("La croisée", Dye.ADIRE, "..#..", "..#..", "#####", "..#..", "..#.."),
-            pagne("Les cauris", Dye.ADIRE, "#.#.#", ".....", "#.#.#", ".....", "#.#.#"),
-            pagne("Le cœur de la mariée", Dye.ADIRE, ".#.#.", "#####", "#####", ".###.", "..#.."),
+            pagne(Figure.FIRST_THREAD, Dye.ADIRE, ".....", ".....", "#####", ".....", "....."),
+            pagne(Figure.CROSSING, Dye.ADIRE, "..#..", "..#..", "#####", "..#..", "..#.."),
+            pagne(Figure.COWRIES, Dye.ADIRE, "#.#.#", ".....", "#.#.#", ".....", "#.#.#"),
+            pagne(Figure.BRIDE_HEART, Dye.ADIRE, ".#.#.", "#####", "#####", ".###.", "..#.."),
         )
 
     /** Le pagne figuratif qui ouvre les ateliers 2 à 6. */
     val FIGURES: List<Level> =
         listOf(
-            pagne("Le poisson de la lagune", Dye.KENTE, "......", "#..##.", "##.###", "######", "##.###", "#..##."),
+            pagne(Figure.LAGOON_FISH, Dye.KENTE, "......", "#..##.", "##.###", "######", "##.###", "#..##."),
             pagne(
-                "Le tisserin",
+                Figure.WEAVER_BIRD,
                 Dye.BOGOLAN,
                 "..##...",
                 ".####..",
@@ -37,7 +49,7 @@ object Handmade {
                 "...#.#.",
             ),
             pagne(
-                "Le nid suspendu",
+                Figure.HANGING_NEST,
                 Dye.FASO,
                 "...##...",
                 "...##...",
@@ -49,7 +61,7 @@ object Handmade {
                 "..#..#..",
             ),
             pagne(
-                "La tortue de mer",
+                Figure.SEA_TURTLE,
                 Dye.NDOP,
                 "....#....",
                 "...###...",
@@ -62,7 +74,7 @@ object Handmade {
                 "....#....",
             ),
             pagne(
-                "Le masque du Kasaï",
+                Figure.KASAI_MASK,
                 Dye.KUBA,
                 "...####...",
                 "..######..",

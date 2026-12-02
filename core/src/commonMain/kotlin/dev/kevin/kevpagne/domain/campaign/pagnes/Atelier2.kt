@@ -1,14 +1,17 @@
 package dev.kevin.kevpagne.domain.campaign.pagnes
 
 import dev.kevin.kevpagne.domain.model.Dye
+import dev.kevin.kevpagne.domain.model.Family
 import dev.kevin.kevpagne.domain.model.Level
+import dev.kevin.kevpagne.domain.model.Place
 
 /** Atelier 3 (teinture bogolan) : figé par `outils/FigerPagnes`, ne pas modifier à la main. */
 internal val ATELIER_2: List<Level> =
     listOf(
         Handmade.FIGURES[1],
         pagne(
-            "Semis du marché",
+            Family.SEEDS,
+            Place.MARKET,
             Dye.BOGOLAN,
             "..#.#..",
             "###.###",
@@ -19,7 +22,8 @@ internal val ATELIER_2: List<Level> =
             "..#.#..",
         ),
         pagne(
-            "Losanges du soir",
+            Family.DIAMOND,
+            Place.EVENING,
             Dye.BOGOLAN,
             ".##.##.",
             "##.#.##",
@@ -30,7 +34,8 @@ internal val ATELIER_2: List<Level> =
             ".##.##.",
         ),
         pagne(
-            "Rayures du fleuve",
+            Family.STRIPES,
+            Place.RIVER,
             Dye.BOGOLAN,
             "##.#.##",
             "#.###.#",
@@ -41,7 +46,8 @@ internal val ATELIER_2: List<Level> =
             "#.#.#.#",
         ),
         pagne(
-            "Damier du port",
+            Family.CHECKER,
+            Place.PORT,
             Dye.BOGOLAN,
             "###.###",
             "##...##",
@@ -52,7 +58,8 @@ internal val ATELIER_2: List<Level> =
             "##...##",
         ),
         pagne(
-            "Semis de la fête",
+            Family.SEEDS,
+            Place.FESTIVAL,
             Dye.BOGOLAN,
             "..#.#..",
             ".#####.",
@@ -63,7 +70,8 @@ internal val ATELIER_2: List<Level> =
             "##.#.##",
         ),
         pagne(
-            "Vagues de la lagune",
+            Family.WAVES,
+            Place.LAGOON,
             Dye.BOGOLAN,
             "#.###.#",
             "...#...",
@@ -74,7 +82,8 @@ internal val ATELIER_2: List<Level> =
             "#.###.#",
         ),
         pagne(
-            "Damier des collines",
+            Family.CHECKER,
+            Place.HILLS,
             Dye.BOGOLAN,
             "###.###",
             "#..#..#",
@@ -85,7 +94,8 @@ internal val ATELIER_2: List<Level> =
             "###.###",
         ),
         pagne(
-            "Vagues de la pluie",
+            Family.WAVES,
+            Place.RAIN,
             Dye.BOGOLAN,
             ".#####.",
             "#######",
@@ -96,7 +106,8 @@ internal val ATELIER_2: List<Level> =
             ".#####.",
         ),
         pagne(
-            "Vagues de la fête",
+            Family.WAVES,
+            Place.FESTIVAL,
             Dye.BOGOLAN,
             "##...##",
             "#..#..#",

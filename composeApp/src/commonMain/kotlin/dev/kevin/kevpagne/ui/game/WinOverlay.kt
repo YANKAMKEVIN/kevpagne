@@ -61,6 +61,7 @@ import dev.kevin.kevpagne.ui.components.PagneIcons
 import dev.kevin.kevpagne.ui.components.Panel
 import dev.kevin.kevpagne.ui.components.ProgressPill
 import dev.kevin.kevpagne.ui.text.label
+import dev.kevin.kevpagne.ui.text.pagneName
 import dev.kevin.kevpagne.ui.text.stageName
 import dev.kevin.kevpagne.ui.text.victoryTitle
 import dev.kevin.kevpagne.ui.theme.Dimens
@@ -229,9 +230,9 @@ private fun Rewards(
         textAlign = TextAlign.Center,
         modifier = Modifier.fillMaxWidth().reveal(0).testTag("performance"),
     )
-    if (overlay.name.isNotEmpty()) {
+    overlay.name?.let { name ->
         Text(
-            stringResource(Res.string.win_collection, overlay.name),
+            stringResource(Res.string.win_collection, pagneName(name)),
             style = PagneTheme.type.body,
             textAlign = TextAlign.Center,
             modifier = Modifier.fillMaxWidth().reveal(1).testTag("collection-gain"),

@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">ফিরে যান</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">লেভেল %1$d চালিয়ে যান</string>
+    <string name="home_daily_locked">আজকের কাপড় লেভেল %1$d থেকে</string>
+    <string name="home_daily_done">আজকের কাপড় বোনা হয়েছে</string>
+    <string name="home_daily_pitch">রোজ একটি কাপড়, সবার জন্য একই</string>
+    <plurals name="stars">
+        <item quantity="one">%1$dটি তারা</item>
+        <item quantity="other">%1$dটি তারা</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">আর %1$d লেভেল পরে সিন্দুক</item>
+        <item quantity="other">আর %1$d লেভেল পরে সিন্দুক</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">টানা %1$d দিন</item>
+        <item quantity="other">টানা %1$d দিন</item>
+    </plurals>
+
+    <!-- Ateliers de tissage -->
+    <string name="stage_0">আবেওকুতার কারখানা</string>
+    <string name="stage_1">বনওয়াইরের তাঁত</string>
+    <string name="stage_2">সেগুর নদীতীর</string>
+    <string name="stage_3">কুদুগুর উঠোন</string>
+    <string name="stage_4">বামেন্ডার পাহাড়</string>
+    <string name="stage_5">কাসাইয়ের প্রাসাদ</string>
+
+    <!-- Partie -->
+    <string name="game_level">লেভেল %1$d</string>
+    <string name="game_daily">আজকের কাপড়</string>
+    <string name="game_hard">কঠিন লেভেল</string>
+    <string name="game_beyond">কারখানা পেরিয়ে</string>
+    <string name="game_pause">বিরতি</string>
+    <string name="game_done_short">সারি ঠিক</string>
+    <string name="game_done">%2$dটির মধ্যে %1$dটি সারি ঠিক</string>
+    <string name="cell_label">ঘর: কলাম %1$d, সারি %2$d</string>
+    <string name="cell_empty">ফাঁকা</string>
+    <string name="cell_filled">রং করা</string>
+    <string name="cell_crossed">কাটা</string>
+    <string name="cell_action_fill">রং করুন বা মুছুন</string>
+    <string name="cell_action_cross">কাটুন বা মুছুন</string>
+    <string name="clue_row">সারি %1$d, সংকেত %2$s</string>
+    <string name="clue_column">কলাম %1$d, সংকেত %2$s</string>
+    <string name="clue_done">ঠিক</string>
+    <string name="line_row">সারি %1$d (%2$s)</string>
+    <string name="line_column">কলাম %1$d (%2$s)</string>
+    <string name="tool_undo">পূর্বাবস্থা</string>
+    <string name="tool_hint">সংকেত</string>
+    <string name="tool_switch">সরঞ্জাম</string>
+    <string name="tool_fill">রং</string>
+    <string name="tool_cross">কাটা</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_drag">দেখানো সারি বরাবর আঙুল টানো: তার ঘরগুলো রঙে ভরে যায়।</string>
+    <string name="lesson_clues">প্রতিটি সংখ্যা রং করা ঘরের একটি টুকরো, ক্রম অনুযায়ী, আর দুই টুকরোর মাঝে অন্তত একটি ফাঁকা ঘর থাকে।</string>
+    <string name="lesson_cross">ক্রস চিহ্ন নাও: এটা সেই ঘরগুলো চিহ্নিত করে যেগুলো ফাঁকা থাকবে, যাতে ওদের নিয়ে আর ভাবতে না হয়।</string>
+    <string name="lesson_overlap">লম্বা টুকরো যেখানেই রাখো, সেটা সবসময় তার লাইনের মাঝখান ঢেকে দেয়।</string>
+    <string name="hint_full_fill">%1$s: টুকরোগুলো আর তাদের ফাঁক লাইনটা এক প্রান্ত থেকে অন্য প্রান্ত পর্যন্ত ভরে দেয়। দেখানো ঘরগুলো রং করো।</string>
+    <string name="hint_overlap_fill">%1$s: লম্বা টুকরোটা যেখানেই সরাও, সেটা দেখানো ঘরগুলো ঢেকে দেয়। ওগুলো রং করো।</string>
+    <string name="hint_edge_fill">%1$s: যা আগে থেকে বসানো আছে, তাতে এই ঘরগুলো বসানোর একটাই উপায় বাকি। ওগুলো রং করো।</string>
+    <string name="hint_edge_cross">%1$s: যা আগে থেকে বসানো আছে, তাতে কোনো টুকরো এই ঘরগুলোয় পৌঁছাতে পারে না। ওগুলো কেটে দাও।</string>
+    <string name="hint_done_cross">%1$s: এর সব রং করা ঘর আগেই বসানো হয়ে গেছে। বাকিগুলো কেটে দাও।</string>
+    <string name="hint_empty_cross">%1$s: সংকেত 0, এখানে কোনো ঘর রং হয় না। সবগুলো কেটে দাও।</string>
+    <string name="hint_wrong">সারি %1$d: গোল দাগ দেওয়া ঘরটা নকশার সঙ্গে মেলে না। ওর চিহ্ন সরাও।</string>
+    <string name="hint_none">কাপড় বোনা হয়ে গেছে: আর কোনো পরামর্শ নেই।</string>
+    <string name="fault_too_many">%1$s: এই সংকেতের জন্য বেশি ঘর রং করা হয়েছে।</string>
+    <string name="fault_too_long">%1$s: একটি টুকরো সংকেতের অনুমতির চেয়ে লম্বা।</string>
+    <string name="fault_too_many_runs">%1$s: এই সংকেতের জন্য আলাদা টুকরো বেশি হয়ে গেছে।</string>
+    <string name="fault_no_room">%1$s: এই চিহ্নগুলো থাকলে টুকরোগুলো আর আঁটে না।</string>
+    <string name="upcoming">লেভেল %1$d: %2$s</string>
+    <string name="feature_big_cloth">আরও বড় কাপড়, পাশে 6 ঘর বা তার বেশি</string>
+    <string name="feature_chains">শিকলের মতো জোড়া টুকরো, লাইনের পর লাইন ধরে বের করতে হয়</string>
+    <string name="feature_grand_cloth">বিশাল কাপড়, 9 ঘর বা তার বেশি</string>
+
+    <!-- Pause -->
+    <string name="pause_title">বিরতি</string>
+    <string name="pause_saved">তোমার কাপড় সুতোয় সুতোয় জমা রাখা আছে।</string>
+    <string name="pause_resume">চালিয়ে যান</string>
+    <string name="pause_restart">আবার শুরু</string>
+    <string name="pause_home">হোম</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">কাপড় বোনা হলো!</string>
+    <string name="win_title_1">কী দারুণ নকশা!</string>
+    <string name="win_title_2">কী সুন্দর রং!</string>
+    <string name="win_title_3">টিকো তোমাকে নিয়ে গর্বিত!</string>
+    <string name="win_title_4">সুতোয় সুতোয়!</string>
+    <string name="win_title_5">ওস্তাদের হাত!</string>
+    <string name="win_title_6">এই তো আসল ওয়াক্স প্রিন্ট!</string>
+    <string name="win_title_7">পরার জন্য তৈরি!</string>
+    <string name="win_perfect">%1$dটি ঘর রং হলো, কোনো সংকেত বা পিছু হটা ছাড়াই: এক চেষ্টাতেই!</string>
+    <string name="win_no_hint">%1$dটি ঘর রং হলো, একটিও সংকেত ছাড়া।</string>
+    <plurals name="win_with_hints">
+        <item quantity="one">%2$dটি ঘর রং হলো, %1$dটি সংকেত নিয়ে।</item>
+        <item quantity="other">%2$dটি ঘর রং হলো, %1$dটি সংকেত নিয়ে।</item>
+    </plurals>
+    <string name="win_collection">“%1$s” তোমার সংগ্রহে যোগ হলো।</string>
+    <string name="win_chest_open">সিন্দুক খুলেছে! “%1$s” সিল তোমার সংগ্রহের শোভা বাড়াচ্ছে।</string>
+    <string name="win_unlock">পরের লেভেলে: %1$s।</string>
+    <string name="win_continue">এগিয়ে চলুন</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">সেটিংস</string>
+    <string name="settings_music">সংগীত</string>
+    <string name="settings_sfx">শব্দ প্রভাব</string>
+    <string name="settings_haptics">কম্পন</string>
+    <string name="how_title">কীভাবে খেলবে</string>
+    <string name="how_1">রং করতে কোনো ঘর ছোঁও বা লাইন বরাবর আঙুল টানো। ক্রস দিয়ে তুমি সেই ঘরগুলো চিহ্নিত করো যেগুলো ফাঁকা থাকবে। একই কাজ আবার করলে মুছে যায়।</string>
+    <string name="how_2">প্রতিটি লাইনের শেষে লেখা সংখ্যাগুলো রং করা ঘরের টুকরো, ক্রম অনুযায়ী, আর মাঝে অন্তত একটি ফাঁকা ঘর। “0”: লাইনটা ফাঁকা।</string>
+    <string name="how_3">প্রতিটি কাপড়ের সমাধান একটাই, আর কখনো আন্দাজ না করেই সেটা পাওয়া যায়। ভুল লাইন লাল হয়ে যায়, সঙ্গে একটা “!”।</string>
+    <string name="how_4">পূর্বাবস্থা, সংকেত আর আবার শুরু বিনামূল্যে ও সীমাহীন। সংকেত লাইনের নাম বলে আর তার যুক্তি বুঝিয়ে দেয়।</string>
+    <string name="settings_fair">এখানে বিজ্ঞাপন নেই, কেনাকাটা নেই, লাইফ নেই, অপেক্ষা নেই, অ্যাকাউন্ট নেই। সবকিছু অফলাইনে চলে।</string>
+    <string name="settings_reset">আমার অগ্রগতি মুছুন</string>
+    <string name="settings_reset_confirm">সব মুছতে আবার ছুঁয়ে দিন</string>
+    <string name="settings_version">সংস্করণ %1$s</string>
+
+    <!-- Collection -->
+    <string name="album_title">কাপড়ের সংগ্রহ</string>
+    <string name="album_progress">%1$d / %2$dটি কাপড়</string>
+    <string name="album_locked">লেভেল %1$d-এ খুলবে</string>
+    <string name="album_pagne_todo">কাপড় %1$d, বোনা বাকি</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">সেরা ধারা: %1$d দিন</item>
+        <item quantity="other">সেরা ধারা: %1$d দিন</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">আর কারখানা পেরিয়ে %1$dটি কাপড় বোনা হয়েছে।</item>
+        <item quantity="other">আর কারখানা পেরিয়ে %1$dটি কাপড় বোনা হয়েছে।</item>
+    </plurals>
+    <!-- Noms des pagnes : figures dessinées, puis motif + lieu (le lieu porte son article) -->
+    <string name="figure_first_thread">প্রথম সুতো</string>
+    <string name="figure_crossing">চৌরাস্তা</string>
+    <string name="figure_cowries">কড়ি</string>
+    <string name="figure_bride_heart">কনের হৃদয়</string>
+    <string name="figure_lagoon_fish">উপহ্রদের মাছ</string>
+    <string name="figure_weaver_bird">বাবুই পাখি</string>
+    <string name="figure_hanging_nest">ঝুলন্ত বাসা</string>
+    <string name="figure_sea_turtle">সামুদ্রিক কচ্ছপ</string>
+    <string name="figure_kasai_mask">কাসাইয়ের মুখোশ</string>
+    <string name="motif_diamond">%1$s হীরে</string>
+    <string name="motif_chevron">%1$s আঁকাবাঁকা</string>
+    <string name="motif_squares">%1$s চৌকো ঘর</string>
+    <string name="motif_checker">%1$s দাবার ছক</string>
+    <string name="motif_stripes">%1$s ডোরা</string>
+    <string name="motif_seeds">%1$s বীজ</string>
+    <string name="motif_star">%1$s তারা</string>
+    <string name="motif_waves">%1$s ঢেউ</string>
+    <string name="place_market">বাজারের</string>
+    <string name="place_lagoon">উপহ্রদের</string>
+    <string name="place_griot">কথকের</string>
+    <string name="place_rice_fields">ধানখেতের</string>
+    <string name="place_harmattan">হারমাটানের</string>
+    <string name="place_river">নদীর</string>
+    <string name="place_courtyard">উঠোনের</string>
+    <string name="place_elders">প্রবীণদের</string>
+    <string name="place_evening">সন্ধ্যার</string>
+    <string name="place_rain">বৃষ্টির</string>
+    <string name="place_weavers">তাঁতিদের</string>
+    <string name="place_baobab">বাওবাবের</string>
+    <string name="place_festival">উৎসবের</string>
+    <string name="place_port">বন্দরের</string>
+    <string name="place_hills">পাহাড়ের</string>
+    <string name="place_morning">ভোরের</string>
+    <string name="pagne_plain">সাদামাটা কাপড়</string>
+    <string name="settings_language">ভাষা</string>
+    <string name="language_device">ফোনের ভাষা</string>
+</resources>

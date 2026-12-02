@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Voltar</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">Continuar o nível %1$d</string>
+    <string name="home_daily_locked">Pano do dia a partir do nível %1$d</string>
+    <string name="home_daily_done">Pano do dia tecido</string>
+    <string name="home_daily_pitch">Um pano por dia, o mesmo para todos</string>
+    <plurals name="stars">
+        <item quantity="one">%1$d estrela</item>
+        <item quantity="other">%1$d estrelas</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">Baú em %1$d nível</item>
+        <item quantity="other">Baú em %1$d níveis</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">%1$d dia seguido</item>
+        <item quantity="other">%1$d dias seguidos</item>
+    </plurals>
+
+    <!-- Ateliers de tissage -->
+    <string name="stage_0">Ateliê de Abeokuta</string>
+    <string name="stage_1">Teares de Bonwire</string>
+    <string name="stage_2">Margens de Ségou</string>
+    <string name="stage_3">Pátio de Koudougou</string>
+    <string name="stage_4">Colinas de Bamenda</string>
+    <string name="stage_5">Palácio do Kasai</string>
+
+    <!-- Partie -->
+    <string name="game_level">Nível %1$d</string>
+    <string name="game_daily">Pano do dia</string>
+    <string name="game_hard">Nível difícil</string>
+    <string name="game_beyond">Além dos ateliês</string>
+    <string name="game_pause">Pausa</string>
+    <string name="game_done_short">linhas certas</string>
+    <string name="game_done">%1$d de %2$d linhas certas</string>
+    <string name="cell_label">Casa da coluna %1$d, linha %2$d</string>
+    <string name="cell_empty">vazia</string>
+    <string name="cell_filled">tingida</string>
+    <string name="cell_crossed">marcada com X</string>
+    <string name="cell_action_fill">Tingir ou apagar</string>
+    <string name="cell_action_cross">Marcar com X ou apagar</string>
+    <string name="clue_row">Linha %1$d, pista %2$s</string>
+    <string name="clue_column">Coluna %1$d, pista %2$s</string>
+    <string name="clue_done">certa</string>
+    <string name="line_row">Linha %1$d (%2$s)</string>
+    <string name="line_column">Coluna %1$d (%2$s)</string>
+    <string name="tool_undo">Desfazer</string>
+    <string name="tool_hint">Dica</string>
+    <string name="tool_switch">Ferramenta</string>
+    <string name="tool_fill">Tingir</string>
+    <string name="tool_cross">Marcar X</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_drag">Deslize o dedo pela linha indicada: as casas dela ficam tingidas.</string>
+    <string name="lesson_clues">Cada número é um bloco de casas tingidas, em ordem, separado dos outros por pelo menos um espaço.</string>
+    <string name="lesson_cross">Pegue o X: ele marca as casas que ficam vazias, para você não pensar mais nelas.</string>
+    <string name="lesson_overlap">Um bloco comprido sempre cobre o meio da sua linha, onde quer que você o coloque.</string>
+    <string name="hint_full_fill">%1$s: os blocos e seus espaços enchem a linha de ponta a ponta. Tinja as casas indicadas.</string>
+    <string name="hint_overlap_fill">%1$s: onde quer que você deslize o bloco comprido, ele cobre as casas indicadas. Tinja-as.</string>
+    <string name="hint_edge_fill">%1$s: com o que já está colocado, só há um jeito de pôr essas casas. Tinja-as.</string>
+    <string name="hint_edge_cross">%1$s: com o que já está colocado, nenhum bloco alcança essas casas. Marque-as com X.</string>
+    <string name="hint_done_cross">%1$s: todas as casas tingidas já estão lá. Marque o resto com X.</string>
+    <string name="hint_empty_cross">%1$s: pista 0, nenhuma casa é tingida. Marque todas com X.</string>
+    <string name="hint_wrong">Linha %1$d: a casa circulada não combina com o padrão. Tire a marca dela.</string>
+    <string name="hint_none">O pano está tecido: não há mais nada a sugerir.</string>
+    <string name="fault_too_many">%1$s: casas tingidas demais para esta pista.</string>
+    <string name="fault_too_long">%1$s: um bloco está mais comprido do que a pista permite.</string>
+    <string name="fault_too_many_runs">%1$s: blocos separados demais para esta pista.</string>
+    <string name="fault_no_room">%1$s: com essas marcas, os blocos não cabem mais.</string>
+    <string name="upcoming">Nível %1$d: %2$s</string>
+    <string name="feature_big_cloth">panos maiores, com 6 casas de lado ou mais</string>
+    <string name="feature_chains">blocos em cadeia, deduzidos linha após linha</string>
+    <string name="feature_grand_cloth">os grandes panos, com 9 casas ou mais</string>
+
+    <!-- Pause -->
+    <string name="pause_title">Pausa</string>
+    <string name="pause_saved">Seu pano está guardado, fio por fio.</string>
+    <string name="pause_resume">Continuar</string>
+    <string name="pause_restart">Recomeçar</string>
+    <string name="pause_home">Início</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">Pano tecido!</string>
+    <string name="win_title_1">Que padrão!</string>
+    <string name="win_title_2">Que cores lindas!</string>
+    <string name="win_title_3">O Tiko está orgulhoso!</string>
+    <string name="win_title_4">Fio a fio!</string>
+    <string name="win_title_5">Mão de mestre!</string>
+    <string name="win_title_6">Isso, sim, é wax de verdade!</string>
+    <string name="win_title_7">Pronto para vestir!</string>
+    <string name="win_perfect">%1$d casas tingidas sem dica nem volta atrás: de primeira!</string>
+    <string name="win_no_hint">%1$d casas tingidas sem nenhuma dica.</string>
+    <plurals name="win_with_hints">
+        <item quantity="one">%2$d casas tingidas, com %1$d dica.</item>
+        <item quantity="other">%2$d casas tingidas, com %1$d dicas.</item>
+    </plurals>
+    <string name="win_collection">«%1$s» entra na sua coleção.</string>
+    <string name="win_chest_open">Baú aberto! O selo «%1$s» enfeita a sua coleção.</string>
+    <string name="win_unlock">No próximo nível: %1$s.</string>
+    <string name="win_continue">Continuar</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">Configurações</string>
+    <string name="settings_music">Música</string>
+    <string name="settings_sfx">Efeitos sonoros</string>
+    <string name="settings_haptics">Vibração</string>
+    <string name="how_title">Como jogar</string>
+    <string name="how_1">Toque numa casa ou deslize ao longo de uma linha para tingir. Com o X, você marca as casas que ficam vazias. Repetir o gesto apaga.</string>
+    <string name="how_2">Os números na ponta de cada linha são os blocos de casas tingidas, em ordem, separados por pelo menos um espaço. «0»: a linha está vazia.</string>
+    <string name="how_3">Cada pano tem uma única solução, e ela se encontra sem nunca chutar. Uma linha errada fica vermelha, com um «!».</string>
+    <string name="how_4">Desfazer, a dica e recomeçar são grátis e ilimitados. A dica aponta a linha e explica o raciocínio.</string>
+    <string name="settings_fair">Aqui não tem anúncio, compra, vidas, espera nem conta. Tudo funciona offline.</string>
+    <string name="settings_reset">Apagar meu progresso</string>
+    <string name="settings_reset_confirm">Toque de novo para apagar tudo</string>
+    <string name="settings_version">Versão %1$s</string>
+
+    <!-- Collection -->
+    <string name="album_title">Coleção de panos</string>
+    <string name="album_progress">%1$d / %2$d panos</string>
+    <string name="album_locked">Abre no nível %1$d</string>
+    <string name="album_pagne_todo">Pano %1$d, por tecer</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">melhor sequência: %1$d dia</item>
+        <item quantity="other">melhor sequência: %1$d dias</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">E %1$d pano tecido além dos ateliês.</item>
+        <item quantity="other">E %1$d panos tecidos além dos ateliês.</item>
+    </plurals>
+    <!-- Noms des pagnes : figures dessinées, puis motif + lieu (le lieu porte son article) -->
+    <string name="figure_first_thread">O primeiro fio</string>
+    <string name="figure_crossing">A encruzilhada</string>
+    <string name="figure_cowries">Os búzios</string>
+    <string name="figure_bride_heart">O coração da noiva</string>
+    <string name="figure_lagoon_fish">O peixe da lagoa</string>
+    <string name="figure_weaver_bird">O tecelão</string>
+    <string name="figure_hanging_nest">O ninho suspenso</string>
+    <string name="figure_sea_turtle">A tartaruga marinha</string>
+    <string name="figure_kasai_mask">A máscara do Kasai</string>
+    <string name="motif_diamond">Losangos %1$s</string>
+    <string name="motif_chevron">Ziguezagues %1$s</string>
+    <string name="motif_squares">Quadrados encaixados %1$s</string>
+    <string name="motif_checker">Xadrez %1$s</string>
+    <string name="motif_stripes">Listras %1$s</string>
+    <string name="motif_seeds">Sementes %1$s</string>
+    <string name="motif_star">Estrela %1$s</string>
+    <string name="motif_waves">Ondas %1$s</string>
+    <string name="place_market">do mercado</string>
+    <string name="place_lagoon">da lagoa</string>
+    <string name="place_griot">do griô</string>
+    <string name="place_rice_fields">dos arrozais</string>
+    <string name="place_harmattan">do harmatão</string>
+    <string name="place_river">do rio</string>
+    <string name="place_courtyard">do pátio</string>
+    <string name="place_elders">dos anciãos</string>
+    <string name="place_evening">do entardecer</string>
+    <string name="place_rain">da chuva</string>
+    <string name="place_weavers">dos tecelões</string>
+    <string name="place_baobab">do baobá</string>
+    <string name="place_festival">da festa</string>
+    <string name="place_port">do porto</string>
+    <string name="place_hills">das colinas</string>
+    <string name="place_morning">da manhã</string>
+    <string name="pagne_plain">Pano liso</string>
+    <string name="settings_language">Idioma</string>
+    <string name="language_device">Idioma do telefone</string>
+</resources>

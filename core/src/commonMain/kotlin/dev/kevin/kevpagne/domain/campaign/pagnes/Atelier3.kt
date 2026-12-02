@@ -1,14 +1,17 @@
 package dev.kevin.kevpagne.domain.campaign.pagnes
 
 import dev.kevin.kevpagne.domain.model.Dye
+import dev.kevin.kevpagne.domain.model.Family
 import dev.kevin.kevpagne.domain.model.Level
+import dev.kevin.kevpagne.domain.model.Place
 
 /** Atelier 4 (teinture faso) : figé par `outils/FigerPagnes`, ne pas modifier à la main. */
 internal val ATELIER_3: List<Level> =
     listOf(
         Handmade.FIGURES[2],
         pagne(
-            "Damier de la lagune",
+            Family.CHECKER,
+            Place.LAGOON,
             Dye.FASO,
             ".#....#.",
             "#.####.#",
@@ -20,7 +23,8 @@ internal val ATELIER_3: List<Level> =
             ".#....#.",
         ),
         pagne(
-            "Étoile du soir",
+            Family.STAR,
+            Place.EVENING,
             Dye.FASO,
             "##.##.##",
             ".#.##.#.",
@@ -32,7 +36,8 @@ internal val ATELIER_3: List<Level> =
             "##.##.##",
         ),
         pagne(
-            "Chevrons de l'harmattan",
+            Family.CHEVRON,
+            Place.HARMATTAN,
             Dye.FASO,
             ".##..##.",
             ".#....#.",
@@ -44,7 +49,8 @@ internal val ATELIER_3: List<Level> =
             "#.####.#",
         ),
         pagne(
-            "Losanges du marché",
+            Family.DIAMOND,
+            Place.MARKET,
             Dye.FASO,
             ".#.##.#.",
             "#.#..#.#",
@@ -56,7 +62,8 @@ internal val ATELIER_3: List<Level> =
             ".#.##.#.",
         ),
         pagne(
-            "Vagues du marché",
+            Family.WAVES,
+            Place.MARKET,
             Dye.FASO,
             "##.##.##",
             "..####..",
@@ -68,7 +75,8 @@ internal val ATELIER_3: List<Level> =
             "#.#..#.#",
         ),
         pagne(
-            "Vagues du fleuve",
+            Family.WAVES,
+            Place.RIVER,
             Dye.FASO,
             "..####..",
             ".######.",
@@ -80,7 +88,8 @@ internal val ATELIER_3: List<Level> =
             "###..###",
         ),
         pagne(
-            "Étoile du griot",
+            Family.STAR,
+            Place.GRIOT,
             Dye.FASO,
             "...##...",
             ".#.##.#.",
@@ -92,7 +101,8 @@ internal val ATELIER_3: List<Level> =
             "...##...",
         ),
         pagne(
-            "Étoile du marché",
+            Family.STAR,
+            Place.MARKET,
             Dye.FASO,
             "#..##..#",
             "...##...",
@@ -104,7 +114,8 @@ internal val ATELIER_3: List<Level> =
             "...##...",
         ),
         pagne(
-            "Vagues de l'harmattan",
+            Family.WAVES,
+            Place.HARMATTAN,
             Dye.FASO,
             "#..##..#",
             "..####..",

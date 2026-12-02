@@ -18,6 +18,8 @@ import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import dev.kevin.kevpagne.domain.campaign.Campaign
+import dev.kevin.kit.i18n.AppLanguage
+import dev.kevin.kit.i18n.LanguagePreference
 import org.junit.After
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -47,6 +49,8 @@ class GameJourneyTest {
             .getSharedPreferences("kevpagne", 0)
             .edit()
             .clear()
+            // La CI tourne en anglais : le parcours se joue dans la langue d'origine du jeu.
+            .putString(LanguagePreference.KEY, AppLanguage.FRENCH.code)
             .commit()
         launchedAt = SystemClock.elapsedRealtime()
         scenario = ActivityScenario.launch(Intent(context, MainActivity::class.java).putExtra(MainActivity.EXTRA_FAST, true))
