@@ -18,9 +18,11 @@ data class Timing(
     val dyeMs: Long = 340,
     /** Décalage de la vague de couleur d'un anneau du pagne au suivant. */
     val waveGapMs: Long = 70,
+    /** Grille résolue laissée à l'écran, animations finies, avant la fenêtre de victoire. */
+    val solvedHoldMs: Long = 900,
 ) {
     companion object {
-        val INSTANT = Timing(0, 0, 0, 0, 0, 0)
+        val INSTANT = Timing(0, 0, 0, 0, 0, 0, 0)
     }
 }
 
