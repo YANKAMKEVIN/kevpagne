@@ -1,7 +1,10 @@
 package dev.kevin.kevpagne.domain.generator
 
 import dev.kevin.kevpagne.domain.model.Dye
+import dev.kevin.kevpagne.domain.model.Family
 import dev.kevin.kevpagne.domain.model.Level
+import dev.kevin.kevpagne.domain.model.PagneName
+import dev.kevin.kevpagne.domain.model.Place
 import dev.kevin.kevpagne.domain.solver.Cell
 import dev.kevin.kevpagne.domain.solver.Solver
 import dev.kevin.kit.random.Mulberry32
@@ -36,7 +39,7 @@ object LevelGenerator {
             if (score in params.minScore..params.maxScore) return level
             if (fallback == null) fallback = level
         }
-        return fallback ?: Level(params.width, params.height, List(params.width * params.height) { true }, FALLBACK_NAME, params.dye)
+        return fallback ?: Level(params.width, params.height, List(params.width * params.height) { true }, PagneName.Plain, params.dye)
     }
 
     /**
@@ -96,33 +99,11 @@ object LevelGenerator {
     private fun name(
         family: Family,
         rng: Mulberry32,
-    ): String = "${family.label} ${PLACES[rng.nextInt(PLACES.size)]}"
+    ): PagneName = PagneName.Woven(family, Place.entries[rng.nextInt(Place.entries.size)])
 
     private const val MAX_TRIES = 60
     private const val MAX_FLIPS = 80
     private const val MIN_DENSITY = 0.36
     private const val MAX_DENSITY = 0.72
     private const val EMPTY_SHARE = 5
-    private const val FALLBACK_NAME = "Pagne uni"
-
-    /** Compléments des noms de pagnes : des lieux et des moments du quotidien. */
-    val PLACES =
-        listOf(
-            "du marché",
-            "de la lagune",
-            "du griot",
-            "des rizières",
-            "de l'harmattan",
-            "du fleuve",
-            "de la cour",
-            "des anciens",
-            "du soir",
-            "de la pluie",
-            "des tisserands",
-            "du baobab",
-            "de la fête",
-            "du port",
-            "des collines",
-            "du matin",
-        )
 }

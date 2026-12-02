@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">返回</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">继续第 %1$d 关</string>
+    <string name="home_daily_locked">第 %1$d 关解锁每日花布</string>
+    <string name="home_daily_done">每日花布已织好</string>
+    <string name="home_daily_pitch">每天一块花布，人人都一样</string>
+    <plurals name="stars">
+        <item quantity="other">%1$d 颗星</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="other">再过 %1$d 关开宝箱</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="other">连续 %1$d 天</item>
+    </plurals>
+
+    <!-- Ateliers de tissage -->
+    <string name="stage_0">阿贝奥库塔工坊</string>
+    <string name="stage_1">邦维雷织机坊</string>
+    <string name="stage_2">塞古河岸</string>
+    <string name="stage_3">库杜古庭院</string>
+    <string name="stage_4">巴门达山丘</string>
+    <string name="stage_5">开赛宫殿</string>
+
+    <!-- Partie -->
+    <string name="game_level">第 %1$d 关</string>
+    <string name="game_daily">每日花布</string>
+    <string name="game_hard">难关</string>
+    <string name="game_beyond">工坊之外</string>
+    <string name="game_pause">暂停</string>
+    <string name="game_done_short">行已正确</string>
+    <string name="game_done">已正确 %1$d / %2$d 行</string>
+    <string name="cell_label">第 %1$d 列第 %2$d 行的格子</string>
+    <string name="cell_empty">空白</string>
+    <string name="cell_filled">已染色</string>
+    <string name="cell_crossed">已打叉</string>
+    <string name="cell_action_fill">染色或擦除</string>
+    <string name="cell_action_cross">打叉或擦除</string>
+    <string name="clue_row">第 %1$d 行，提示数字 %2$s</string>
+    <string name="clue_column">第 %1$d 列，提示数字 %2$s</string>
+    <string name="clue_done">正确</string>
+    <string name="line_row">第 %1$d 行（%2$s）</string>
+    <string name="line_column">第 %1$d 列（%2$s）</string>
+    <string name="tool_undo">撤销</string>
+    <string name="tool_hint">提示</string>
+    <string name="tool_switch">工具</string>
+    <string name="tool_fill">染色</string>
+    <string name="tool_cross">打叉</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_drag">手指沿着标出的这一行滑过去，格子就会染上颜色。</string>
+    <string name="lesson_clues">每个数字代表一段连续的染色格子，按顺序排列，段与段之间至少隔一个空格。</string>
+    <string name="lesson_cross">拿起叉子：用它标出保持空白的格子，就不用再惦记它们了。</string>
+    <string name="lesson_overlap">一段很长的色块，不管放在哪里，总会盖住这一行的中间。</string>
+    <string name="hint_full_fill">%1$s：色块加上间隔，正好从一头填到另一头。给标出的格子染色。</string>
+    <string name="hint_overlap_fill">%1$s：长色块不管怎么滑，都会盖住标出的格子。给它们染色。</string>
+    <string name="hint_edge_fill">%1$s：根据已经放好的格子，这几格只剩一种放法。给它们染色。</string>
+    <string name="hint_edge_cross">%1$s：根据已经放好的格子，没有色块能到达这几格。给它们打叉。</string>
+    <string name="hint_done_cross">%1$s：该染的格子都已经染好了。其余的打叉。</string>
+    <string name="hint_empty_cross">%1$s：提示是 0，这里没有染色的格子。全部打叉。</string>
+    <string name="hint_wrong">第 %1$d 行：圈出的格子和图案不符。去掉它的标记。</string>
+    <string name="hint_none">花布已经织好：没有什么可提示的了。</string>
+    <string name="fault_too_many">%1$s：染色的格子比提示多。</string>
+    <string name="fault_too_long">%1$s：有一段色块比提示允许的长。</string>
+    <string name="fault_too_many_runs">%1$s：分开的色块比提示多。</string>
+    <string name="fault_no_room">%1$s：照这些标记，色块已经放不下了。</string>
+    <string name="upcoming">第 %1$d 关：%2$s</string>
+    <string name="feature_big_cloth">更大的花布，边长 6 格以上</string>
+    <string name="feature_chains">环环相扣的色块，要一行接一行推理</string>
+    <string name="feature_grand_cloth">大花布，9 格以上</string>
+
+    <!-- Pause -->
+    <string name="pause_title">暂停</string>
+    <string name="pause_saved">你的花布已保存，一针一线都在。</string>
+    <string name="pause_resume">继续</string>
+    <string name="pause_restart">重新开始</string>
+    <string name="pause_home">主页</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">花布织好啦！</string>
+    <string name="win_title_1">好漂亮的图案！</string>
+    <string name="win_title_2">颜色真美！</string>
+    <string name="win_title_3">蒂科为你骄傲！</string>
+    <string name="win_title_4">一丝一线！</string>
+    <string name="win_title_5">大师手艺！</string>
+    <string name="win_title_6">这才是正宗蜡染布！</string>
+    <string name="win_title_7">可以穿上啦！</string>
+    <string name="win_perfect">染了 %1$d 格，没用提示也没回头：一次成功！</string>
+    <string name="win_no_hint">染了 %1$d 格，一个提示都没用。</string>
+    <plurals name="win_with_hints">
+        <item quantity="other">染了 %2$d 格，用了 %1$d 个提示。</item>
+    </plurals>
+    <string name="win_collection">“%1$s”加入了你的收藏。</string>
+    <string name="win_chest_open">宝箱打开了！“%1$s”印章为你的收藏增色。</string>
+    <string name="win_unlock">下一关：%1$s。</string>
+    <string name="win_continue">继续</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">设置</string>
+    <string name="settings_music">音乐</string>
+    <string name="settings_sfx">音效</string>
+    <string name="settings_haptics">振动</string>
+    <string name="how_title">玩法</string>
+    <string name="how_1">点一个格子，或沿着一行滑动来染色。用叉子标出保持空白的格子。同样的动作再做一次就会擦除。</string>
+    <string name="how_2">每行末端的数字是染色格子的连续段，按顺序排列，段与段之间至少隔一个空格。“0”表示这一行全空。</string>
+    <string name="how_3">每块花布只有一个答案，而且完全不用猜就能找到。出错的行会变红，并显示“！”。</string>
+    <string name="how_4">撤销、提示和重新开始都免费且不限次数。提示会指出是哪一行，并讲清推理过程。</string>
+    <string name="settings_fair">这里没有广告、没有内购、没有体力、不用等待、不用注册。全部离线可玩。</string>
+    <string name="settings_reset">清除我的进度</string>
+    <string name="settings_reset_confirm">再点一次即全部清除</string>
+    <string name="settings_version">版本 %1$s</string>
+
+    <!-- Collection -->
+    <string name="album_title">花布收藏</string>
+    <string name="album_progress">%1$d / %2$d 块花布</string>
+    <string name="album_locked">第 %1$d 关开放</string>
+    <string name="album_pagne_todo">第 %1$d 块花布，尚未织成</string>
+    <plurals name="album_best_streak">
+        <item quantity="other">最长连续：%1$d 天</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="other">另有 %1$d 块花布织于工坊之外。</item>
+    </plurals>
+    <!-- Noms des pagnes : figures dessinées, puis motif + lieu (le lieu porte son article) -->
+    <string name="figure_first_thread">第一根线</string>
+    <string name="figure_crossing">十字路口</string>
+    <string name="figure_cowries">宝贝贝壳</string>
+    <string name="figure_bride_heart">新娘之心</string>
+    <string name="figure_lagoon_fish">泻湖之鱼</string>
+    <string name="figure_weaver_bird">织布鸟</string>
+    <string name="figure_hanging_nest">悬挂的鸟巢</string>
+    <string name="figure_sea_turtle">海龟</string>
+    <string name="figure_kasai_mask">开赛面具</string>
+    <string name="motif_diamond">%1$s菱纹</string>
+    <string name="motif_chevron">%1$s人字纹</string>
+    <string name="motif_squares">%1$s回字纹</string>
+    <string name="motif_checker">%1$s棋盘格</string>
+    <string name="motif_stripes">%1$s条纹</string>
+    <string name="motif_seeds">%1$s散点纹</string>
+    <string name="motif_star">%1$s星纹</string>
+    <string name="motif_waves">%1$s波纹</string>
+    <string name="place_market">集市</string>
+    <string name="place_lagoon">泻湖</string>
+    <string name="place_griot">说唱艺人</string>
+    <string name="place_rice_fields">稻田</string>
+    <string name="place_harmattan">哈麦丹风</string>
+    <string name="place_river">大河</string>
+    <string name="place_courtyard">庭院</string>
+    <string name="place_elders">长老</string>
+    <string name="place_evening">黄昏</string>
+    <string name="place_rain">雨季</string>
+    <string name="place_weavers">织工</string>
+    <string name="place_baobab">猴面包树</string>
+    <string name="place_festival">节庆</string>
+    <string name="place_port">港湾</string>
+    <string name="place_hills">山丘</string>
+    <string name="place_morning">清晨</string>
+    <string name="pagne_plain">素色布</string>
+    <string name="settings_language">语言</string>
+    <string name="language_device">手机语言</string>
+</resources>

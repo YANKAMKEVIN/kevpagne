@@ -8,6 +8,7 @@ import dev.kevin.kevpagne.domain.model.Level
 import dev.kevin.kevpagne.domain.model.Line
 import dev.kevin.kevpagne.domain.model.Mark
 import dev.kevin.kevpagne.domain.model.MoveResult
+import dev.kevin.kevpagne.domain.model.PagneName
 import dev.kevin.kevpagne.domain.model.Status
 import dev.kevin.kevpagne.domain.model.Stroke
 import dev.kevin.kevpagne.domain.rules.Rules
@@ -101,7 +102,7 @@ class RulesTest {
 
     @Test
     fun `un pagne se dessine en texte et se verifie`() {
-        assertEquals(BAR, Level.parse(listOf(".....", ".....", "#####", ".....", "....."), "Autre nom"))
+        assertEquals(BAR, Level.parse(listOf(".....", ".....", "#####", ".....", "....."), PagneName.Plain))
         assertEquals(5, BAR.length(Line.row(0)))
         assertEquals(listOf(2, 7, 12, 17, 22), BAR.cells(Line.column(2)))
         assertEquals(listOf(Line.row(1), Line.column(3)), BAR.linesThrough(8))

@@ -39,13 +39,13 @@ enum class Dye {
 /**
  * Un pagne à tisser : sa grille ([width] x [height]) et le motif caché ([solution], case par case,
  * ligne après ligne). Les indices (longueurs des suites de cases teintes, dans l'ordre) sont calculés
- * une fois pour toutes. [name] est le nom du pagne dans la collection.
+ * une fois pour toutes. [name] est le nom du pagne dans la collection (aucun pour une grille de travail).
  */
 class Level(
     val width: Int,
     val height: Int,
     val solution: List<Boolean>,
-    val name: String = "",
+    val name: PagneName? = null,
     val dye: Dye = Dye.ADIRE,
 ) {
     /** Indices des rangées, de haut en bas. */
@@ -121,7 +121,7 @@ class Level(
         /** Un pagne dessiné en texte : `#` pour une case teinte, tout autre signe pour une case vide. */
         fun parse(
             rows: List<String>,
-            name: String = "",
+            name: PagneName? = null,
             dye: Dye = Dye.ADIRE,
         ): Level {
             val width = rows.first().length

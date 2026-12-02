@@ -34,8 +34,10 @@ import dev.kevin.kevpagne.resources.how_2
 import dev.kevin.kevpagne.resources.how_3
 import dev.kevin.kevpagne.resources.how_4
 import dev.kevin.kevpagne.resources.how_title
+import dev.kevin.kevpagne.resources.language_device
 import dev.kevin.kevpagne.resources.settings_fair
 import dev.kevin.kevpagne.resources.settings_haptics
+import dev.kevin.kevpagne.resources.settings_language
 import dev.kevin.kevpagne.resources.settings_music
 import dev.kevin.kevpagne.resources.settings_reset
 import dev.kevin.kevpagne.resources.settings_reset_confirm
@@ -48,6 +50,7 @@ import dev.kevin.kevpagne.ui.components.Panel
 import dev.kevin.kevpagne.ui.theme.PagneColors
 import dev.kevin.kevpagne.ui.theme.PagneTheme
 import dev.kevin.kevpagne.ui.theme.Spacing
+import dev.kevin.kit.ui.i18n.LanguageChoices
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -86,6 +89,14 @@ fun SettingsScreenContent(
                         colors = SwitchDefaults.colors(checkedTrackColor = PagneColors.Action, checkedThumbColor = PagneColors.White),
                     )
                 }
+            }
+            Panel(Modifier.fillMaxWidth()) {
+                Text(
+                    stringResource(Res.string.settings_language),
+                    style = PagneTheme.type.heading,
+                    modifier = Modifier.semantics { heading() },
+                )
+                LanguageChoices(stringResource(Res.string.language_device), PagneTheme.type.bodyStrong, PagneColors.Action)
             }
             Panel(Modifier.fillMaxWidth()) {
                 Text(stringResource(Res.string.how_title), style = PagneTheme.type.heading, modifier = Modifier.semantics { heading() })

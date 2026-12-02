@@ -1,7 +1,9 @@
 package dev.kevin.kevpagne.domain.campaign.pagnes
 
 import dev.kevin.kevpagne.domain.model.Dye
+import dev.kevin.kevpagne.domain.model.Family
 import dev.kevin.kevpagne.domain.model.Level
+import dev.kevin.kevpagne.domain.model.Place
 
 /** Atelier 1 (teinture adire) : figé par `outils/FigerPagnes`, ne pas modifier à la main. */
 internal val ATELIER_0: List<Level> =
@@ -11,7 +13,8 @@ internal val ATELIER_0: List<Level> =
         Handmade.TUTORIAL[2],
         Handmade.TUTORIAL[3],
         pagne(
-            "Semis des collines",
+            Family.SEEDS,
+            Place.HILLS,
             Dye.ADIRE,
             "#...#",
             "..#..",
@@ -20,7 +23,8 @@ internal val ATELIER_0: List<Level> =
             "#...#",
         ),
         pagne(
-            "Damier des anciens",
+            Family.CHECKER,
+            Place.ELDERS,
             Dye.ADIRE,
             "##.##",
             "##.##",
@@ -29,7 +33,8 @@ internal val ATELIER_0: List<Level> =
             "##.##",
         ),
         pagne(
-            "Vagues des tisserands",
+            Family.WAVES,
+            Place.WEAVERS,
             Dye.ADIRE,
             ".###.",
             "#####",
@@ -38,7 +43,8 @@ internal val ATELIER_0: List<Level> =
             ".....",
         ),
         pagne(
-            "Losanges des collines",
+            Family.DIAMOND,
+            Place.HILLS,
             Dye.ADIRE,
             "#.#.#",
             "..#..",
@@ -47,7 +53,8 @@ internal val ATELIER_0: List<Level> =
             "#.#.#",
         ),
         pagne(
-            "Semis du marché",
+            Family.SEEDS,
+            Place.MARKET,
             Dye.ADIRE,
             "#.#.#",
             "##.##",
@@ -56,7 +63,8 @@ internal val ATELIER_0: List<Level> =
             "#.#.#",
         ),
         pagne(
-            "Vagues de la cour",
+            Family.WAVES,
+            Place.COURTYARD,
             Dye.ADIRE,
             "#...#",
             ".....",

@@ -8,9 +8,11 @@ import dev.kevin.kevpagne.domain.campaign.pagnes.Handmade
 import dev.kevin.kevpagne.domain.campaign.pagnes.Pagnes
 import dev.kevin.kevpagne.domain.generator.Difficulty
 import dev.kevin.kevpagne.domain.model.Dye
+import dev.kevin.kevpagne.domain.model.Figure
 import dev.kevin.kevpagne.domain.model.Level
 import dev.kevin.kevpagne.domain.model.Line
 import dev.kevin.kevpagne.domain.model.Mark
+import dev.kevin.kevpagne.domain.model.PagneName
 import dev.kevin.kevpagne.domain.model.Status
 import dev.kevin.kevpagne.domain.rules.Rules
 import dev.kevin.kevpagne.domain.session.Hint
@@ -23,6 +25,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
 import kotlin.test.assertIs
+import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
@@ -39,7 +42,7 @@ class CampaignTest {
             val side = Campaign.SIDES[Campaign.stage(number)]
             assertEquals(side to side, level.width to level.height, "niveau $number")
             assertEquals(Campaign.dye(number), level.dye, "niveau $number")
-            assertTrue(level.name.isNotBlank(), "niveau $number")
+            assertNotNull(level.name, "niveau $number")
         }
     }
 
@@ -50,6 +53,12 @@ class CampaignTest {
             val names = levels.subList(stage * Campaign.STAGE, (stage + 1) * Campaign.STAGE).map { it.name }
             assertEquals(names.size, names.toSet().size, "atelier $stage : $names")
         }
+    }
+
+    @Test
+    fun `chaque figure dessinee nomme un seul pagne fait main`() {
+        val drawn = (Handmade.TUTORIAL + Handmade.FIGURES).map { it.name }
+        assertEquals(Figure.entries.map { PagneName.Drawn(it) }, drawn)
     }
 
     @Test

@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Back</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">Resume level %1$d</string>
+    <string name="home_daily_locked">Cloth of the day from level %1$d</string>
+    <string name="home_daily_done">Cloth of the day woven</string>
+    <string name="home_daily_pitch">One cloth a day, the same for everyone</string>
+    <plurals name="stars">
+        <item quantity="one">%1$d star</item>
+        <item quantity="other">%1$d stars</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">Chest in %1$d level</item>
+        <item quantity="other">Chest in %1$d levels</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">%1$d day in a row</item>
+        <item quantity="other">%1$d days in a row</item>
+    </plurals>
+
+    <!-- Ateliers de tissage -->
+    <string name="stage_0">Abeokuta Workshop</string>
+    <string name="stage_1">Bonwire Looms</string>
+    <string name="stage_2">Ségou Riverbanks</string>
+    <string name="stage_3">Koudougou Courtyard</string>
+    <string name="stage_4">Bamenda Hills</string>
+    <string name="stage_5">Kasai Palace</string>
+
+    <!-- Partie -->
+    <string name="game_level">Level %1$d</string>
+    <string name="game_daily">Cloth of the day</string>
+    <string name="game_hard">Tough level</string>
+    <string name="game_beyond">Beyond the workshops</string>
+    <string name="game_pause">Pause</string>
+    <string name="game_done_short">lines right</string>
+    <string name="game_done">%1$d of %2$d lines right</string>
+    <string name="cell_label">Cell in column %1$d, row %2$d</string>
+    <string name="cell_empty">empty</string>
+    <string name="cell_filled">dyed</string>
+    <string name="cell_crossed">crossed</string>
+    <string name="cell_action_fill">Dye or erase</string>
+    <string name="cell_action_cross">Cross or erase</string>
+    <string name="clue_row">Row %1$d, clue %2$s</string>
+    <string name="clue_column">Column %1$d, clue %2$s</string>
+    <string name="clue_done">right</string>
+    <string name="line_row">Row %1$d (%2$s)</string>
+    <string name="line_column">Column %1$d (%2$s)</string>
+    <string name="tool_undo">Undo</string>
+    <string name="tool_hint">Hint</string>
+    <string name="tool_switch">Tool</string>
+    <string name="tool_fill">Dye</string>
+    <string name="tool_cross">Cross</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_drag">Slide your finger along the highlighted row: its cells take the dye.</string>
+    <string name="lesson_clues">Each number is a block of dyed cells, in order, with at least one blank between blocks.</string>
+    <string name="lesson_cross">Pick the cross: it marks the cells that stay empty, so you can forget about them.</string>
+    <string name="lesson_overlap">A long block always covers the middle of its line, wherever you put it.</string>
+    <string name="hint_full_fill">%1$s: the blocks and their gaps fill the line from edge to edge. Dye the cells shown.</string>
+    <string name="hint_overlap_fill">%1$s: wherever you slide the long block, it covers the cells shown. Dye them.</string>
+    <string name="hint_edge_fill">%1$s: with what is already placed, there is only one way to place these cells. Dye them.</string>
+    <string name="hint_edge_cross">%1$s: with what is already placed, no block can reach these cells. Cross them out.</string>
+    <string name="hint_done_cross">%1$s: all its dyed cells are already there. Cross out the rest.</string>
+    <string name="hint_empty_cross">%1$s: clue 0, no cell is dyed here. Cross them all out.</string>
+    <string name="hint_wrong">Row %1$d: the circled cell doesn’t fit the pattern. Remove its mark.</string>
+    <string name="hint_none">The cloth is woven: nothing left to suggest.</string>
+    <string name="fault_too_many">%1$s: too many dyed cells for this clue.</string>
+    <string name="fault_too_long">%1$s: a block is longer than the clue allows.</string>
+    <string name="fault_too_many_runs">%1$s: too many separate blocks for this clue.</string>
+    <string name="fault_no_room">%1$s: with these marks, the blocks no longer fit.</string>
+    <string name="upcoming">Level %1$d: %2$s</string>
+    <string name="feature_big_cloth">bigger cloths, 6 cells wide and up</string>
+    <string name="feature_chains">chained blocks, worked out line after line</string>
+    <string name="feature_grand_cloth">grand cloths, 9 cells and up</string>
+
+    <!-- Pause -->
+    <string name="pause_title">Pause</string>
+    <string name="pause_saved">Your cloth is kept safe, thread by thread.</string>
+    <string name="pause_resume">Resume</string>
+    <string name="pause_restart">Start over</string>
+    <string name="pause_home">Home</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">Cloth woven!</string>
+    <string name="win_title_1">What a pattern!</string>
+    <string name="win_title_2">Lovely colours!</string>
+    <string name="win_title_3">Tiko is proud!</string>
+    <string name="win_title_4">Thread by thread!</string>
+    <string name="win_title_5">Master weaver!</string>
+    <string name="win_title_6">Now that’s real wax print!</string>
+    <string name="win_title_7">Ready to wear!</string>
+    <string name="win_perfect">%1$d cells dyed with no hint and no going back: first try!</string>
+    <string name="win_no_hint">%1$d cells dyed without a single hint.</string>
+    <plurals name="win_with_hints">
+        <item quantity="one">%2$d cells dyed, with %1$d hint.</item>
+        <item quantity="other">%2$d cells dyed, with %1$d hints.</item>
+    </plurals>
+    <string name="win_collection">“%1$s” joins your collection.</string>
+    <string name="win_chest_open">Chest opened! The “%1$s” seal now graces your collection.</string>
+    <string name="win_unlock">Next level: %1$s.</string>
+    <string name="win_continue">Continue</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_music">Music</string>
+    <string name="settings_sfx">Sound effects</string>
+    <string name="settings_haptics">Vibration</string>
+    <string name="how_title">How to play</string>
+    <string name="how_1">Tap a cell or slide along a line to dye. With the cross, you mark the cells that stay empty. Doing the same move again erases.</string>
+    <string name="how_2">The numbers at the end of each line are the blocks of dyed cells, in order, with at least one blank between them. “0”: the line is empty.</string>
+    <string name="how_3">Every cloth has only one solution, and you can find it without ever guessing. A wrong line turns red, with a “!”.</string>
+    <string name="how_4">Undo, hints and starting over are free and unlimited. The hint names the line and explains its reasoning.</string>
+    <string name="settings_fair">No ads, no purchases, no lives, no waiting, no account. Everything works offline.</string>
+    <string name="settings_reset">Erase my progress</string>
+    <string name="settings_reset_confirm">Tap again to erase everything</string>
+    <string name="settings_version">Version %1$s</string>
+
+    <!-- Collection -->
+    <string name="album_title">Cloth collection</string>
+    <string name="album_progress">%1$d / %2$d cloths</string>
+    <string name="album_locked">Opens at level %1$d</string>
+    <string name="album_pagne_todo">Cloth %1$d, still to weave</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">best streak: %1$d day</item>
+        <item quantity="other">best streak: %1$d days</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">And %1$d cloth woven beyond the workshops.</item>
+        <item quantity="other">And %1$d cloths woven beyond the workshops.</item>
+    </plurals>
+    <!-- Noms des pagnes : figures dessinées, puis motif + lieu (le lieu porte son article) -->
+    <string name="figure_first_thread">The First Thread</string>
+    <string name="figure_crossing">The Crossroads</string>
+    <string name="figure_cowries">The Cowries</string>
+    <string name="figure_bride_heart">The Bride’s Heart</string>
+    <string name="figure_lagoon_fish">The Lagoon Fish</string>
+    <string name="figure_weaver_bird">The Weaver Bird</string>
+    <string name="figure_hanging_nest">The Hanging Nest</string>
+    <string name="figure_sea_turtle">The Sea Turtle</string>
+    <string name="figure_kasai_mask">The Kasai Mask</string>
+    <string name="motif_diamond">%1$s Diamonds</string>
+    <string name="motif_chevron">%1$s Chevrons</string>
+    <string name="motif_squares">%1$s Nested Squares</string>
+    <string name="motif_checker">%1$s Checkerboard</string>
+    <string name="motif_stripes">%1$s Stripes</string>
+    <string name="motif_seeds">%1$s Seeds</string>
+    <string name="motif_star">%1$s Star</string>
+    <string name="motif_waves">%1$s Waves</string>
+    <string name="place_market">Market</string>
+    <string name="place_lagoon">Lagoon</string>
+    <string name="place_griot">Griot’s</string>
+    <string name="place_rice_fields">Rice Field</string>
+    <string name="place_harmattan">Harmattan</string>
+    <string name="place_river">River</string>
+    <string name="place_courtyard">Courtyard</string>
+    <string name="place_elders">Elders’</string>
+    <string name="place_evening">Evening</string>
+    <string name="place_rain">Rain</string>
+    <string name="place_weavers">Weavers’</string>
+    <string name="place_baobab">Baobab</string>
+    <string name="place_festival">Festival</string>
+    <string name="place_port">Harbour</string>
+    <string name="place_hills">Hill</string>
+    <string name="place_morning">Morning</string>
+    <string name="pagne_plain">Plain Cloth</string>
+    <string name="settings_language">Language</string>
+    <string name="language_device">Phone language</string>
+</resources>

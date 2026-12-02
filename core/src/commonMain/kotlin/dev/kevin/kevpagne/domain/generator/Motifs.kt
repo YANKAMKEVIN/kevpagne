@@ -1,23 +1,9 @@
 package dev.kevin.kevpagne.domain.generator
 
+import dev.kevin.kevpagne.domain.model.Family
 import dev.kevin.kit.random.Mulberry32
 import kotlin.math.abs
 import kotlin.math.max
-
-/** Les familles de motifs géométriques des pagnes, toutes symétriques comme un tissage. */
-enum class Family(
-    /** Nom du motif dans la collection. */
-    val label: String,
-) {
-    DIAMOND("Losanges"),
-    CHEVRON("Chevrons"),
-    SQUARES("Carrés emboîtés"),
-    CHECKER("Damier"),
-    STRIPES("Rayures"),
-    SEEDS("Semis"),
-    STAR("Étoile"),
-    WAVES("Vagues"),
-}
 
 /**
  * Dessin des motifs : chaque famille est une petite formule sur la distance au centre (en

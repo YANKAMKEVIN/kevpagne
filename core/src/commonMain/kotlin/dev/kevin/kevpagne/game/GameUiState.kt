@@ -5,6 +5,7 @@ import dev.kevin.kevpagne.domain.campaign.Lesson
 import dev.kevin.kevpagne.domain.model.Fault
 import dev.kevin.kevpagne.domain.model.GameState
 import dev.kevin.kevpagne.domain.model.Mark
+import dev.kevin.kevpagne.domain.model.PagneName
 import dev.kevin.kevpagne.domain.session.Hint
 
 /** Ce qu'on joue : un niveau de la route, ou le pagne du jour. */
@@ -28,8 +29,8 @@ sealed interface Overlay {
         val stars: Int,
         /** Numéro du titre de victoire (ils changent à chaque fois). */
         val title: Int,
-        /** Nom du pagne, qui rejoint la collection. */
-        val name: String,
+        /** Nom du pagne, qui rejoint la collection (aucun pour une grille sans nom). */
+        val name: PagneName?,
         /** Cases teintes du pagne et aide utilisée : la phrase de victoire les nomme. */
         val cells: Int,
         val hints: Int,

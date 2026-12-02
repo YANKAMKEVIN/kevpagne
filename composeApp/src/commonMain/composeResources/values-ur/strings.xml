@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">واپس</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">لیول %1$d جاری رکھیں</string>
+    <string name="home_daily_locked">آج کا کپڑا لیول %1$d سے</string>
+    <string name="home_daily_done">آج کا کپڑا بُن لیا</string>
+    <string name="home_daily_pitch">روز ایک کپڑا، سب کے لیے ایک جیسا</string>
+    <plurals name="stars">
+        <item quantity="one">%1$d ستارہ</item>
+        <item quantity="other">%1$d ستارے</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">%1$d لیول بعد صندوق</item>
+        <item quantity="other">%1$d لیول بعد صندوق</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">لگاتار %1$d دن</item>
+        <item quantity="other">لگاتار %1$d دن</item>
+    </plurals>
+
+    <!-- Ateliers de tissage -->
+    <string name="stage_0">ابیوکوٹا کی ورکشاپ</string>
+    <string name="stage_1">بونوائر کی کھڈیاں</string>
+    <string name="stage_2">سیگو کے کنارے</string>
+    <string name="stage_3">کودوگو کا آنگن</string>
+    <string name="stage_4">بامینڈا کی پہاڑیاں</string>
+    <string name="stage_5">کسائی کا محل</string>
+
+    <!-- Partie -->
+    <string name="game_level">لیول %1$d</string>
+    <string name="game_daily">آج کا کپڑا</string>
+    <string name="game_hard">مشکل لیول</string>
+    <string name="game_beyond">ورکشاپوں سے آگے</string>
+    <string name="game_pause">وقفہ</string>
+    <string name="game_done_short">لائنیں درست</string>
+    <string name="game_done">%2$d میں سے %1$d لائنیں درست</string>
+    <string name="cell_label">خانہ: کالم %1$d، قطار %2$d</string>
+    <string name="cell_empty">خالی</string>
+    <string name="cell_filled">رنگا ہوا</string>
+    <string name="cell_crossed">کٹا ہوا</string>
+    <string name="cell_action_fill">رنگیں یا مٹائیں</string>
+    <string name="cell_action_cross">کاٹیں یا مٹائیں</string>
+    <string name="clue_row">قطار %1$d، اشارہ %2$s</string>
+    <string name="clue_column">کالم %1$d، اشارہ %2$s</string>
+    <string name="clue_done">درست</string>
+    <string name="line_row">قطار %1$d (%2$s)</string>
+    <string name="line_column">کالم %1$d (%2$s)</string>
+    <string name="tool_undo">واپس لیں</string>
+    <string name="tool_hint">اشارہ</string>
+    <string name="tool_switch">اوزار</string>
+    <string name="tool_fill">رنگیں</string>
+    <string name="tool_cross">کاٹیں</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_drag">دکھائی گئی قطار پر انگلی پھیرو: اس کے خانے رنگ جاتے ہیں۔</string>
+    <string name="lesson_clues">ہر عدد رنگے ہوئے خانوں کا ایک ٹکڑا ہے، ترتیب سے، اور دو ٹکڑوں کے بیچ کم از کم ایک خالی خانہ ہوتا ہے۔</string>
+    <string name="lesson_cross">کراس لو: یہ ان خانوں پر نشان لگاتا ہے جو خالی رہیں گے، تاکہ ان کی فکر نہ رہے۔</string>
+    <string name="lesson_overlap">لمبا ٹکڑا کہیں بھی رکھو، وہ اپنی لائن کا درمیانی حصہ ہمیشہ ڈھانپتا ہے۔</string>
+    <string name="hint_full_fill">%1$s: ٹکڑے اور ان کے بیچ کی جگہیں لائن کو ایک سرے سے دوسرے سرے تک بھر دیتی ہیں۔ دکھائے گئے خانے رنگو۔</string>
+    <string name="hint_overlap_fill">%1$s: لمبے ٹکڑے کو کہیں بھی سرکاؤ، وہ دکھائے گئے خانے ڈھانپتا ہے۔ انہیں رنگو۔</string>
+    <string name="hint_edge_fill">%1$s: جو پہلے سے رکھا ہے، اس کے ساتھ ان خانوں کو رکھنے کا ایک ہی طریقہ بچا ہے۔ انہیں رنگو۔</string>
+    <string name="hint_edge_cross">%1$s: جو پہلے سے رکھا ہے، اس کے ساتھ کوئی ٹکڑا ان خانوں تک نہیں پہنچ سکتا۔ انہیں کاٹو۔</string>
+    <string name="hint_done_cross">%1$s: اس کے سارے رنگے ہوئے خانے پہلے سے موجود ہیں۔ باقی کو کاٹو۔</string>
+    <string name="hint_empty_cross">%1$s: اشارہ 0، یہاں کوئی خانہ نہیں رنگا جاتا۔ سب کو کاٹو۔</string>
+    <string name="hint_wrong">قطار %1$d: دائرے والا خانہ نقش سے میل نہیں کھاتا۔ اس کا نشان ہٹاؤ۔</string>
+    <string name="hint_none">کپڑا بُن چکا ہے: اب کوئی مشورہ باقی نہیں۔</string>
+    <string name="fault_too_many">%1$s: اس اشارے کے لیے بہت زیادہ خانے رنگے ہیں۔</string>
+    <string name="fault_too_long">%1$s: ایک ٹکڑا اشارے کی اجازت سے لمبا ہے۔</string>
+    <string name="fault_too_many_runs">%1$s: اس اشارے کے لیے بہت زیادہ الگ الگ ٹکڑے ہیں۔</string>
+    <string name="fault_no_room">%1$s: ان نشانوں کے ساتھ ٹکڑے اب نہیں سماتے۔</string>
+    <string name="upcoming">لیول %1$d: %2$s</string>
+    <string name="feature_big_cloth">بڑے کپڑے، 6 خانے یا اس سے زیادہ چوڑے</string>
+    <string name="feature_chains">جڑے ہوئے ٹکڑے، جنہیں لائن در لائن سلجھانا ہے</string>
+    <string name="feature_grand_cloth">بڑے بڑے کپڑے، 9 خانے یا اس سے زیادہ</string>
+
+    <!-- Pause -->
+    <string name="pause_title">وقفہ</string>
+    <string name="pause_saved">تمہارا کپڑا محفوظ ہے، دھاگا دھاگا۔</string>
+    <string name="pause_resume">جاری رکھیں</string>
+    <string name="pause_restart">دوبارہ شروع کریں</string>
+    <string name="pause_home">ہوم</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">کپڑا بُن گیا!</string>
+    <string name="win_title_1">کیا نقش ہے!</string>
+    <string name="win_title_2">کتنے خوبصورت رنگ!</string>
+    <string name="win_title_3">ٹیکو کو تم پر فخر ہے!</string>
+    <string name="win_title_4">دھاگا دھاگا!</string>
+    <string name="win_title_5">استاد کا ہاتھ!</string>
+    <string name="win_title_6">یہ ہوا اصلی ویکس پرنٹ!</string>
+    <string name="win_title_7">پہننے کو تیار!</string>
+    <string name="win_perfect">%1$d خانے رنگے، بغیر اشارے اور بغیر پیچھے ہٹے: پہلی ہی بار میں!</string>
+    <string name="win_no_hint">%1$d خانے رنگے، ایک بھی اشارے کے بغیر۔</string>
+    <plurals name="win_with_hints">
+        <item quantity="one">%2$d خانے رنگے، %1$d اشارے کے ساتھ۔</item>
+        <item quantity="other">%2$d خانے رنگے، %1$d اشاروں کے ساتھ۔</item>
+    </plurals>
+    <string name="win_collection">“%1$s” تمہارے مجموعے میں شامل ہو گیا۔</string>
+    <string name="win_chest_open">صندوق کھل گیا! “%1$s” مہر تمہارے مجموعے کی زینت ہے۔</string>
+    <string name="win_unlock">اگلے لیول میں: %1$s۔</string>
+    <string name="win_continue">آگے بڑھیں</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">ترتیبات</string>
+    <string name="settings_music">موسیقی</string>
+    <string name="settings_sfx">صوتی اثرات</string>
+    <string name="settings_haptics">تھرتھراہٹ</string>
+    <string name="how_title">کیسے کھیلیں</string>
+    <string name="how_1">رنگنے کے لیے کسی خانے کو چھوؤ یا لائن پر انگلی پھیرو۔ کراس سے تم ان خانوں پر نشان لگاتے ہو جو خالی رہیں گے۔ وہی حرکت دوبارہ کرنے سے مٹ جاتا ہے۔</string>
+    <string name="how_2">ہر لائن کے سرے پر لکھے عدد رنگے ہوئے خانوں کے ٹکڑے ہیں، ترتیب سے، اور ان کے بیچ کم از کم ایک خالی خانہ ہوتا ہے۔ “0”: لائن خالی ہے۔</string>
+    <string name="how_3">ہر کپڑے کا ایک ہی حل ہے، اور وہ کبھی اندازہ لگائے بغیر مل جاتا ہے۔ غلط لائن سرخ ہو جاتی ہے اور اس پر “!” دکھتا ہے۔</string>
+    <string name="how_4">واپس لینا، اشارہ اور دوبارہ شروع کرنا مفت اور لامحدود ہیں۔ اشارہ لائن کا نام بتاتا ہے اور اپنی دلیل سمجھاتا ہے۔</string>
+    <string name="settings_fair">یہاں نہ اشتہار، نہ خریداری، نہ لائف، نہ انتظار، نہ اکاؤنٹ۔ سب کچھ آف لائن چلتا ہے۔</string>
+    <string name="settings_reset">میری پیش رفت مٹائیں</string>
+    <string name="settings_reset_confirm">سب کچھ مٹانے کے لیے دوبارہ چھوئیں</string>
+    <string name="settings_version">ورژن %1$s</string>
+
+    <!-- Collection -->
+    <string name="album_title">کپڑوں کا مجموعہ</string>
+    <string name="album_progress">%1$d / %2$d کپڑے</string>
+    <string name="album_locked">لیول %1$d پر کھلے گا</string>
+    <string name="album_pagne_todo">کپڑا %1$d، بُننا باقی</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">سب سے لمبا سلسلہ: %1$d دن</item>
+        <item quantity="other">سب سے لمبا سلسلہ: %1$d دن</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">اور ورکشاپوں سے آگے %1$d کپڑا بُنا گیا۔</item>
+        <item quantity="other">اور ورکشاپوں سے آگے %1$d کپڑے بُنے گئے۔</item>
+    </plurals>
+    <!-- Noms des pagnes : figures dessinées, puis motif + lieu (le lieu porte son article) -->
+    <string name="figure_first_thread">پہلا دھاگا</string>
+    <string name="figure_crossing">چوراہا</string>
+    <string name="figure_cowries">کوڑیاں</string>
+    <string name="figure_bride_heart">دلہن کا دل</string>
+    <string name="figure_lagoon_fish">جھیل کی مچھلی</string>
+    <string name="figure_weaver_bird">بیا چڑیا</string>
+    <string name="figure_hanging_nest">لٹکتا گھونسلا</string>
+    <string name="figure_sea_turtle">سمندری کچھوا</string>
+    <string name="figure_kasai_mask">کسائی کا نقاب</string>
+    <string name="motif_diamond">%1$s کے ہیرے</string>
+    <string name="motif_chevron">%1$s کے زگ زیگ</string>
+    <string name="motif_squares">%1$s کے چوکور</string>
+    <string name="motif_checker">%1$s کی بساط</string>
+    <string name="motif_stripes">%1$s کی دھاریاں</string>
+    <string name="motif_seeds">%1$s کے بیج</string>
+    <string name="motif_star">%1$s کا ستارہ</string>
+    <string name="motif_waves">%1$s کی لہریں</string>
+    <string name="place_market">بازار</string>
+    <string name="place_lagoon">جھیل</string>
+    <string name="place_griot">داستان گو</string>
+    <string name="place_rice_fields">دھان کے کھیتوں</string>
+    <string name="place_harmattan">ہرمٹن</string>
+    <string name="place_river">دریا</string>
+    <string name="place_courtyard">آنگن</string>
+    <string name="place_elders">بزرگوں</string>
+    <string name="place_evening">شام</string>
+    <string name="place_rain">بارش</string>
+    <string name="place_weavers">جولاہوں</string>
+    <string name="place_baobab">باؤباب</string>
+    <string name="place_festival">میلے</string>
+    <string name="place_port">بندرگاہ</string>
+    <string name="place_hills">پہاڑیوں</string>
+    <string name="place_morning">صبح</string>
+    <string name="pagne_plain">سادہ کپڑا</string>
+    <string name="settings_language">زبان</string>
+    <string name="language_device">فون کی زبان</string>
+</resources>

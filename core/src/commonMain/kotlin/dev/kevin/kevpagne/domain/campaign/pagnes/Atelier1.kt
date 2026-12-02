@@ -1,14 +1,17 @@
 package dev.kevin.kevpagne.domain.campaign.pagnes
 
 import dev.kevin.kevpagne.domain.model.Dye
+import dev.kevin.kevpagne.domain.model.Family
 import dev.kevin.kevpagne.domain.model.Level
+import dev.kevin.kevpagne.domain.model.Place
 
 /** Atelier 2 (teinture kente) : figé par `outils/FigerPagnes`, ne pas modifier à la main. */
 internal val ATELIER_1: List<Level> =
     listOf(
         Handmade.FIGURES[0],
         pagne(
-            "Losanges des anciens",
+            Family.DIAMOND,
+            Place.ELDERS,
             Dye.KENTE,
             "#.##.#",
             ".#..#.",
@@ -18,7 +21,8 @@ internal val ATELIER_1: List<Level> =
             "#.##.#",
         ),
         pagne(
-            "Losanges de la lagune",
+            Family.DIAMOND,
+            Place.LAGOON,
             Dye.KENTE,
             ".####.",
             "##..##",
@@ -28,7 +32,8 @@ internal val ATELIER_1: List<Level> =
             ".####.",
         ),
         pagne(
-            "Damier du griot",
+            Family.CHECKER,
+            Place.GRIOT,
             Dye.KENTE,
             "######",
             "..##..",
@@ -38,7 +43,8 @@ internal val ATELIER_1: List<Level> =
             "..##..",
         ),
         pagne(
-            "Chevrons des tisserands",
+            Family.CHEVRON,
+            Place.WEAVERS,
             Dye.KENTE,
             "#....#",
             "##..##",
@@ -48,7 +54,8 @@ internal val ATELIER_1: List<Level> =
             "##..##",
         ),
         pagne(
-            "Chevrons du marché",
+            Family.CHEVRON,
+            Place.MARKET,
             Dye.KENTE,
             "##..##",
             "..##..",
@@ -58,7 +65,8 @@ internal val ATELIER_1: List<Level> =
             "......",
         ),
         pagne(
-            "Losanges du griot",
+            Family.DIAMOND,
+            Place.GRIOT,
             Dye.KENTE,
             "..##..",
             ".####.",
@@ -68,7 +76,8 @@ internal val ATELIER_1: List<Level> =
             "..##..",
         ),
         pagne(
-            "Rayures des collines",
+            Family.STRIPES,
+            Place.HILLS,
             Dye.KENTE,
             ".####.",
             "##..##",
@@ -78,7 +87,8 @@ internal val ATELIER_1: List<Level> =
             "##..##",
         ),
         pagne(
-            "Losanges du soir",
+            Family.DIAMOND,
+            Place.EVENING,
             Dye.KENTE,
             "......",
             ".####.",
@@ -88,7 +98,8 @@ internal val ATELIER_1: List<Level> =
             "......",
         ),
         pagne(
-            "Rayures des anciens",
+            Family.STRIPES,
+            Place.ELDERS,
             Dye.KENTE,
             ".#..#.",
             "##..##",

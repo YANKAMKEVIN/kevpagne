@@ -1,9 +1,12 @@
 package dev.kevin.kevpagne.domain
 
 import dev.kevin.kevpagne.BAR
+import dev.kevin.kevpagne.domain.model.Family
 import dev.kevin.kevpagne.domain.model.Level
 import dev.kevin.kevpagne.domain.model.Line
 import dev.kevin.kevpagne.domain.model.Mark
+import dev.kevin.kevpagne.domain.model.PagneName
+import dev.kevin.kevpagne.domain.model.Place
 import dev.kevin.kevpagne.domain.rules.Rules
 import dev.kevin.kevpagne.domain.session.Hint
 import dev.kevin.kevpagne.domain.session.HintReason
@@ -17,7 +20,7 @@ import kotlin.test.assertNull
 
 class HintsTest {
     /** Rangées « 4 » et « 1 » : un recouvrement, puis des lignes qui se terminent. */
-    private val comb = Level.parse(listOf("####.", "#...."), "Peigne")
+    private val comb = Level.parse(listOf("####.", "#...."), PagneName.Woven(Family.STRIPES, Place.MARKET))
 
     @Test
     fun `une ligne pleine a ras passe en premier`() {

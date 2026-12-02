@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Kembali</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">Lanjutkan level %1$d</string>
+    <string name="home_daily_locked">Kain harian mulai level %1$d</string>
+    <string name="home_daily_done">Kain harian selesai ditenun</string>
+    <string name="home_daily_pitch">Satu kain sehari, sama untuk semua orang</string>
+    <plurals name="stars">
+        <item quantity="other">%1$d bintang</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="other">Peti dalam %1$d level</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="other">%1$d hari berturut-turut</item>
+    </plurals>
+
+    <!-- Ateliers de tissage -->
+    <string name="stage_0">Bengkel Abeokuta</string>
+    <string name="stage_1">Alat Tenun Bonwire</string>
+    <string name="stage_2">Tepian Ségou</string>
+    <string name="stage_3">Pelataran Koudougou</string>
+    <string name="stage_4">Perbukitan Bamenda</string>
+    <string name="stage_5">Istana Kasai</string>
+
+    <!-- Partie -->
+    <string name="game_level">Level %1$d</string>
+    <string name="game_daily">Kain harian</string>
+    <string name="game_hard">Level sulit</string>
+    <string name="game_beyond">Di luar bengkel</string>
+    <string name="game_pause">Jeda</string>
+    <string name="game_done_short">baris benar</string>
+    <string name="game_done">%1$d dari %2$d baris benar</string>
+    <string name="cell_label">Kotak kolom %1$d, baris %2$d</string>
+    <string name="cell_empty">kosong</string>
+    <string name="cell_filled">diwarnai</string>
+    <string name="cell_crossed">disilang</string>
+    <string name="cell_action_fill">Warnai atau hapus</string>
+    <string name="cell_action_cross">Silang atau hapus</string>
+    <string name="clue_row">Baris %1$d, petunjuk %2$s</string>
+    <string name="clue_column">Kolom %1$d, petunjuk %2$s</string>
+    <string name="clue_done">benar</string>
+    <string name="line_row">Baris %1$d (%2$s)</string>
+    <string name="line_column">Kolom %1$d (%2$s)</string>
+    <string name="tool_undo">Urungkan</string>
+    <string name="tool_hint">Petunjuk</string>
+    <string name="tool_switch">Alat</string>
+    <string name="tool_fill">Warnai</string>
+    <string name="tool_cross">Silang</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_drag">Geser jarimu di sepanjang baris yang ditunjuk: kotak-kotaknya langsung berwarna.</string>
+    <string name="lesson_clues">Setiap angka adalah satu blok kotak berwarna, berurutan, dipisahkan paling sedikit satu kotak kosong.</string>
+    <string name="lesson_cross">Ambil tanda silang: tanda ini menandai kotak yang tetap kosong, jadi kamu tak perlu memikirkannya lagi.</string>
+    <string name="lesson_overlap">Blok yang panjang selalu menutupi bagian tengah garisnya, di mana pun kamu menaruhnya.</string>
+    <string name="hint_full_fill">%1$s: blok dan celahnya memenuhi garis dari ujung ke ujung. Warnai kotak yang ditunjuk.</string>
+    <string name="hint_overlap_fill">%1$s: ke mana pun blok panjang digeser, ia menutupi kotak yang ditunjuk. Warnai kotak itu.</string>
+    <string name="hint_edge_fill">%1$s: dengan yang sudah terpasang, hanya ada satu cara menaruh kotak-kotak ini. Warnai.</string>
+    <string name="hint_edge_cross">%1$s: dengan yang sudah terpasang, tak ada blok yang bisa mencapai kotak-kotak ini. Silang.</string>
+    <string name="hint_done_cross">%1$s: semua kotak berwarnanya sudah ada. Silang sisanya.</string>
+    <string name="hint_empty_cross">%1$s: petunjuk 0, tak ada kotak yang diwarnai. Silang semuanya.</string>
+    <string name="hint_wrong">Baris %1$d: kotak yang dilingkari tidak cocok dengan motifnya. Hapus tandanya.</string>
+    <string name="hint_none">Kainnya sudah selesai ditenun: tak ada lagi yang perlu disarankan.</string>
+    <string name="fault_too_many">%1$s: terlalu banyak kotak berwarna untuk petunjuk ini.</string>
+    <string name="fault_too_long">%1$s: ada blok yang lebih panjang dari yang diizinkan petunjuk.</string>
+    <string name="fault_too_many_runs">%1$s: terlalu banyak blok terpisah untuk petunjuk ini.</string>
+    <string name="fault_no_room">%1$s: dengan tanda-tanda ini, bloknya tak muat lagi.</string>
+    <string name="upcoming">Level %1$d: %2$s</string>
+    <string name="feature_big_cloth">kain lebih besar, sisi 6 kotak atau lebih</string>
+    <string name="feature_chains">blok berantai, dipecahkan garis demi garis</string>
+    <string name="feature_grand_cloth">kain besar, 9 kotak atau lebih</string>
+
+    <!-- Pause -->
+    <string name="pause_title">Jeda</string>
+    <string name="pause_saved">Kainmu tersimpan, helai demi helai.</string>
+    <string name="pause_resume">Lanjutkan</string>
+    <string name="pause_restart">Mulai ulang</string>
+    <string name="pause_home">Beranda</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">Kain selesai!</string>
+    <string name="win_title_1">Motif yang indah!</string>
+    <string name="win_title_2">Warnanya cantik!</string>
+    <string name="win_title_3">Tiko bangga!</string>
+    <string name="win_title_4">Helai demi helai!</string>
+    <string name="win_title_5">Tangan ahli!</string>
+    <string name="win_title_6">Ini baru kain wax asli!</string>
+    <string name="win_title_7">Siap dipakai!</string>
+    <string name="win_perfect">%1$d kotak diwarnai tanpa petunjuk dan tanpa mundur: langsung berhasil!</string>
+    <string name="win_no_hint">%1$d kotak diwarnai tanpa satu petunjuk pun.</string>
+    <plurals name="win_with_hints">
+        <item quantity="other">%2$d kotak diwarnai, dengan %1$d petunjuk.</item>
+    </plurals>
+    <string name="win_collection">“%1$s” masuk ke koleksimu.</string>
+    <string name="win_chest_open">Peti terbuka! Segel “%1$s” menghiasi koleksimu.</string>
+    <string name="win_unlock">Di level berikutnya: %1$s.</string>
+    <string name="win_continue">Lanjut</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">Pengaturan</string>
+    <string name="settings_music">Musik</string>
+    <string name="settings_sfx">Efek suara</string>
+    <string name="settings_haptics">Getaran</string>
+    <string name="how_title">Cara bermain</string>
+    <string name="how_1">Ketuk kotak atau geser di sepanjang garis untuk mewarnai. Dengan tanda silang, kamu menandai kotak yang tetap kosong. Mengulang gerakan yang sama akan menghapus.</string>
+    <string name="how_2">Angka di ujung setiap garis adalah blok kotak berwarna, berurutan, dipisahkan paling sedikit satu kotak kosong. “0”: garisnya kosong.</string>
+    <string name="how_3">Setiap kain hanya punya satu jawaban, dan bisa ditemukan tanpa pernah menebak. Garis yang salah berubah merah, dengan tanda “!”.</string>
+    <string name="how_4">Urungkan, petunjuk, dan mulai ulang gratis tanpa batas. Petunjuk menyebut garisnya dan menjelaskan alasannya.</string>
+    <string name="settings_fair">Di sini tidak ada iklan, pembelian, nyawa, waktu tunggu, atau akun. Semuanya bisa dimainkan offline.</string>
+    <string name="settings_reset">Hapus progresku</string>
+    <string name="settings_reset_confirm">Ketuk lagi untuk menghapus semuanya</string>
+    <string name="settings_version">Versi %1$s</string>
+
+    <!-- Collection -->
+    <string name="album_title">Koleksi kain</string>
+    <string name="album_progress">%1$d / %2$d kain</string>
+    <string name="album_locked">Terbuka di level %1$d</string>
+    <string name="album_pagne_todo">Kain %1$d, belum ditenun</string>
+    <plurals name="album_best_streak">
+        <item quantity="other">rekor beruntun: %1$d hari</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="other">Dan %1$d kain ditenun di luar bengkel.</item>
+    </plurals>
+    <!-- Noms des pagnes : figures dessinées, puis motif + lieu (le lieu porte son article) -->
+    <string name="figure_first_thread">Benang Pertama</string>
+    <string name="figure_crossing">Persimpangan</string>
+    <string name="figure_cowries">Kulit Kerang Kauri</string>
+    <string name="figure_bride_heart">Hati Sang Pengantin</string>
+    <string name="figure_lagoon_fish">Ikan Laguna</string>
+    <string name="figure_weaver_bird">Burung Manyar</string>
+    <string name="figure_hanging_nest">Sarang Gantung</string>
+    <string name="figure_sea_turtle">Penyu</string>
+    <string name="figure_kasai_mask">Topeng Kasai</string>
+    <string name="motif_diamond">Belah Ketupat %1$s</string>
+    <string name="motif_chevron">Zigzag %1$s</string>
+    <string name="motif_squares">Kotak Bersusun %1$s</string>
+    <string name="motif_checker">Papan Catur %1$s</string>
+    <string name="motif_stripes">Garis %1$s</string>
+    <string name="motif_seeds">Taburan Biji %1$s</string>
+    <string name="motif_star">Bintang %1$s</string>
+    <string name="motif_waves">Ombak %1$s</string>
+    <string name="place_market">Pasar</string>
+    <string name="place_lagoon">Laguna</string>
+    <string name="place_griot">Sang Pendongeng</string>
+    <string name="place_rice_fields">Sawah</string>
+    <string name="place_harmattan">Harmattan</string>
+    <string name="place_river">Sungai</string>
+    <string name="place_courtyard">Pelataran</string>
+    <string name="place_elders">Para Tetua</string>
+    <string name="place_evening">Senja</string>
+    <string name="place_rain">Hujan</string>
+    <string name="place_weavers">Para Penenun</string>
+    <string name="place_baobab">Baobab</string>
+    <string name="place_festival">Pesta</string>
+    <string name="place_port">Pelabuhan</string>
+    <string name="place_hills">Perbukitan</string>
+    <string name="place_morning">Pagi</string>
+    <string name="pagne_plain">Kain Polos</string>
+    <string name="settings_language">Bahasa</string>
+    <string name="language_device">Bahasa ponsel</string>
+</resources>

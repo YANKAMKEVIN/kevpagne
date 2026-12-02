@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Volver</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">Seguir en el nivel %1$d</string>
+    <string name="home_daily_locked">Tela del día desde el nivel %1$d</string>
+    <string name="home_daily_done">Tela del día tejida</string>
+    <string name="home_daily_pitch">Una tela al día, la misma para todos</string>
+    <plurals name="stars">
+        <item quantity="one">%1$d estrella</item>
+        <item quantity="other">%1$d estrellas</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">Cofre en %1$d nivel</item>
+        <item quantity="other">Cofre en %1$d niveles</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">%1$d día seguido</item>
+        <item quantity="other">%1$d días seguidos</item>
+    </plurals>
+
+    <!-- Ateliers de tissage -->
+    <string name="stage_0">Taller de Abeokuta</string>
+    <string name="stage_1">Telares de Bonwire</string>
+    <string name="stage_2">Orillas de Ségou</string>
+    <string name="stage_3">Patio de Koudougou</string>
+    <string name="stage_4">Colinas de Bamenda</string>
+    <string name="stage_5">Palacio del Kasái</string>
+
+    <!-- Partie -->
+    <string name="game_level">Nivel %1$d</string>
+    <string name="game_daily">Tela del día</string>
+    <string name="game_hard">Nivel difícil</string>
+    <string name="game_beyond">Más allá de los talleres</string>
+    <string name="game_pause">Pausa</string>
+    <string name="game_done_short">líneas correctas</string>
+    <string name="game_done">%1$d de %2$d líneas correctas</string>
+    <string name="cell_label">Casilla de la columna %1$d, fila %2$d</string>
+    <string name="cell_empty">vacía</string>
+    <string name="cell_filled">teñida</string>
+    <string name="cell_crossed">tachada</string>
+    <string name="cell_action_fill">Teñir o borrar</string>
+    <string name="cell_action_cross">Tachar o borrar</string>
+    <string name="clue_row">Fila %1$d, pista %2$s</string>
+    <string name="clue_column">Columna %1$d, pista %2$s</string>
+    <string name="clue_done">correcta</string>
+    <string name="line_row">Fila %1$d (%2$s)</string>
+    <string name="line_column">Columna %1$d (%2$s)</string>
+    <string name="tool_undo">Deshacer</string>
+    <string name="tool_hint">Pista</string>
+    <string name="tool_switch">Herramienta</string>
+    <string name="tool_fill">Teñir</string>
+    <string name="tool_cross">Tachar</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_drag">Desliza el dedo por la fila señalada: sus casillas se tiñen.</string>
+    <string name="lesson_clues">Cada número es un bloque de casillas teñidas, en orden, separado de los demás por al menos un hueco.</string>
+    <string name="lesson_cross">Toma la cruz: marca las casillas que quedan vacías, para olvidarte de ellas.</string>
+    <string name="lesson_overlap">Un bloque largo siempre cubre el centro de su línea, lo pongas donde lo pongas.</string>
+    <string name="hint_full_fill">%1$s: los bloques y sus huecos llenan la línea de borde a borde. Tiñe las casillas señaladas.</string>
+    <string name="hint_overlap_fill">%1$s: deslices donde deslices el bloque largo, cubre las casillas señaladas. Tíñelas.</string>
+    <string name="hint_edge_fill">%1$s: con lo que ya está puesto, solo hay una forma de colocar estas casillas. Tíñelas.</string>
+    <string name="hint_edge_cross">%1$s: con lo que ya está puesto, ningún bloque llega a estas casillas. Táchalas.</string>
+    <string name="hint_done_cross">%1$s: todas sus casillas teñidas ya están. Tacha el resto.</string>
+    <string name="hint_empty_cross">%1$s: pista 0, ninguna casilla va teñida. Táchalas todas.</string>
+    <string name="hint_wrong">Fila %1$d: la casilla rodeada no encaja con el motivo. Quita su marca.</string>
+    <string name="hint_none">La tela está tejida: no queda nada que aconsejar.</string>
+    <string name="fault_too_many">%1$s: demasiadas casillas teñidas para esta pista.</string>
+    <string name="fault_too_long">%1$s: un bloque es más largo de lo que permite la pista.</string>
+    <string name="fault_too_many_runs">%1$s: demasiados bloques separados para esta pista.</string>
+    <string name="fault_no_room">%1$s: con estas marcas, los bloques ya no caben.</string>
+    <string name="upcoming">Nivel %1$d: %2$s</string>
+    <string name="feature_big_cloth">telas más grandes, de 6 casillas de lado o más</string>
+    <string name="feature_chains">bloques encadenados, que se deducen línea tras línea</string>
+    <string name="feature_grand_cloth">las grandes telas, de 9 casillas o más</string>
+
+    <!-- Pause -->
+    <string name="pause_title">Pausa</string>
+    <string name="pause_saved">Tu tela está guardada, hilo a hilo.</string>
+    <string name="pause_resume">Seguir</string>
+    <string name="pause_restart">Empezar de nuevo</string>
+    <string name="pause_home">Inicio</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">¡Tela tejida!</string>
+    <string name="win_title_1">¡Qué motivo!</string>
+    <string name="win_title_2">¡Qué colores!</string>
+    <string name="win_title_3">¡Tiko está orgulloso!</string>
+    <string name="win_title_4">¡Hilo a hilo!</string>
+    <string name="win_title_5">¡Mano maestra!</string>
+    <string name="win_title_6">¡Esto sí es wax del bueno!</string>
+    <string name="win_title_7">¡Lista para lucir!</string>
+    <string name="win_perfect">%1$d casillas teñidas sin pistas ni marcha atrás: ¡a la primera!</string>
+    <string name="win_no_hint">%1$d casillas teñidas sin una sola pista.</string>
+    <plurals name="win_with_hints">
+        <item quantity="one">%2$d casillas teñidas, con %1$d pista.</item>
+        <item quantity="other">%2$d casillas teñidas, con %1$d pistas.</item>
+    </plurals>
+    <string name="win_collection">«%1$s» se suma a tu colección.</string>
+    <string name="win_chest_open">¡Cofre abierto! El sello «%1$s» adorna tu colección.</string>
+    <string name="win_unlock">En el próximo nivel: %1$s.</string>
+    <string name="win_continue">Continuar</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">Ajustes</string>
+    <string name="settings_music">Música</string>
+    <string name="settings_sfx">Efectos de sonido</string>
+    <string name="settings_haptics">Vibración</string>
+    <string name="how_title">Cómo se juega</string>
+    <string name="how_1">Toca una casilla o desliza a lo largo de una línea para teñir. Con la cruz marcas las casillas que quedan vacías. Repetir el gesto borra.</string>
+    <string name="how_2">Los números al final de cada línea son los bloques de casillas teñidas, en orden, separados por al menos un hueco. «0»: la línea está vacía.</string>
+    <string name="how_3">Cada tela tiene una sola solución, y se encuentra sin adivinar nunca. Una línea equivocada se pone roja, con un «!».</string>
+    <string name="how_4">Deshacer, la pista y empezar de nuevo son gratis y sin límite. La pista nombra la línea y explica su razonamiento.</string>
+    <string name="settings_fair">Aquí no hay anuncios, ni compras, ni vidas, ni esperas, ni cuenta. Todo se juega sin conexión.</string>
+    <string name="settings_reset">Borrar mi progreso</string>
+    <string name="settings_reset_confirm">Toca otra vez para borrarlo todo</string>
+    <string name="settings_version">Versión %1$s</string>
+
+    <!-- Collection -->
+    <string name="album_title">Colección de telas</string>
+    <string name="album_progress">%1$d / %2$d telas</string>
+    <string name="album_locked">Se abre en el nivel %1$d</string>
+    <string name="album_pagne_todo">Tela %1$d, por tejer</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">mejor racha: %1$d día</item>
+        <item quantity="other">mejor racha: %1$d días</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">Y %1$d tela tejida más allá de los talleres.</item>
+        <item quantity="other">Y %1$d telas tejidas más allá de los talleres.</item>
+    </plurals>
+    <!-- Noms des pagnes : figures dessinées, puis motif + lieu (le lieu porte son article) -->
+    <string name="figure_first_thread">El primer hilo</string>
+    <string name="figure_crossing">La encrucijada</string>
+    <string name="figure_cowries">Los cauris</string>
+    <string name="figure_bride_heart">El corazón de la novia</string>
+    <string name="figure_lagoon_fish">El pez de la laguna</string>
+    <string name="figure_weaver_bird">El tejedor</string>
+    <string name="figure_hanging_nest">El nido colgante</string>
+    <string name="figure_sea_turtle">La tortuga marina</string>
+    <string name="figure_kasai_mask">La máscara del Kasái</string>
+    <string name="motif_diamond">Rombos %1$s</string>
+    <string name="motif_chevron">Zigzags %1$s</string>
+    <string name="motif_squares">Cuadrados anidados %1$s</string>
+    <string name="motif_checker">Damero %1$s</string>
+    <string name="motif_stripes">Rayas %1$s</string>
+    <string name="motif_seeds">Semillas %1$s</string>
+    <string name="motif_star">Estrella %1$s</string>
+    <string name="motif_waves">Olas %1$s</string>
+    <string name="place_market">del mercado</string>
+    <string name="place_lagoon">de la laguna</string>
+    <string name="place_griot">del griot</string>
+    <string name="place_rice_fields">de los arrozales</string>
+    <string name="place_harmattan">del harmatán</string>
+    <string name="place_river">del río</string>
+    <string name="place_courtyard">del patio</string>
+    <string name="place_elders">de los ancianos</string>
+    <string name="place_evening">de la tarde</string>
+    <string name="place_rain">de la lluvia</string>
+    <string name="place_weavers">de los tejedores</string>
+    <string name="place_baobab">del baobab</string>
+    <string name="place_festival">de la fiesta</string>
+    <string name="place_port">del puerto</string>
+    <string name="place_hills">de las colinas</string>
+    <string name="place_morning">de la mañana</string>
+    <string name="pagne_plain">Tela lisa</string>
+    <string name="settings_language">Idioma</string>
+    <string name="language_device">Idioma del teléfono</string>
+</resources>

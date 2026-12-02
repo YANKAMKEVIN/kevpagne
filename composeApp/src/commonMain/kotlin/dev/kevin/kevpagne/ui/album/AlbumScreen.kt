@@ -48,6 +48,7 @@ import dev.kevin.kevpagne.resources.stars
 import dev.kevin.kevpagne.ui.components.MenuScaffold
 import dev.kevin.kevpagne.ui.components.PagneIcons
 import dev.kevin.kevpagne.ui.components.ProgressPill
+import dev.kevin.kevpagne.ui.text.pagneName
 import dev.kevin.kevpagne.ui.text.stageName
 import dev.kevin.kevpagne.ui.theme.Dimens
 import dev.kevin.kevpagne.ui.theme.PagneColors
@@ -130,7 +131,8 @@ private fun Thumbnail(
     modifier: Modifier,
 ) {
     val level = card.level
-    val label = if (card.woven) level.name else stringResource(Res.string.album_pagne_todo, card.number)
+    val label =
+        if (card.woven) level.name?.let { pagneName(it) }.orEmpty() else stringResource(Res.string.album_pagne_todo, card.number)
     val shape = RoundedCornerShape(Spacing.xs)
     Box(
         modifier

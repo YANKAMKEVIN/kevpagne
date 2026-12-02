@@ -7,9 +7,11 @@ import dev.kevin.kevpagne.domain.campaign.Lesson
 import dev.kevin.kevpagne.domain.model.DailyProgress
 import dev.kevin.kevpagne.domain.model.Fault
 import dev.kevin.kevpagne.domain.model.FaultKind
+import dev.kevin.kevpagne.domain.model.Figure
 import dev.kevin.kevpagne.domain.model.Level
 import dev.kevin.kevpagne.domain.model.Line
 import dev.kevin.kevpagne.domain.model.Mark
+import dev.kevin.kevpagne.domain.model.PagneName
 import dev.kevin.kevpagne.domain.model.Progress
 import dev.kevin.kevpagne.domain.model.Status
 import dev.kevin.kevpagne.domain.model.Stroke
@@ -142,7 +144,7 @@ class GameControllerTest {
             assertEquals(9, won.toChest)
             assertEquals(-1, won.chest)
             assertEquals(5, won.cells)
-            assertEquals("Le premier fil", won.name)
+            assertEquals(PagneName.Drawn(Figure.FIRST_THREAD), won.name)
             assertTrue(won.clean)
             assertEquals(10, c.state.value.done)
             assertEquals(2, repo.progress.value.level)

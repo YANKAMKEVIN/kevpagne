@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Назад</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">Продолжить уровень %1$d</string>
+    <string name="home_daily_locked">Ткань дня — с уровня %1$d</string>
+    <string name="home_daily_done">Ткань дня соткана</string>
+    <string name="home_daily_pitch">Одна ткань в день, одна для всех</string>
+    <plurals name="stars">
+        <item quantity="one">%1$d звезда</item>
+        <item quantity="few">%1$d звезды</item>
+        <item quantity="many">%1$d звёзд</item>
+        <item quantity="other">%1$d звезды</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">Сундук через %1$d уровень</item>
+        <item quantity="few">Сундук через %1$d уровня</item>
+        <item quantity="many">Сундук через %1$d уровней</item>
+        <item quantity="other">Сундук через %1$d уровня</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">%1$d день подряд</item>
+        <item quantity="few">%1$d дня подряд</item>
+        <item quantity="many">%1$d дней подряд</item>
+        <item quantity="other">%1$d дня подряд</item>
+    </plurals>
+
+    <!-- Ateliers de tissage -->
+    <string name="stage_0">Мастерская Абеокуты</string>
+    <string name="stage_1">Станки Бонвире</string>
+    <string name="stage_2">Берега Сегу</string>
+    <string name="stage_3">Двор Кудугу</string>
+    <string name="stage_4">Холмы Баменды</string>
+    <string name="stage_5">Дворец Касаи</string>
+
+    <!-- Partie -->
+    <string name="game_level">Уровень %1$d</string>
+    <string name="game_daily">Ткань дня</string>
+    <string name="game_hard">Сложный уровень</string>
+    <string name="game_beyond">За пределами мастерских</string>
+    <string name="game_pause">Пауза</string>
+    <string name="game_done_short">верных линий</string>
+    <string name="game_done">Верных линий: %1$d из %2$d</string>
+    <string name="cell_label">Клетка: столбец %1$d, строка %2$d</string>
+    <string name="cell_empty">пустая</string>
+    <string name="cell_filled">окрашена</string>
+    <string name="cell_crossed">зачёркнута</string>
+    <string name="cell_action_fill">Окрасить или стереть</string>
+    <string name="cell_action_cross">Зачеркнуть или стереть</string>
+    <string name="clue_row">Строка %1$d, подсказка %2$s</string>
+    <string name="clue_column">Столбец %1$d, подсказка %2$s</string>
+    <string name="clue_done">верно</string>
+    <string name="line_row">Строка %1$d (%2$s)</string>
+    <string name="line_column">Столбец %1$d (%2$s)</string>
+    <string name="tool_undo">Отменить</string>
+    <string name="tool_hint">Подсказка</string>
+    <string name="tool_switch">Инструмент</string>
+    <string name="tool_fill">Красить</string>
+    <string name="tool_cross">Крестик</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_drag">Проведи пальцем вдоль выделенной строки — её клетки окрасятся.</string>
+    <string name="lesson_clues">Каждое число — это блок окрашенных клеток, по порядку; между блоками хотя бы одна пустая клетка.</string>
+    <string name="lesson_cross">Возьми крестик: он отмечает клетки, которые останутся пустыми, чтобы о них больше не думать.</string>
+    <string name="lesson_overlap">Длинный блок всегда накрывает середину своей линии, куда его ни ставь.</string>
+    <string name="hint_full_fill">%1$s: блоки и промежутки заполняют линию от края до края. Окрась показанные клетки.</string>
+    <string name="hint_overlap_fill">%1$s: куда ни сдвигай длинный блок, он накрывает показанные клетки. Окрась их.</string>
+    <string name="hint_edge_fill">%1$s: с тем, что уже стоит, эти клетки можно разместить только одним способом. Окрась их.</string>
+    <string name="hint_edge_cross">%1$s: с тем, что уже стоит, ни один блок не дотянется до этих клеток. Зачеркни их.</string>
+    <string name="hint_done_cross">%1$s: все окрашенные клетки уже на месте. Зачеркни остальные.</string>
+    <string name="hint_empty_cross">%1$s: подсказка 0, здесь нет окрашенных клеток. Зачеркни все.</string>
+    <string name="hint_wrong">Строка %1$d: обведённая клетка не подходит к узору. Сними с неё отметку.</string>
+    <string name="hint_none">Ткань соткана — подсказывать больше нечего.</string>
+    <string name="fault_too_many">%1$s: слишком много окрашенных клеток для этой подсказки.</string>
+    <string name="fault_too_long">%1$s: блок длиннее, чем позволяет подсказка.</string>
+    <string name="fault_too_many_runs">%1$s: слишком много отдельных блоков для этой подсказки.</string>
+    <string name="fault_no_room">%1$s: с такими отметками блоки уже не помещаются.</string>
+    <string name="upcoming">Уровень %1$d: %2$s</string>
+    <string name="feature_big_cloth">ткани побольше, от 6 клеток в ширину</string>
+    <string name="feature_chains">блоки-цепочки, которые выводятся линия за линией</string>
+    <string name="feature_grand_cloth">большие ткани, от 9 клеток</string>
+
+    <!-- Pause -->
+    <string name="pause_title">Пауза</string>
+    <string name="pause_saved">Твоя ткань сохранена, нить за нитью.</string>
+    <string name="pause_resume">Продолжить</string>
+    <string name="pause_restart">Начать заново</string>
+    <string name="pause_home">Главная</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">Ткань готова!</string>
+    <string name="win_title_1">Вот это узор!</string>
+    <string name="win_title_2">Какие краски!</string>
+    <string name="win_title_3">Тико гордится!</string>
+    <string name="win_title_4">Нить за нитью!</string>
+    <string name="win_title_5">Рука мастера!</string>
+    <string name="win_title_6">Вот это настоящий вакс!</string>
+    <string name="win_title_7">Можно надевать!</string>
+    <string name="win_perfect">Окрашено клеток: %1$d — без подсказок и отмен, с первой попытки!</string>
+    <string name="win_no_hint">Окрашено клеток: %1$d — без единой подсказки.</string>
+    <plurals name="win_with_hints">
+        <item quantity="one">Клеток окрашено: %2$d, с %1$d подсказкой.</item>
+        <item quantity="few">Клеток окрашено: %2$d, с %1$d подсказками.</item>
+        <item quantity="many">Клеток окрашено: %2$d, с %1$d подсказками.</item>
+        <item quantity="other">Клеток окрашено: %2$d, с %1$d подсказки.</item>
+    </plurals>
+    <string name="win_collection">«%1$s» пополняет твою коллекцию.</string>
+    <string name="win_chest_open">Сундук открыт! Печать «%1$s» украшает твою коллекцию.</string>
+    <string name="win_unlock">На следующем уровне: %1$s.</string>
+    <string name="win_continue">Продолжить</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">Настройки</string>
+    <string name="settings_music">Музыка</string>
+    <string name="settings_sfx">Звуки</string>
+    <string name="settings_haptics">Вибрация</string>
+    <string name="how_title">Как играть</string>
+    <string name="how_1">Коснись клетки или проведи вдоль линии, чтобы окрасить. Крестиком отмечаешь клетки, которые останутся пустыми. Повторный жест стирает.</string>
+    <string name="how_2">Числа у края каждой линии — это блоки окрашенных клеток, по порядку, разделённые хотя бы одной пустой клеткой. «0» — линия пустая.</string>
+    <string name="how_3">У каждой ткани только одно решение, и его можно найти, ни разу не гадая. Ошибочная линия краснеет и получает «!».</string>
+    <string name="how_4">Отмена, подсказка и новый старт бесплатны и без ограничений. Подсказка называет линию и объясняет ход мысли.</string>
+    <string name="settings_fair">Здесь нет рекламы, покупок, жизней, ожидания и аккаунта. Всё работает без интернета.</string>
+    <string name="settings_reset">Стереть прогресс</string>
+    <string name="settings_reset_confirm">Нажми ещё раз, чтобы стереть всё</string>
+    <string name="settings_version">Версия %1$s</string>
+
+    <!-- Collection -->
+    <string name="album_title">Коллекция тканей</string>
+    <string name="album_progress">Ткани: %1$d / %2$d</string>
+    <string name="album_locked">Откроется на уровне %1$d</string>
+    <string name="album_pagne_todo">Ткань %1$d, ещё не соткана</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">лучшая серия: %1$d день</item>
+        <item quantity="few">лучшая серия: %1$d дня</item>
+        <item quantity="many">лучшая серия: %1$d дней</item>
+        <item quantity="other">лучшая серия: %1$d дня</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">И ещё %1$d ткань соткана за пределами мастерских.</item>
+        <item quantity="few">И ещё %1$d ткани сотканы за пределами мастерских.</item>
+        <item quantity="many">И ещё %1$d тканей соткано за пределами мастерских.</item>
+        <item quantity="other">И ещё %1$d ткани соткано за пределами мастерских.</item>
+    </plurals>
+    <!-- Noms des pagnes : figures dessinées, puis motif + lieu (le lieu porte son article) -->
+    <string name="figure_first_thread">Первая нить</string>
+    <string name="figure_crossing">Перекрёсток</string>
+    <string name="figure_cowries">Ракушки каури</string>
+    <string name="figure_bride_heart">Сердце невесты</string>
+    <string name="figure_lagoon_fish">Рыба из лагуны</string>
+    <string name="figure_weaver_bird">Ткачик</string>
+    <string name="figure_hanging_nest">Висячее гнездо</string>
+    <string name="figure_sea_turtle">Морская черепаха</string>
+    <string name="figure_kasai_mask">Маска Касаи</string>
+    <string name="motif_diamond">Ромбы %1$s</string>
+    <string name="motif_chevron">Зигзаги %1$s</string>
+    <string name="motif_squares">Вложенные квадраты %1$s</string>
+    <string name="motif_checker">Шашечки %1$s</string>
+    <string name="motif_stripes">Полосы %1$s</string>
+    <string name="motif_seeds">Россыпь %1$s</string>
+    <string name="motif_star">Звезда %1$s</string>
+    <string name="motif_waves">Волны %1$s</string>
+    <string name="place_market">рынка</string>
+    <string name="place_lagoon">лагуны</string>
+    <string name="place_griot">гриота</string>
+    <string name="place_rice_fields">рисовых полей</string>
+    <string name="place_harmattan">харматтана</string>
+    <string name="place_river">реки</string>
+    <string name="place_courtyard">двора</string>
+    <string name="place_elders">старейшин</string>
+    <string name="place_evening">вечера</string>
+    <string name="place_rain">дождя</string>
+    <string name="place_weavers">ткачей</string>
+    <string name="place_baobab">баобаба</string>
+    <string name="place_festival">праздника</string>
+    <string name="place_port">гавани</string>
+    <string name="place_hills">холмов</string>
+    <string name="place_morning">утра</string>
+    <string name="pagne_plain">Гладкая ткань</string>
+    <string name="settings_language">Язык</string>
+    <string name="language_device">Язык телефона</string>
+</resources>
